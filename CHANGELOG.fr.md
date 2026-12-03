@@ -2,11 +2,16 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.7.5
+
+- La virgule et le point attachés à un caractère double hauteur sont agrandis et placés en bas à droite.
+
 ## v0.7.0
 
 - Lors de l’insertion d’une fraction, le numérateur et le dénominateur sont alignés à droite.
 - Réattribuer les raccourcis, combiner Retour et Entrée du pavé numérique pour le signe égal et repérer les conflits avant d’enregistrer.
 - Les raccourcis sont enregistrés dans les fichiers .schmier et dans le navigateur avec accord.
+- La version 0.7.0 est disponible sur schmierpapier.org.
 
 ## v0.6.5
 
@@ -161,3 +166,10 @@
 - Les étapes de case cible avancent au clic ou à l’arrivée au clavier. Les exercices de copie/déplacement collent aussi à l’arrivée ; la confirmation hors tutoriel reste inchangée.
 - Le zoom avant centre la case sélectionnée. Maintenir + / - agrandit/réduit de dix points de pourcentage ; les appuis courts restent des signes de calcul.
 - README et site précisent clairement que Schmierpapier n’est pas une calculatrice et ne fait aucun calcul à la place des élèves.
+
+## v0.3
+
+- Première version documentée dans le dépôt.
+- Papier quadrillé et millimétré avec écriture par case, plusieurs pages et zoom.
+- Outils de tracé comprenant compas, équerre et droites graduées.
+- Le fichier HTML fonctionne hors ligne. Les documents peuvent être ouverts et enregistrés au format .schmier, imprimés ou exportés en PDF.

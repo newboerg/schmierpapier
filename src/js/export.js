@@ -175,10 +175,12 @@ async function pdfExport() {
         }
       }
       c.save();
-      c.font = `${4.2*scale}px ${writingFont()}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-      for (const [index, mark] of Object.entries(doc.decimalMarks[p])) {
+      for (const { mark, tall, x, y, size } of pageDecimalMarks(p)) {
+        c.font = `${size * scale}px ${writingFont()}`;
+        c.textAlign = tall ? 'center' : 'left';
+        c.textBaseline = tall ? 'middle' : 'alphabetic';
         c.fillStyle = mark.color;
-        c.fillText(mark.text, (DECIMAL_MARK_X + (+index % COLS) * 5) * scale, (9.7 + Math.floor(+index / COLS) * 5) * scale);
+        c.fillText(mark.text, x * scale, y * scale);
       }
       for (const [index, label] of Object.entries(doc.taskLabels[p])) {
         c.font = `${taskLabelFontSize(label)*scale}px ${writingFont()}`;

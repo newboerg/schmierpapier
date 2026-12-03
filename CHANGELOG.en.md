@@ -2,11 +2,16 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.7.5
+
+- Commas and dots attached to double-height characters are larger and sit at the lower right.
+
 ## v0.7.0
 
 - When inserting a fraction, the numerator and denominator are aligned on the right.
 - Reassign keyboard shortcuts, combine Return and keypad Enter for equals signs, and catch conflicts before saving.
 - Shortcuts are stored in .schmier files and in the browser with consent.
+- v0.7.0 is available on schmierpapier.org.
 
 ## v0.6.5
 
@@ -162,3 +167,10 @@
 - Target-cell steps advance on clicking or keyboard arrival. Tutorial copy/move exercises also paste on reaching the destination; confirmation outside the tutorial is unchanged.
 - Zooming in centres the selected cell in view. Hold + / - to zoom in/out by ten percentage points; short presses remain arithmetic input.
 - README and homepage prominently clarify that Schmierpapier is not a calculator and does no arithmetic for students.
+
+## v0.3
+
+- First version recorded in the repository.
+- Digital squared and millimetre paper with cell-based writing, multiple pages and zoom.
+- Drawing tools include a compass, set square and number lines.
+- The single HTML file works offline. Documents can be opened and saved as .schmier files, printed, or exported as PDF.

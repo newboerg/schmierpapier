@@ -2,11 +2,16 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.7.5
+
+- Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt.
+
 ## v0.7.0
 
 - Beim Einfügen eines Bruchs stehen Zähler und Nenner rechtsbündig untereinander.
 - Tastenbelegungen frei ändern, Return und Nummernblock-Enter für Gleichzeichen kombinieren und Konflikte vor dem Speichern erkennen.
 - Belegungen werden in .schmier-Dateien und mit Zustimmung im Browser gespeichert.
+- v0.7.0 ist auf schmierpapier.org veröffentlicht.
 
 ## v0.6.5
 
@@ -155,3 +160,10 @@
 - Zielkästchen-Schritte gehen bei Klick oder Tastaturnavigation automatisch weiter. In Tutorial-Kopier-/Verschiebeübungen bestätigt das Erreichen des Zielkästchens auch das Einfügen; außerhalb bleibt die Bestätigung unverändert.
 - Hineinzoomen richtet den sichtbaren Bereich auf das ausgewählte Kästchen aus. + / - halten zoomt um zehn Prozentpunkte hinein/heraus; kurze Tastendrücke bleiben Rechenzeichen.
 - README und Homepage stellen deutlich klar: Schmierpapier ist kein Taschenrechner und nimmt Schülerinnen und Schülern keine Rechenarbeit ab.
+
+## v0.3
+
+- Erste im Repository dokumentierte Version.
+- Digitales Karo- und Millimeterpapier mit Zeichen in einzelnen Kästchen, mehreren Seiten und Zoom.
+- Zeichenwerkzeuge wie Zirkel, Geodreieck und Zahlenstrahl.
+- Die Einzeldatei läuft offline. Dokumente lassen sich als .schmier öffnen und speichern sowie drucken oder als PDF exportieren.

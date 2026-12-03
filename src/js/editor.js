@@ -178,7 +178,9 @@ $('editor').addEventListener('keydown', e => {
       .tallBrackets[page].some(b => bracketOccupies(b, pos))) pos = Math.max(0, pos -
     1);
     const bracketIndex = doc.tallBrackets[page].findIndex(b => bracketOccupies(b, pos));
-    if (bracketIndex >= 0) {
+    const tall = doc.tallBrackets[page][bracketIndex];
+    if (tall?.text && doc.decimalMarks[page][tall.upper]) delete doc.decimalMarks[page][tall.upper];
+    else if (bracketIndex >= 0) {
       const removed = doc.tallBrackets[page].splice(bracketIndex, 1)[0];
       if (removed.side === '∫') removeIntegralLimits(removed.upper, removed.height ?? 2);
       if (removed.side === '√' && doc.powers[page][removed.upper]?.rootDegree) delete doc.powers[page][removed.upper];

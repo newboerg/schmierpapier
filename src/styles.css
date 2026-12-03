@@ -2223,8 +2223,18 @@
     #toolbar .toolbar-group.paging > span:not(#pageLabel) { min-width: 0; }
 
     :root:is([data-toolbar-position="top"], [data-toolbar-position="bottom"]) #toolbar {
+      flex-wrap: wrap;
+      column-gap: 4px;
       max-height: 60dvh;
       overflow-y: auto;
+    }
+
+    :root:is([data-toolbar-position="top"], [data-toolbar-position="bottom"]) .toolbar-groups { display: contents; }
+    .toolbar-row-break { display: none; }
+    :root:is([data-toolbar-position="top"], [data-toolbar-position="bottom"]) .toolbar-row-break {
+      display: block;
+      flex: 0 0 100%;
+      height: 0;
     }
 
     #toolbar[data-compact] .toolbar-group::before { display: none; }
@@ -2241,13 +2251,6 @@
       padding-right: clamp(0px, calc((100vw - var(--toolbar-left) - var(--toolbar-right) - 56px) / 4), 20px);
     }
     @media print { .workspace { padding: 0 !important; } }
-
-    .toolbar-row-break { display: none; }
-    :root:is([data-toolbar-position="top"], [data-toolbar-position="bottom"]) .toolbar-row-break {
-      display: block;
-      flex: 0 0 100%;
-      height: 0;
-    }
 
     /* UI themes keep the mathematical ink and paper colours suitable for printing. */
     :root[data-theme="dark"] {
