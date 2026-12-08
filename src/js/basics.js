@@ -225,7 +225,8 @@ function render() {
   renderSpread();
   applyPaperType();
   renderGeo();
-  renderCompass()
+  renderCompass();
+  renderFunctionTemplate();
 }
 
 function select(i, focus = true, rememberColumn = false) {

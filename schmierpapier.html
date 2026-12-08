@@ -1405,6 +1405,58 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
       touch-action: none
     }
 
+    .function-template-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      pointer-events: none;
+      touch-action: none;
+    }
+    .function-template-body {
+      fill: #dcece9d9;
+      stroke: #395b57;
+      stroke-width: .4;
+      pointer-events: all;
+    }
+    .function-template-guide {
+      fill: none;
+      stroke: #37665e;
+      stroke-width: .9;
+      cursor: crosshair;
+      pointer-events: stroke;
+    }
+    .function-template-axis {
+      fill: none;
+      stroke: #516e69;
+      stroke-width: .27;
+    }
+    .function-template-overlay text {
+      font: 2.8px system-ui, sans-serif;
+      fill: #203d38;
+    }
+    .function-template-pivot, .function-template-rotate {
+      fill: #fff9d8;
+      stroke: #55430d;
+      stroke-width: .4;
+      pointer-events: all;
+    }
+    .function-template-pivot { cursor: move; }
+    .function-template-pivot.active, .function-template-rotate { fill: #ffd86a; }
+    .function-template-rotate { cursor: grab; }
+    .function-template-preview {
+      fill: none;
+      stroke: #c12e30;
+      stroke-width: .85;
+      stroke-dasharray: 1.4 1;
+    }
+    .function-template-pencil {
+      fill: #ffe985;
+      stroke: #a02225;
+      stroke-width: .55;
+    }
+
     .geo-body {
       pointer-events: all;
       cursor: default
@@ -2538,7 +2590,7 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
           <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMTM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+PHRpdGxlIGlkPSJ0aXRsZSI+U2NobWllcnBhcGllciAtIEhlbGwgLyBTdGFuZGFyZDwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPlNjaG1pZXJwYXBpZXI6IGhhbmRzY2hyaWZ0bGljaGVzIHggbWl0IHRpZWZnZXN0ZWxsdGVyIDEgaW0gbWl0dGxlcmVuIEZlbGQgZWluZXMgM3gzLVJhc3RlcnMuPC9kZXNjPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiPjxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZWFmM2U3IiAvPjxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2NDRlIiBzdHJva2Utd2lkdGg9IjIuMCIgLz48cGF0aCBkPSJNNDggMTZWMTEyIE04MCAxNlYxMTIgTTE2IDQ4SDExMiBNMTYgODBIMTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDY0NGUiIHN0cm9rZS13aWR0aD0iMS40NSIgLz48cmVjdCB4PSI0OCIgeT0iNDgiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2NDRlIiBzdHJva2Utd2lkdGg9IjIuOSIgLz48Zz48cGF0aCBkPSJNNzAuNDAwNiA3My4xUTcwLjE2NDMgNzMuMSA2OS43ODAzIDczLjA0MDlRNjkuMzk2MyA3Mi45ODE5IDY5LjE2IDcyLjc0NTZRNjguOTIzNyA3Mi43NDU2IDY4LjMzMyA3Mi41NjgzUTY3Ljc0MjIgNzIuMzkxMSA2Ny4yNjk2IDcyLjE1NDhRNjYuNjc4OSA3MS45MTg1IDY1LjY3NDYgNzEuMTgwMVE2NC42NzAzIDcwLjQ0MTYgNjMuNjY2IDY5LjU1NTVRNjIuNjYxOCA2OC42Njk0IDYxLjk4MjQgNjcuOTAxNFE2MS4zMDMxIDY3LjEzMzQgNjEuMzAzMSA2Ni43NzlRNjEuMzAzMSA2Ni40ODM2IDYxLjAwNzcgNjYuNDgzNlE2MS4wMDc3IDY2LjQ4MzYgNjAuODMwNSA2Ni4yNzY4UTYwLjY1MzIgNjYuMDcwMSA2MC42NTMyIDY1LjgzMzhRNjAuNjUzMiA2NS4yNDMgNjAuMDYyNSA2NS4yNDNRNjAuMDYyNSA2NS4yNDMgNTkuMDU4MiA2Ni4wNzAxUTU4LjA1MzkgNjYuODk3MSA1Ni44NzI0IDY4LjA3ODZRNTUuMjE4MyA2OS43MzI3IDU0LjQyMDggNzAuNDcxMlE1My42MjMzIDcxLjIwOTYgNTMuMTUwNyA3MS4yMDk2UTUyLjY3ODEgNzEuMjA5NiA1Mi4wODc0IDcwLjg1NTJRNTEuNDk2NiA3MC41MDA3IDUxLjA1MzYgNjkuOTk4NlE1MC42MTA1IDY5LjQ5NjQgNTAuNjEwNSA2OS4wMjM4UTUwLjYxMDUgNjkuMDIzOCA1MS44MjE1IDY3LjY2NTFRNTMuMDMyNiA2Ni4zMDY0IDU0LjY4NjcgNjQuODg4Nkw1OC40Njc1IDYxLjE2NjlMNTcuODE3NiA1OC45MjJRNTcuNDA0MSA1Ny45NzY4IDU2Ljk2MSA1Ni45NDNRNTYuNTE4IDU1LjkwOTIgNTYuMjgxNyA1NS4yMDAzUTU1LjU3MjggNTQuMTk2IDU1LjU0MzIgNTMuOTMwMlE1NS41MTM3IDUzLjY2NDMgNTUuOTg2MyA1Mi45NTU1UTU2LjQ1ODkgNTIuNDgyOSA1Ni43ODM4IDUyLjMzNTJRNTcuMTA4NyA1Mi4xODc1IDU3LjgxNzYgNTIuNjYwMVE1OC4xNzIxIDUyLjY2MDEgNTguNzYyOCA1My42MzQ4UTU5LjM1MzYgNTQuNjA5NSA1OS44NTU3IDU1Ljc2MTVRNjAuMzU3OSA1Ni45MTM1IDYwLjM1NzkgNTcuMzg2MVE2MC4zNTc5IDU4LjMzMTMgNjEuMDY2OCA1OC4xNTRRNjEuNzc1NyA1Ny45NzY4IDYzLjE5MzUgNTcuMDMxNlE2My45MDIzIDU2LjM4MTggNjQuMzE1OSA1NS45Mzg3UTY0LjcyOTQgNTUuNDk1NyA2NC43Mjk0IDU1LjQ5NTdRNjQuOTA2NiA1NS4zMTg0IDY1Ljc5MjcgNTQuNjk4MlE2Ni42Nzg5IDU0LjA3NzkgNjcuNjI0MSA1My40MjhRNjguNTY5MyA1Mi43NzgyIDY4Ljg2NDYgNTIuNjYwMVE2OS4zMzcyIDUyLjMwNTYgNjkuOTI4IDUyLjYzMDVRNzAuNTE4NyA1Mi45NTU1IDcwLjkzMjMgNTMuNTc1N1E3MS4zNDU4IDU0LjE5NiA3MS4zNDU4IDU0Ljg0NThRNzEuMzQ1OCA1NS41NTQ3IDcwLjk5MTMgNTUuOTY4M1E3MC42MzY5IDU2LjM4MTggNjkuNDU1NCA1Ny4wMzE2UTY4LjM5MiA1Ny43OTk2IDY3LjU5NDUgNTguMzkwM1E2Ni43OTcgNTguOTgxMSA2NS45NDA0IDU5LjY2MDVRNjUuMDgzOCA2MC4zMzk4IDYzLjc4NDIgNjEuNDYyMkw2Mi4yNDgzIDYyLjcwMjhMNjMuMTkzNSA2NC4yOTc4UTYzLjQyOTcgNjQuNzExNCA2My44NzI4IDY1LjQ3OTNRNjQuMzE1OSA2Ni4yNDczIDY0LjcyOTQgNjYuNDgzNlE2NS4wODM4IDY2Ljk1NjIgNjYuMDg4MSA2Ny43ODMzUTY3LjA5MjQgNjguNjEwMyA2OC4wNjcxIDY5LjI4OTdRNjkuMDQxOSA2OS45NjkgNjkuMTYgNjkuOTY5UTY5LjM5NjMgNjkuOTY5IDY5LjY5MTcgNzAuMTQ2M1E2OS45ODcxIDcwLjMyMzUgNzAuNDAwNiA3MC41NTk4UTcwLjg3MzIgNzEuMDMyNCA3MS4wMjA5IDcxLjYyMzFRNzEuMTY4NiA3Mi4yMTM5IDcxLjAyMDkgNzIuNjU2OVE3MC44NzMyIDczLjEgNzAuNDAwNiA3My4xWiIgZmlsbD0iIzI0NjQ0ZSIgLz48L2c+PGc+PHBhdGggZD0iTTc0LjUxNTEgNzcuMzgxMlE3NC40NjU5IDc3LjQxNDEgNzQuMzgzNyA3Ny4zODk0UTc0LjMwMTYgNzcuMzY0OCA3NC4yMDMxIDc3LjI5MDlRNzQuMTA0NSA3Ny4yMTcgNzMuOTg5NSA3Ny4xMTg0UTczLjkyMzggNzcuMDUyNyA3My45MDc0IDc2Ljk2MjRRNzMuODkxIDc2Ljg3MjEgNzMuOTQwMyA3Ni42NDIxUTczLjk4OTUgNzYuNDEyMiA3NC4wODgxIDc1LjkwM1E3NC4xNTM4IDc1LjU3NDUgNzQuMjM1OSA3NS4yNDZRNzQuMzE4IDc0LjkxNzUgNzQuMzgzNyA3NC42OTU3UTc0LjQ0OTQgNzQuNDc0IDc0LjQ0OTQgNzQuNDc0UTc0LjUzMTYgNzQuNDQxMiA3NC42ODc2IDczLjk4MTNRNzQuODQzNiA3My41MjEzIDc1LjA0MDcgNzIuODY0M1E3NS4xMDY0IDcyLjYzNDQgNzUuMjcwNyA3Mi4wOTI0UTc1LjQzNDkgNzEuNTUwMyA3NS41OTkyIDcxLjA0MTJRNzUuNzQ3IDcwLjU2NDggNzUuODQ1NiA3MC4xNzg5UTc1Ljk0NDEgNjkuNzkyOSA3NS45NDQxIDY5Ljc5MjlRNzUuOTQ0MSA2OS43OTI5IDc1LjcwNTkgNjkuOTMyNVE3NS40Njc4IDcwLjA3MjEgNzUuMTA2NCA3MC4yOTM4UTc0Ljc0NTEgNzAuNTE1NiA3NC40MDAyIDcwLjc3ODRRNzQuMTIwOSA3MC45NDI2IDczLjczNDkgNzEuMjM4M1E3My4zNDkgNzEuNTMzOSA3My4wNTMzIDcxLjcxNDZRNzIuNjA5OCA3Mi4wNTk1IDcyLjUxMTMgNzIuMTAwNlE3Mi40MTI3IDcyLjE0MTYgNzIuMjY0OSA3Mi4wNTk1UTcyLjA1MTQgNzEuODc4OCA3MS45Nzc1IDcxLjY4MTdRNzEuOTAzNiA3MS40ODQ2IDcyLjAwMjEgNzEuMzIwNFE3Mi4wMzUgNzEuMzA0IDcyLjIwNzQgNzEuMTg5UTcyLjM3OTkgNzEuMDc0IDcyLjU5MzQgNzAuOTI2MlE3Mi44MDY5IDcwLjc3ODQgNzIuOTk1OCA3MC42NDdRNzMuMTg0NyA3MC41MTU2IDczLjI2NjggNzAuNDY2M1E3My4zMTYxIDcwLjQ2NjMgNzMuNDQ3NSA3MC4zNTEzUTczLjU3ODkgNzAuMjM2MyA3My43MjY3IDcwLjEzNzhRNzMuODA4OSA3MC4wMzkyIDc0LjMwMTYgNjkuNjk0M1E3NC43OTQ0IDY5LjM0OTQgNzUuMzY5MiA2OC45MjIzUTc1Ljk3NyA2OC41NDQ2IDc2LjM5NTggNjguMzE0NlE3Ni44MTQ2IDY4LjA4NDcgNzYuODgwMyA2OC4xMDExUTc2LjkyOTYgNjguMTAxMSA3Ny4wMzY0IDY4LjE2NjhRNzcuMTQzMSA2OC4yMzI1IDc3LjI0MTcgNjguMzMxUTc3LjM0MDIgNjguNDI5NiA3Ny4zNTY3IDY4LjUyODFRNzcuNDU1MiA2OC42NDMxIDc3LjI1ODEgNjkuMDUzN1E3Ny4xOTI0IDY5LjIwMTYgNzcuMDQ0NiA2OS41ODc2UTc2Ljg5NjggNjkuOTczNSA3Ni43MjQzIDcwLjQ3NDVRNzYuNTUxOCA3MC45NzU1IDc2LjM5NTggNzEuNDZRNzYuMjM5OCA3MS45NDQ1IDc2LjE0MTIgNzIuMjg5NVE3Ni4wMDk4IDcyLjc5ODYgNzUuOTAzIDczLjA3NzlRNzUuNzk2MyA3My4zNTcxIDc1LjcwNTkgNzMuNjExN1E3NS42MTU2IDczLjg2NjMgNzUuNTAwNiA3NC4zMDk4UTc1LjM4NTcgNzQuNTcyNiA3NS4yNjI1IDc0Ljk3NVE3NS4xMzkzIDc1LjM3NzQgNzUuMDQwNyA3NS43NjM0UTc0Ljk0MjIgNzYuMTQ5NCA3NC44OTI5IDc2LjM5NTdRNzQuNzYxNSA3Ni43NTcxIDc0LjY3OTQgNzcuMDM2M1E3NC41OTczIDc3LjMxNTUgNzQuNTE1MSA3Ny4zODEyWiIgZmlsbD0iIzI0NjQ0ZSIgLz48L2c+PC9nPjxnPjxwYXRoIGQ9Ik0xODIuMzU2OSA1MC40MDMzVjU3Ljk2MzlRMTc5LjQxNDEgNTYuNjQ3OSAxNzYuNjE0NyA1NS45NzhRMTczLjgxNTQgNTUuMzA4MSAxNzEuMzI3MSA1NS4zMDgxUTE2OC4wMjU0IDU1LjMwODEgMTY2LjQ0NjMgNTYuMjE3M1ExNjQuODY3MiA1Ny4xMjY1IDE2NC44NjcyIDU5LjA0MDVRMTY0Ljg2NzIgNjAuNDc2MSAxNjUuOTMxOSA2MS4yNzc2UTE2Ni45OTY2IDYyLjA3OTEgMTY5Ljc5NTkgNjIuNjUzM0wxNzMuNzE5NyA2My40NDI5UTE3OS42NzcyIDY0LjYzOTIgMTgyLjE4OTUgNjcuMDc5NlExODQuNzAxNyA2OS41MiAxODQuNzAxNyA3NC4wMTgxUTE4NC43MDE3IDc5LjkyNzcgMTgxLjE5NjUgODIuODEwOFExNzcuNjkxNCA4NS42OTM4IDE3MC40ODk3IDg1LjY5MzhRMTY3LjA5MjMgODUuNjkzOCAxNjMuNjcwOSA4NS4wNDc5UTE2MC4yNDk1IDg0LjQwMTkgMTU2LjgyODEgODMuMTMzOFY3NS4zNTc5UTE2MC4yNDk1IDc3LjE3NjMgMTYzLjQ0MzYgNzguMDk3NFExNjYuNjM3NyA3OS4wMTg2IDE2OS42MDQ1IDc5LjAxODZRMTcyLjYxOTEgNzkuMDE4NiAxNzQuMjIyMiA3OC4wMTM3UTE3NS44MjUyIDc3LjAwODggMTc1LjgyNTIgNzUuMTQyNlExNzUuODI1MiA3My40Njc4IDE3NC43MzY2IDcyLjU1ODZRMTczLjY0NzkgNzEuNjQ5NCAxNzAuMzk0IDcwLjkzMTZMMTY2LjgyOTEgNzAuMTQyMVExNjEuNDY5NyA2OC45OTM3IDE1OC45OTM0IDY2LjQ4MTRRMTU2LjUxNzEgNjMuOTY5MiAxNTYuNTE3MSA1OS43MTA0UTE1Ni41MTcxIDU0LjM3NSAxNTkuOTYyNCA1MS41MDM5UTE2My40MDc3IDQ4LjYzMjggMTY5Ljg2NzcgNDguNjMyOFExNzIuODEwNSA0OC42MzI4IDE3NS45MjA5IDQ5LjA3NTRRMTc5LjAzMTIgNDkuNTE4MSAxODIuMzU2OSA1MC40MDMzWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMjEyLjcwODYgNTkuMDQwNVY2Ni4wMjY5UTIxMC45NjIgNjQuODMwNiAyMDkuMjAzNSA2NC4yNTYzUTIwNy40NDQ5IDYzLjY4MjEgMjA1LjU1NDggNjMuNjgyMVEyMDEuOTY1OSA2My42ODIxIDE5OS45NjgxIDY1Ljc3NTZRMTk3Ljk3MDMgNjcuODY5MSAxOTcuOTcwMyA3MS42MjU1UTE5Ny45NzAzIDc1LjM4MTggMTk5Ljk2ODEgNzcuNDc1M1EyMDEuOTY1OSA3OS41Njg4IDIwNS41NTQ4IDc5LjU2ODhRMjA3LjU2NDYgNzkuNTY4OCAyMDkuMzcwOSA3OC45NzA3UTIxMS4xNzczIDc4LjM3MjYgMjEyLjcwODYgNzcuMjAwMlY4NC4yMTA0UTIxMC42OTg4IDg0Ljk1MjEgMjA4LjYyOTIgODUuMzIzUTIwNi41NTk3IDg1LjY5MzggMjA0LjQ3ODEgODUuNjkzOFExOTcuMjI4NiA4NS42OTM4IDE5My4xMzczIDgxLjk3MzRRMTg5LjA0NiA3OC4yNTI5IDE4OS4wNDYgNzEuNjI1NVExODkuMDQ2IDY0Ljk5OCAxOTMuMTM3MyA2MS4yNzc2UTE5Ny4yMjg2IDU3LjU1NzEgMjA0LjQ3ODEgNTcuNTU3MVEyMDYuNTgzNiA1Ny41NTcxIDIwOC42MjkyIDU3LjkyOFEyMTAuNjc0OSA1OC4yOTg4IDIxMi43MDg2IDU5LjA0MDVaIiBmaWxsPSIjMjQ2NDRlIiAvPjxwYXRoIGQ9Ik0yNDUuNjkyMSA2OC42ODI2Vjg1SDIzNy4wNzg4VjgyLjM0NDJWNzIuNTU4NlEyMzcuMDc4OCA2OS4wNDE1IDIzNi45MjMzIDY3LjcyNTZRMjM2Ljc2NzggNjYuNDA5NyAyMzYuMzg1IDY1Ljc4NzZRMjM1Ljg4MjUgNjQuOTUwMiAyMzUuMDIxMiA2NC40ODM2UTIzNC4xNTk5IDY0LjAxNzEgMjMzLjA1OTMgNjQuMDE3MVEyMzAuMzc5NiA2NC4wMTcxIDIyOC44NDgzIDY2LjA4NjdRMjI3LjMxNzEgNjguMTU2MiAyMjcuMzE3MSA3MS44MTY5Vjg1SDIxOC43NTE3VjQ3Ljc3MTVIMjI3LjMxNzFWNjIuMTI3UTIyOS4yNTUxIDU5Ljc4MjIgMjMxLjQzMjMgNTguNjY5N1EyMzMuNjA5NiA1Ny41NTcxIDIzNi4yNDE0IDU3LjU1NzFRMjQwLjg4MyA1Ny41NTcxIDI0My4yODc1IDYwLjQwNDNRMjQ1LjY5MjEgNjMuMjUxNSAyNDUuNjkyMSA2OC42ODI2WiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMjc3LjEyMDQgNjIuNjUzM1EyNzguNzQ3NCA2MC4xNjUgMjgwLjk4NDQgNTguODYxMVEyODMuMjIxNSA1Ny41NTcxIDI4NS45MDEyIDU3LjU1NzFRMjkwLjUxODggNTcuNTU3MSAyOTIuOTM1NCA2MC40MDQzUTI5NS4zNTE5IDYzLjI1MTUgMjk1LjM1MTkgNjguNjgyNlY4NUgyODYuNzM4NlY3MS4wMjczUTI4Ni43NjI1IDcwLjcxNjMgMjg2Ljc3NDUgNzAuMzgxM1EyODYuNzg2NCA3MC4wNDY0IDI4Ni43ODY0IDY5LjQyNDNRMjg2Ljc4NjQgNjYuNTc3MSAyODUuOTQ5IDY1LjI5NzFRMjg1LjExMTYgNjQuMDE3MSAyODMuMjQ1NCA2NC4wMTcxUTI4MC44MDUgNjQuMDE3MSAyNzkuNDc3MSA2Ni4wMjY5UTI3OC4xNDkyIDY4LjAzNjYgMjc4LjEwMTQgNzEuODQwOFY4NUgyNjkuNDg4MVY3MS4wMjczUTI2OS40ODgxIDY2LjU3NzEgMjY4LjcyMjUgNjUuMjk3MVEyNjcuOTU2OCA2NC4wMTcxIDI2NS45OTQ5IDY0LjAxNzFRMjYzLjUzMDYgNjQuMDE3MSAyNjIuMTkwNyA2Ni4wMzg4UTI2MC44NTA5IDY4LjA2MDUgMjYwLjg1MDkgNzEuODE2OVY4NUgyNTIuMjM3NlY1OC4yMDMxSDI2MC44NTA5VjYyLjEyN1EyNjIuNDMgNTkuODU0IDI2NC40NzU2IDU4LjcwNTZRMjY2LjUyMTMgNTcuNTU3MSAyNjguOTg1NiA1Ny41NTcxUTI3MS43NjEgNTcuNTU3MSAyNzMuODkwNCA1OC44OTdRMjc2LjAxOTggNjAuMjM2OCAyNzcuMTIwNCA2Mi42NTMzWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMzAxLjk5MzEgNTguMjAzMUgzMTAuNTU4NVY4NUgzMDEuOTkzMVpNMzAxLjk5MzEgNDcuNzcxNUgzMTAuNTU4NVY1NC43NTc4SDMwMS45OTMxWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMzQ0LjE4OCA3MS41Mjk4VjczLjk3MDJIMzI0LjE2MjFRMzI0LjQ3MzEgNzYuOTg0OSAzMjYuMzM5NCA3OC40OTIyUTMyOC4yMDU2IDc5Ljk5OTUgMzMxLjU1NTIgNzkuOTk5NVEzMzQuMjU4OCA3OS45OTk1IDMzNy4wOTQgNzkuMTk4UTMzOS45MjkyIDc4LjM5NjUgMzQyLjkxOTkgNzYuNzY5NVY4My4zNzNRMzM5Ljg4MTMgODQuNTIxNSAzMzYuODQyOCA4NS4xMDc3UTMzMy44MDQyIDg1LjY5MzggMzMwLjc2NTYgODUuNjkzOFEzMjMuNDkyMiA4NS42OTM4IDMxOS40NjA3IDgxLjk5NzNRMzE1LjQyOTIgNzguMzAwOCAzMTUuNDI5MiA3MS42MjU1UTMxNS40MjkyIDY1LjA2OTggMzE5LjM4ODkgNjEuMzEzNVEzMjMuMzQ4NiA1Ny41NTcxIDMzMC4yODcxIDU3LjU1NzFRMzM2LjYwMzUgNTcuNTU3MSAzNDAuMzk1OCA2MS4zNjEzUTM0NC4xODggNjUuMTY1NSAzNDQuMTg4IDcxLjUyOThaTTMzNS4zODMzIDY4LjY4MjZRMzM1LjM4MzMgNjYuMjQyMiAzMzMuOTU5NyA2NC43NDY4UTMzMi41MzYxIDYzLjI1MTUgMzMwLjIzOTMgNjMuMjUxNVEzMjcuNzUxIDYzLjI1MTUgMzI2LjE5NTggNjQuNjUxMVEzMjQuNjQwNiA2Ni4wNTA4IDMyNC4yNTc4IDY4LjY4MjZaIiBmaWxsPSIjMjQ2NDRlIiAvPjxwYXRoIGQ9Ik0zNjkuMjI4MSA2NS41MDA1UTM2OC4xMDM2IDY0Ljk3NDEgMzY2Ljk5MTEgNjQuNzIyOVEzNjUuODc4NSA2NC40NzE3IDM2NC43NTQgNjQuNDcxN1EzNjEuNDUyMiA2NC40NzE3IDM1OS42Njk4IDY2LjU4OTFRMzU3Ljg4NzMgNjguNzA2NSAzNTcuODg3MyA3Mi42NTQzVjg1SDM0OS4zMjE5VjU4LjIwMzFIMzU3Ljg4NzNWNjIuNjA1NVEzNTkuNTM4MiA1OS45NzM2IDM2MS42Nzk1IDU4Ljc2NTRRMzYzLjgyMDkgNTcuNTU3MSAzNjYuODExNiA1Ny41NTcxUTM2Ny4yNDIzIDU3LjU1NzEgMzY3Ljc0NDcgNTcuNTkzUTM2OC4yNDcyIDU3LjYyODkgMzY5LjIwNDIgNTcuNzQ4NVoiIGZpbGw9IiMyNDY0NGUiIC8+PHBhdGggZD0iTTM4MC43MDIzIDgxLjEyNFY5NS4xOTI0SDM3Mi4xMzY5VjU4LjIwMzFIMzgwLjcwMjNWNjIuMTI3UTM4Mi40NzI5IDU5Ljc4MjIgMzg0LjYyNjIgNTguNjY5N1EzODYuNzc5NSA1Ny41NTcxIDM4OS41Nzg4IDU3LjU1NzFRMzk0LjUzMTQgNTcuNTU3MSAzOTcuNzEzNiA2MS40OTI5UTQwMC44OTU3IDY1LjQyODcgNDAwLjg5NTcgNzEuNjI1NVE0MDAuODk1NyA3Ny44MjIzIDM5Ny43MTM2IDgxLjc1ODFRMzk0LjUzMTQgODUuNjkzOCAzODkuNTc4OCA4NS42OTM4UTM4Ni43Nzk1IDg1LjY5MzggMzg0LjYyNjIgODQuNTgxM1EzODIuNDcyOSA4My40Njg4IDM4MC43MDIzIDgxLjEyNFpNMzg2LjM5NjcgNjMuNzc3OFEzODMuNjQ1MiA2My43Nzc4IDM4Mi4xNzM4IDY1Ljc5OTZRMzgwLjcwMjMgNjcuODIxMyAzODAuNzAyMyA3MS42MjU1UTM4MC43MDIzIDc1LjQyOTcgMzgyLjE3MzggNzcuNDUxNFEzODMuNjQ1MiA3OS40NzMxIDM4Ni4zOTY3IDc5LjQ3MzFRMzg5LjE0ODEgNzkuNDczMSAzOTAuNTk1NyA3Ny40NjM0UTM5Mi4wNDMyIDc1LjQ1MzYgMzkyLjA0MzIgNzEuNjI1NVEzOTIuMDQzMiA2Ny43OTc0IDM5MC41OTU3IDY1Ljc4NzZRMzg5LjE0ODEgNjMuNzc3OCAzODYuMzk2NyA2My43Nzc4WiIgZmlsbD0iIzIzMzUyYyIgLz48cGF0aCBkPSJNNDE3Ljg3MjkgNzIuOTQxNFE0MTUuMTkzMiA3Mi45NDE0IDQxMy44NDE0IDczLjg1MDZRNDEyLjQ4OTYgNzQuNzU5OCA0MTIuNDg5NiA3Ni41MzAzUTQxMi40ODk2IDc4LjE1NzIgNDEzLjU3ODIgNzkuMDc4NFE0MTQuNjY2OCA3OS45OTk1IDQxNi42MDQ4IDc5Ljk5OTVRNDE5LjAyMTMgNzkuOTk5NSA0MjAuNjcyMiA3OC4yNjQ5UTQyMi4zMjMgNzYuNTMwMyA0MjIuMzIzIDczLjkyMjRWNzIuOTQxNFpNNDMwLjk2MDMgNjkuNzExNFY4NUg0MjIuMzIzVjgxLjAyODNRNDIwLjYwMDQgODMuNDY4OCA0MTguNDQ3MSA4NC41ODEzUTQxNi4yOTM3IDg1LjY5MzggNDEzLjIwNzMgODUuNjkzOFE0MDkuMDQ0MiA4NS42OTM4IDQwNi40NDgzIDgzLjI2NTRRNDAzLjg1MjMgODAuODM2OSA0MDMuODUyMyA3Ni45NjA5UTQwMy44NTIzIDcyLjI0NzYgNDA3LjA5NDMgNzAuMDQ2NFE0MTAuMzM2MiA2Ny44NDUyIDQxNy4yNzQ3IDY3Ljg0NTJINDIyLjMyM1Y2Ny4xNzUzUTQyMi4zMjMgNjUuMTQxNiA0MjAuNzIgNjQuMTk2NVE0MTkuMTE3IDYzLjI1MTUgNDE1LjcxOTUgNjMuMjUxNVE0MTIuOTY4MSA2My4yNTE1IDQxMC41OTk0IDYzLjgwMThRNDA4LjIzMDggNjQuMzUyMSA0MDYuMTk3MSA2NS40NTI2VjU4LjkyMDlRNDA4Ljk0ODUgNTguMjUxIDQxMS43MjM5IDU3LjkwNDFRNDE0LjQ5OTMgNTcuNTU3MSA0MTcuMjc0NyA1Ny41NTcxUTQyNC41MjQyIDU3LjU1NzEgNDI3Ljc0MjIgNjAuNDE2M1E0MzAuOTYwMyA2My4yNzU0IDQzMC45NjAzIDY5LjcxMTRaIiBmaWxsPSIjMjMzNTJjIiAvPjxwYXRoIGQ9Ik00NDYuMTQzIDgxLjEyNFY5NS4xOTI0SDQzNy41Nzc1VjU4LjIwMzFINDQ2LjE0M1Y2Mi4xMjdRNDQ3LjkxMzUgNTkuNzgyMiA0NTAuMDY2OCA1OC42Njk3UTQ1Mi4yMjAxIDU3LjU1NzEgNDU1LjAxOTQgNTcuNTU3MVE0NTkuOTcyMSA1Ny41NTcxIDQ2My4xNTQyIDYxLjQ5MjlRNDY2LjMzNjMgNjUuNDI4NyA0NjYuMzM2MyA3MS42MjU1UTQ2Ni4zMzYzIDc3LjgyMjMgNDYzLjE1NDIgODEuNzU4MVE0NTkuOTcyMSA4NS42OTM4IDQ1NS4wMTk0IDg1LjY5MzhRNDUyLjIyMDEgODUuNjkzOCA0NTAuMDY2OCA4NC41ODEzUTQ0Ny45MTM1IDgzLjQ2ODggNDQ2LjE0MyA4MS4xMjRaTTQ1MS44MzczIDYzLjc3NzhRNDQ5LjA4NTggNjMuNzc3OCA0NDcuNjE0NCA2NS43OTk2UTQ0Ni4xNDMgNjcuODIxMyA0NDYuMTQzIDcxLjYyNTVRNDQ2LjE0MyA3NS40Mjk3IDQ0Ny42MTQ0IDc3LjQ1MTRRNDQ5LjA4NTggNzkuNDczMSA0NTEuODM3MyA3OS40NzMxUTQ1NC41ODg4IDc5LjQ3MzEgNDU2LjAzNjMgNzcuNDYzNFE0NTcuNDgzOCA3NS40NTM2IDQ1Ny40ODM4IDcxLjYyNTVRNDU3LjQ4MzggNjcuNzk3NCA0NTYuMDM2MyA2NS43ODc2UTQ1NC41ODg4IDYzLjc3NzggNDUxLjgzNzMgNjMuNzc3OFoiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTQ3MS4zMDI3IDU4LjIwMzFINDc5Ljg2ODJWODVINDcxLjMwMjdaTTQ3MS4zMDI3IDQ3Ljc3MTVINDc5Ljg2ODJWNTQuNzU3OEg0NzEuMzAyN1oiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTUxMy40OTc3IDcxLjUyOThWNzMuOTcwMkg0OTMuNDcxOFE0OTMuNzgyOCA3Ni45ODQ5IDQ5NS42NDkgNzguNDkyMlE0OTcuNTE1MiA3OS45OTk1IDUwMC44NjQ4IDc5Ljk5OTVRNTAzLjU2ODUgNzkuOTk5NSA1MDYuNDAzNyA3OS4xOThRNTA5LjIzODkgNzguMzk2NSA1MTIuMjI5NiA3Ni43Njk1VjgzLjM3M1E1MDkuMTkxIDg0LjUyMTUgNTA2LjE1MjQgODUuMTA3N1E1MDMuMTEzOSA4NS42OTM4IDUwMC4wNzUzIDg1LjY5MzhRNDkyLjgwMTkgODUuNjkzOCA0ODguNzcwNCA4MS45OTczUTQ4NC43Mzg5IDc4LjMwMDggNDg0LjczODkgNzEuNjI1NVE0ODQuNzM4OSA2NS4wNjk4IDQ4OC42OTg2IDYxLjMxMzVRNDkyLjY1ODMgNTcuNTU3MSA0OTkuNTk2OCA1Ny41NTcxUTUwNS45MTMyIDU3LjU1NzEgNTA5LjcwNTQgNjEuMzYxM1E1MTMuNDk3NyA2NS4xNjU1IDUxMy40OTc3IDcxLjUyOThaTTUwNC42OTMgNjguNjgyNlE1MDQuNjkzIDY2LjI0MjIgNTAzLjI2OTQgNjQuNzQ2OFE1MDEuODQ1OCA2My4yNTE1IDQ5OS41NDg5IDYzLjI1MTVRNDk3LjA2MDYgNjMuMjUxNSA0OTUuNTA1NSA2NC42NTExUTQ5My45NTAzIDY2LjA1MDggNDkzLjU2NzUgNjguNjgyNloiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTUzOC41Mzc4IDY1LjUwMDVRNTM3LjQxMzMgNjQuOTc0MSA1MzYuMzAwNyA2NC43MjI5UTUzNS4xODgyIDY0LjQ3MTcgNTM0LjA2MzcgNjQuNDcxN1E1MzAuNzYxOSA2NC40NzE3IDUyOC45Nzk0IDY2LjU4OTFRNTI3LjE5NyA2OC43MDY1IDUyNy4xOTcgNzIuNjU0M1Y4NUg1MTguNjMxNVY1OC4yMDMxSDUyNy4xOTdWNjIuNjA1NVE1MjguODQ3OSA1OS45NzM2IDUzMC45ODkyIDU4Ljc2NTRRNTMzLjEzMDYgNTcuNTU3MSA1MzYuMTIxMyA1Ny41NTcxUTUzNi41NTIgNTcuNTU3MSA1MzcuMDU0NCA1Ny41OTNRNTM3LjU1NjggNTcuNjI4OSA1MzguNTEzOSA1Ny43NDg1WiIgZmlsbD0iIzIzMzUyYyIgLz48L2c+PC9zdmc+Cg==" alt="Schmierpapier" width="600" height="136">
         </a>
         <span class="version">
-          v 0.7.5
+          v 0.8.0
         </span>
       </div>
       <div class="toolbar-groups" id="toolbarGroups">
@@ -2862,6 +2914,12 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
               Geodreieck
             </span>
           </button>
+          <button id="functionTemplateToggle" title="Funktionsschablone (Y halten)" aria-label="Funktionsschablone" aria-pressed="false">
+            <svg width="26" height="23" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 3Q13 38 26 3Z" fill="#e2eced"/>
+              <path d="M6 8c6-11 9 10 16 0" stroke="#847119"/>
+            </svg>
+          </button>
         </div>
         <div class="toolbar-group paging" data-toolbar-group="format" role="group" aria-label="Schrift und Beschriftung">
           <span class="relation-buttons">
@@ -3170,7 +3228,7 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
         <div class="help-head">
           <div>
             <h2 id="helpTitle">Schmierpapier · Hilfe</h2>
-            <p>Alle Werkzeuge und Tastenkürzel · v 0.7.5</p>
+            <p>Alle Werkzeuge und Tastenkürzel · v 0.8.0</p>
           </div>
           <button id="helpClose" title="Hilfe schließen (Esc)" aria-label="Hilfe schließen">✕</button>
         </div>
@@ -3206,6 +3264,15 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.",
+    "Funktionsschablone": "Funktionsschablone",
+    "Funktionsschablone (Y halten)": "Funktionsschablone (Y halten)",
+    "Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.",
+    "Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.": "Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.",
+    "Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.",
+    "Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.": "Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.",
+    "Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.": "Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.",
+    "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.": "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.",
     "Für diese Rechnung brauchst du die normale runde Klammer in der mittleren Zeile, ganz links. Hoch/Runter wechselt die Größe, Links/Rechts die Form. Bestätige ohne Strg oder Shift; die großen Formen gehören nicht zu diesem Schritt.": "Für diese Rechnung brauchst du die normale runde Klammer in der mittleren Zeile, ganz links. Hoch/Runter wechselt die Größe, Links/Rechts die Form. Bestätige ohne Strg oder Shift; die großen Formen gehören nicht zu diesem Schritt.",
     "Datei laden (Strg+O oder O halten)": "Datei laden (Strg+O oder O halten)",
     "Durchstreichen (S halten)": "Durchstreichen (S halten)",
@@ -3335,7 +3402,7 @@ const LOCALE_DE = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Hilfe",
-    "Alle Werkzeuge und Tastenkürzel · v 0.7.5": "Alle Werkzeuge und Tastenkürzel · v 0.7.5",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.0": "Alle Werkzeuge und Tastenkürzel · v 0.8.0",
     "Hilfe schließen (Esc)": "Hilfe schließen (Esc)",
     "Hilfe schließen": "Hilfe schließen",
     "Hilfe durchsuchen": "Hilfe durchsuchen",
@@ -3369,7 +3436,7 @@ const LOCALE_DE = {
     "Beschriftung beendet. Nicht eingegebene Marken bleiben leer.": "Beschriftung beendet. Nicht eingegebene Marken bleiben leer.",
     "Dieser Zahlenstrahl hat außer dem unbeschrifteten Nullpunkt noch keine großen Marken.": "Dieser Zahlenstrahl hat außer dem unbeschrifteten Nullpunkt noch keine großen Marken.",
     "Große Teilstriche des Zahlenstrahls beschriften": "Große Teilstriche des Zahlenstrahls beschriften",
-    "Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.": "Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.",
+    "Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.": "Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.",
     "Zuerst mit links den Nullpunkt setzen.": "Zuerst mit links den Nullpunkt setzen.",
     "Geodreieck: Nullpunkt auf einen Rasterkreuzpunkt klicken. Danach am Nullpunkt schieben oder an einer Spitze drehen.": "Geodreieck: Nullpunkt auf einen Rasterkreuzpunkt klicken. Danach am Nullpunkt schieben oder an einer Spitze drehen.",
     "Geodreieck: Nullpunkt greifen zum Schieben, Spitzen zum Drehen, rechte Maustaste an einer Kante zum Zeichnen.": "Geodreieck: Nullpunkt greifen zum Schieben, Spitzen zum Drehen, rechte Maustaste an einer Kante zum Zeichnen.",
@@ -4160,6 +4227,7 @@ const LOCALE_DE = {
     }
   ],
   "helpAdditions": [
+    {"title": "Funktionsschablone", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Eine Einheit entspricht 10 mm (zwei Schreibkästchen). Ziehe mit der Maus einen der vier Punkte auf eine Rasterkreuzung. Die Parabelspitze oder der Nullpunkt von Sinus, Kosinus oder Tangens wird zur Drehachse. Der obere Griff dreht und rastet nahe Vielfachen von 45 Grad ein. Shift erlaubt freie Drehung. Mit gedrückter rechter Maustaste an der Außenparabel oder in einer der drei inneren Kurven entlangfahren.</p><p>Y halten startet die Tastaturbedienung. Pfeile verschieben den Drehpunkt, Tab wechselt die Kurve und ihren Drehpunkt. Enter oder die Werkzeugtaste bestätigt. In der Drehphase schaltet Leertaste zwischen 45-Grad-Rastung und 1-Grad-Schritten um. Dann Anfang und Ende mit Links/Rechts wählen und jeweils bestätigen. Esc verwirft den begonnenen Abschnitt oder schließt die Schablone. Halte Y erneut, um sie direkt auszublenden. Zeichnungen bleiben zusammenhängende Bleistiftstriche für Radierer, Rückgängig, Datei und PDF.</p>"},
     {
       "title": "Geodreieck und dünne Bleistiftlinien",
       "keywords": "geometrie winkel messen dreieck drehen rotation nullpunkt drehachse spitze transparent bleistift maßstab maßstäblich",
@@ -4168,7 +4236,7 @@ const LOCALE_DE = {
     {
       "title": "Zahlenstrahl mit Pfeil und Teilstrichen",
       "keywords": "zahlenstrahl achse horizontal vertikal pfeil marker teilstriche skala 0,5cm 5mm 1cm nullpunkt ursprung positiv negativ minus koordinaten achsenkreuz vorzeichen",
-      "html": "<p><strong>Zwei Strahlen nacheinander:</strong> Nach dem ersten Zahlenstrahl bleibt das Werkzeug aktiv. Beschrifte die Marken oder lasse sie mit Esc leer und setze anschließend den Startpunkt des zweiten Strahls. Erst nach dem zweiten fertig gezeichneten Strahl wird automatisch zum vorherigen Werkzeug zurückgewechselt. Ungültige Zielpunkte zählen nicht mit. Mit Esc außerhalb der Beschriftungsfelder oder erneutem Klick auf den Zahlenstrahl-Button kannst du früher zum vorherigen Werkzeug zurückkehren.</p><p>Der Button mit dem markierten Pfeil aktiviert das Zahlenstrahl-Werkzeug. Klicke mit links zuerst den Start- und dann den Zielkreuzpunkt an. Die Vorschau rastet waagerecht oder senkrecht ein; am Ziel steht die Pfeilspitze. Strahlen nach links oder oben sind ebenso möglich.</p><p><strong>Nullpunkt am Schnittpunkt:</strong> Kreuzt ein Strahl einen vorhandenen Strahl oder einen normalen waagerechten beziehungsweise senkrechten Strich rechtwinklig, ist dieser Schnittpunkt sein Ursprung. Das gilt auch für passende Bleistiftlinien. Der Nullpunkt hat einen großen Teilstrich, erhält aber <strong>keine Beschriftung und kein Eingabefeld</strong>. Ohne Kreuzung ist der Startpunkt der Ursprung. Bei mehreren Kreuzungen wird die erste passende vorhandene Achse berücksichtigt, danach normale Striche und Bleistiftlinien.</p><p>Die Teilung wird vom Ursprung in beide Richtungen aufgebaut: kleine Teilstriche alle 5 mm, große alle 10 mm. Zur Pfeilspitze zählen die Marken positiv, in Gegenrichtung negativ. Die Marken des neuen und des bereits vorhandenen Zahlenstrahls richten sich am gemeinsamen Nullpunkt aus.</p><p><strong>Immer händisch beschriften:</strong> Nach dem Zeichnen erscheinen leere Eingabefelder neben den großen Teilstrichen. Es werden keine Zahlen automatisch eingesetzt oder übernommen. Trage die gewünschten positiven und negativen Werte selbst ein. Die Felder werden zuerst vom Nullpunkt zur Spitze, danach vom Nullpunkt rückwärts angeboten. Obere Zahlentasten funktionieren in diesen Textfeldern normal; bis zu zwölf Zeichen je Marke sind möglich.</p><p><strong>Beide Strahlen nach einer Kreuzung:</strong> Zuerst beschriftest du den neu gezeichneten Strahl. Anschließend werden die Felder des gekreuzten älteren Strahls angeboten – <strong>auch wenn er bisher keine Zahlen hatte</strong>. Alte Beschriftungen der betroffenen älteren Achse werden beim Kreuzen geleert, damit keine falsche Nummerierung stehen bleibt. Neue Zahlen musst du selbst eintragen; die Anwendung nummeriert nichts automatisch.</p><p>Mit <strong>Enter oder Tab</strong> speicherst du deine Eingabe und gehst zur nächsten Marke. <strong>Esc</strong> lässt die aktuelle und die übrigen Marken <strong>dieses Strahls</strong> leer; steht danach noch die andere Achse an, werden deren Felder als Nächstes angeboten. Erneutes Esc lässt auch diese leer. Ein Klick außerhalb beendet den gesamten Ablauf; bereits eingegebene Werte bleiben erhalten.</p><p>Später kannst du mit dem Stift auf die Achse doppelklicken oder eine vorhandene Beschriftung anklicken, um ihre Felder erneut zu öffnen. Zahlenstrahlen und gespeicherte Marken bleiben in .schmier-Dateien erhalten und erscheinen in PDF und Druck. Leere Eingabefelder werden nicht mitgedruckt. Der Radierer entfernt den ganzen Strahl, wenn du Achse, Teilstrich oder Pfeilspitze berührst.</p><p>Rückgängig kann Eingaben zurücknehmen. Das Einfügen der zweiten Achse und das Leeren der alten Beschriftung gehören zu einem gemeinsamen Rückgängig-Schritt. Beim Kopieren oder Verschieben müssen beide Endpunkte im Bereich liegen, damit der gesamte Strahl mit übernommen wird.</p>"
+      "html": "<p>Pfeile wechseln beim Beschriften zwischen benachbarten Feldern. Enter bestätigt das aktuelle Feld und ruft vor dem Abschluss alle übersprungenen Felder wieder auf. Bestätige eine leere Eingabe mit Enter, wenn die Marke leer bleiben soll.</p><p><strong>Zwei Strahlen nacheinander:</strong> Nach dem ersten Zahlenstrahl bleibt das Werkzeug aktiv. Beschrifte die Marken oder lasse sie mit Esc leer und setze anschließend den Startpunkt des zweiten Strahls. Erst nach dem zweiten fertig gezeichneten Strahl wird automatisch zum vorherigen Werkzeug zurückgewechselt. Ungültige Zielpunkte zählen nicht mit. Mit Esc außerhalb der Beschriftungsfelder oder erneutem Klick auf den Zahlenstrahl-Button kannst du früher zum vorherigen Werkzeug zurückkehren.</p><p>Der Button mit dem markierten Pfeil aktiviert das Zahlenstrahl-Werkzeug. Klicke mit links zuerst den Start- und dann den Zielkreuzpunkt an. Die Vorschau rastet waagerecht oder senkrecht ein; am Ziel steht die Pfeilspitze. Strahlen nach links oder oben sind ebenso möglich.</p><p><strong>Nullpunkt am Schnittpunkt:</strong> Kreuzt ein Strahl einen vorhandenen Strahl oder einen normalen waagerechten beziehungsweise senkrechten Strich rechtwinklig, ist dieser Schnittpunkt sein Ursprung. Das gilt auch für passende Bleistiftlinien. Der Nullpunkt hat einen großen Teilstrich, erhält aber <strong>keine Beschriftung und kein Eingabefeld</strong>. Ohne Kreuzung ist der Startpunkt der Ursprung. Bei mehreren Kreuzungen wird die erste passende vorhandene Achse berücksichtigt, danach normale Striche und Bleistiftlinien.</p><p>Die Teilung wird vom Ursprung in beide Richtungen aufgebaut: kleine Teilstriche alle 5 mm, große alle 10 mm. Zur Pfeilspitze zählen die Marken positiv, in Gegenrichtung negativ. Die Marken des neuen und des bereits vorhandenen Zahlenstrahls richten sich am gemeinsamen Nullpunkt aus.</p><p><strong>Immer händisch beschriften:</strong> Nach dem Zeichnen erscheinen leere Eingabefelder neben den großen Teilstrichen. Es werden keine Zahlen automatisch eingesetzt oder übernommen. Trage die gewünschten positiven und negativen Werte selbst ein. Die Felder werden zuerst vom Nullpunkt zur Spitze, danach vom Nullpunkt rückwärts angeboten. Obere Zahlentasten funktionieren in diesen Textfeldern normal; bis zu zwölf Zeichen je Marke sind möglich.</p><p><strong>Beide Strahlen nach einer Kreuzung:</strong> Zuerst beschriftest du den neu gezeichneten Strahl. Anschließend werden die Felder des gekreuzten älteren Strahls angeboten – <strong>auch wenn er bisher keine Zahlen hatte</strong>. Alte Beschriftungen der betroffenen älteren Achse werden beim Kreuzen geleert, damit keine falsche Nummerierung stehen bleibt. Neue Zahlen musst du selbst eintragen; die Anwendung nummeriert nichts automatisch.</p><p>Mit <strong>Enter oder Tab</strong> speicherst du deine Eingabe und gehst zur nächsten Marke. <strong>Esc</strong> lässt die aktuelle und die übrigen Marken <strong>dieses Strahls</strong> leer; steht danach noch die andere Achse an, werden deren Felder als Nächstes angeboten. Erneutes Esc lässt auch diese leer. Ein Klick außerhalb beendet den gesamten Ablauf; bereits eingegebene Werte bleiben erhalten.</p><p>Später kannst du mit dem Stift auf die Achse doppelklicken oder eine vorhandene Beschriftung anklicken, um ihre Felder erneut zu öffnen. Zahlenstrahlen und gespeicherte Marken bleiben in .schmier-Dateien erhalten und erscheinen in PDF und Druck. Leere Eingabefelder werden nicht mitgedruckt. Der Radierer entfernt den ganzen Strahl, wenn du Achse, Teilstrich oder Pfeilspitze berührst.</p><p>Rückgängig kann Eingaben zurücknehmen. Das Einfügen der zweiten Achse und das Leeren der alten Beschriftung gehören zu einem gemeinsamen Rückgängig-Schritt. Beim Kopieren oder Verschieben müssen beide Endpunkte im Bereich liegen, damit der gesamte Strahl mit übernommen wird.</p>"
     },
     {
       "title": "Zirkel: Kreise und Kreisbögen zeichnen",
@@ -4418,6 +4486,15 @@ LOCALE_DE.dynamicPatterns = [];
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "When labelling number lines, use arrow keys to move between fields. Enter revisits skipped fields.",
+    "Funktionsschablone": "Function template",
+    "Funktionsschablone (Y halten)": "Function template (hold Y)",
+    "Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Template: arrow keys move the pivot. Tab switches curves. Enter or Y confirms.",
+    "Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.": "Template: Left/Right rotates. Space switches between snapping and free rotation. Enter or Y confirms.",
+    "Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Template: Left/Right moves the start. Tab switches curves. Enter or Y confirms.",
+    "Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.": "Template: Left/Right moves the end. Enter or Y draws the segment.",
+    "Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.": "Template: drag a pivot, rotate with the handle, right-drag to trace a curve. Shift releases angle snapping.",
+    "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.": "Function template for parabola, sine, cosine and tangent with mouse and keyboard operation.",
     "Für diese Rechnung brauchst du die normale runde Klammer in der mittleren Zeile, ganz links. Hoch/Runter wechselt die Größe, Links/Rechts die Form. Bestätige ohne Strg oder Shift; die großen Formen gehören nicht zu diesem Schritt.": "This calculation needs the normal round bracket in the middle row, at the far left. Up/Down change size, Left/Right shape. Confirm without Ctrl or Shift; large forms are not part of this step.",
     "Datei laden (Strg+O oder O halten)": "Load file (Ctrl+O or hold O)",
     "Durchstreichen (S halten)": "Strike through (hold S)",
@@ -4547,7 +4624,7 @@ const LOCALE_EN = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "A4 · 5 mm grid · 1 character per cell",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "A4 · Millimetre paper · Drawing: 1 mm · Writing: 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Help",
-    "Alle Werkzeuge und Tastenkürzel · v 0.7.5": "All tools and keyboard shortcuts · v 0.7.5",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.0": "All tools and keyboard shortcuts · v 0.8.0",
     "Hilfe schließen (Esc)": "Close help (Esc)",
     "Hilfe schließen": "Close help",
     "Hilfe durchsuchen": "Search help",
@@ -4581,7 +4658,7 @@ const LOCALE_EN = {
     "Beschriftung beendet. Nicht eingegebene Marken bleiben leer.": "Labelling finished. Unentered labels stay blank.",
     "Dieser Zahlenstrahl hat außer dem unbeschrifteten Nullpunkt noch keine großen Marken.": "This number line has no large ticks except its unlabelled origin.",
     "Große Teilstriche des Zahlenstrahls beschriften": "Label the large number-line ticks",
-    "Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.": "Enter the label manually. Enter: save and next. Esc: leave the remaining labels of this axis blank.",
+    "Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.": "Arrows change fields. Enter confirms and returns to skipped fields. Esc skips the rest.",
     "Zuerst mit links den Nullpunkt setzen.": "First left-click to place the zero point.",
     "Geodreieck: Nullpunkt auf einen Rasterkreuzpunkt klicken. Danach am Nullpunkt schieben oder an einer Spitze drehen.": "Set square: click a grid intersection to place zero. Drag zero to move or a vertex to rotate.",
     "Geodreieck: Nullpunkt greifen zum Schieben, Spitzen zum Drehen, rechte Maustaste an einer Kante zum Zeichnen.": "Set square: drag zero to move, vertices to rotate, right-drag an edge to draw.",
@@ -5377,7 +5454,7 @@ const LOCALE_EN = {
     },
     {
       "title": "Number lines with arrows and ticks",
-      "html": "<p>Activate Number line, then left-click a start and end intersection. The arrow points to the end; horizontal and vertical directions are allowed, including left and up. After the first line the tool stays active. Finish its labels or skip them with Esc, then draw the second line. After the second valid line, the previous tool is restored automatically. Esc outside label fields or clicking the tool button ends earlier.</p><p>A perpendicular intersection with an existing number line, ordinary horizontal/vertical line or suitable pencil line becomes the origin. Existing number lines take priority, then ordinary lines, then pencil lines. Without a crossing the start is the origin. It has a large tick but no label or field. Ticks run every 5 mm, large ticks every 10 mm, phased from the origin. Towards the arrow is positive, backwards negative.</p><p>Labels are always entered by hand, never auto-filled. Empty fields appear at large nonzero ticks, first towards the arrow, then backwards. Enter/Tab saves and advances. Esc leaves the current and remaining fields of that axis empty, then offers any affected older axis. Another Esc skips that axis. Clicking outside ends the whole label sequence but keeps entered values. Up to 12 characters per label.</p><p>When a new line crosses an older number line, both tick layouts use the common origin. Old labels on affected axes are cleared, even if none were previously entered. After labelling the new line, you are offered fields for the old one. Values must be entered manually. Adding the new axis and clearing old labels form one undo step.</p><p>With the pen active, double-click an axis or click an existing label to edit labels again. The eraser removes the whole number line when touching its axis, ticks or arrow. Labels and lines survive save/load and PDF/print; empty input fields are omitted. Region copying requires both endpoints inside the selected rectangle.</p>",
+      "html": "<p>Arrow keys move between adjacent label fields. Enter confirms the current field and returns to any skipped fields before finishing. Confirm a blank field with Enter to leave the label empty.</p><p>Activate Number line, then left-click a start and end intersection. The arrow points to the end; horizontal and vertical directions are allowed, including left and up. After the first line the tool stays active. Finish its labels or skip them with Esc, then draw the second line. After the second valid line, the previous tool is restored automatically. Esc outside label fields or clicking the tool button ends earlier.</p><p>A perpendicular intersection with an existing number line, ordinary horizontal/vertical line or suitable pencil line becomes the origin. Existing number lines take priority, then ordinary lines, then pencil lines. Without a crossing the start is the origin. It has a large tick but no label or field. Ticks run every 5 mm, large ticks every 10 mm, phased from the origin. Towards the arrow is positive, backwards negative.</p><p>Labels are always entered by hand, never auto-filled. Empty fields appear at large nonzero ticks, first towards the arrow, then backwards. Enter/Tab saves and advances. Esc leaves the current and remaining fields of that axis empty, then offers any affected older axis. Another Esc skips that axis. Clicking outside ends the whole label sequence but keeps entered values. Up to 12 characters per label.</p><p>When a new line crosses an older number line, both tick layouts use the common origin. Old labels on affected axes are cleared, even if none were previously entered. After labelling the new line, you are offered fields for the old one. Values must be entered manually. Adding the new axis and clearing old labels form one undo step.</p><p>With the pen active, double-click an axis or click an existing label to edit labels again. The eraser removes the whole number line when touching its axis, ticks or arrow. Labels and lines survive save/load and PDF/print; empty input fields are omitted. Region copying requires both endpoints inside the selected rectangle.</p>",
       "keywords": ""
     },
     {
@@ -5392,6 +5469,7 @@ const LOCALE_EN = {
     }
   ],
   "helpAdditions": [
+    {"title": "Function template", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>One unit is 10 mm (two writing squares). Drag one of the four pivots to a grid intersection. Rotate around the vertex of the parabola or the origin of sine, cosine or tangent. The top handle snaps near multiples of 45 degrees. Hold Shift for free rotation. Right-drag along the outer parabola or one of the three inner curves.</p><p>Hold Y for keyboard operation. Use arrows to move the pivot, Tab to select a curve and pivot, and Enter or the tool key to confirm. While rotating, Space switches between 45-degree snapping and 1-degree steps. Then choose the start and end with Left/Right and confirm each. Escape cancels the pending segment or closes the template. Hold Y again to hide it directly. The result is a continuous pencil stroke that can be erased, undone, saved and exported to PDF.</p>"},
     {
       "title": "Fullscreen",
       "keywords": "fullscreen full screen plein écran vollbild bildschirm",
@@ -5642,8 +5720,8 @@ LOCALE_EN.dynamicPatterns = [
         ],
         [/^(Positive|Negative) Marke (\d+) von (\d+), Zahlenstrahl (\d+)$/, m => `${m[1]} label ${m[2]} of ${m[3]}, number line ${m[4]}`
         ],
-        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · händisch eintragen · Enter: weiter · Esc: diesen Strahl überspringen$/,
-          m => `Number line ${m[1]} · ${m[2]} label ${m[3]}/${m[4]} · enter manually · Enter: next · Esc: skip axis`
+        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · Pfeile: Feld wechseln · Enter: bestätigen · Esc: diesen Strahl überspringen$/,
+          m => `Number line ${m[1]} · ${m[2]} label ${m[3]}/${m[4]} · Arrows: change field · Enter: confirm · Esc: skip axis`
         ]
       ];
 
@@ -5651,6 +5729,15 @@ LOCALE_EN.dynamicPatterns = [
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Lors de la graduation des axes, les flèches changent de champ et Entrée revient aux champs sautés.",
+    "Funktionsschablone": "Gabarit de fonctions",
+    "Funktionsschablone (Y halten)": "Gabarit de fonctions (maintenir Y)",
+    "Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Gabarit : les flèches déplacent le pivot. Tab change de courbe. Entrée ou Y confirme.",
+    "Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.": "Gabarit : Gauche/Droite fait tourner. Espace bascule entre crans et rotation libre. Entrée ou Y confirme.",
+    "Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Gabarit : Gauche/Droite choisit le début. Tab change de courbe. Entrée ou Y confirme.",
+    "Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.": "Gabarit : Gauche/Droite choisit la fin. Entrée ou Y trace le segment.",
+    "Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.": "Gabarit : déplacez un pivot, tournez avec la poignée, tracez avec le bouton droit. Maj désactive les crans.",
+    "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.": "Gabarit de parabole, sinus, cosinus et tangente utilisable à la souris et au clavier.",
     "Für diese Rechnung brauchst du die normale runde Klammer in der mittleren Zeile, ganz links. Hoch/Runter wechselt die Größe, Links/Rechts die Form. Bestätige ohne Strg oder Shift; die großen Formen gehören nicht zu diesem Schritt.": "Ce calcul demande la parenthèse normale de la ligne centrale, tout à gauche. Haut/Bas changent la taille, Gauche/Droite la forme. Valide sans Ctrl ni Maj ; les grandes formes ne conviennent pas à cette étape.",
     "Datei laden (Strg+O oder O halten)": "Charger un fichier (Ctrl+O ou maintenir O)",
     "Durchstreichen (S halten)": "Barrer (maintenir S)",
@@ -5780,7 +5867,7 @@ const LOCALE_FR = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "A4 · Quadrillage 5 mm · 1 caractère par case",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "A4 · Papier millimétré · Dessin : 1 mm · Écriture : 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Aide",
-    "Alle Werkzeuge und Tastenkürzel · v 0.7.5": "Tous les outils et raccourcis · v 0.7.5",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.0": "Tous les outils et raccourcis · v 0.8.0",
     "Hilfe schließen (Esc)": "Fermer l’aide (Échap)",
     "Hilfe schließen": "Fermer l’aide",
     "Hilfe durchsuchen": "Rechercher dans l’aide",
@@ -5814,7 +5901,7 @@ const LOCALE_FR = {
     "Beschriftung beendet. Nicht eingegebene Marken bleiben leer.": "Saisie terminée. Les graduations non renseignées restent vides.",
     "Dieser Zahlenstrahl hat außer dem unbeschrifteten Nullpunkt noch keine großen Marken.": "Cet axe n’a pas de grandes graduations en dehors de son origine sans texte.",
     "Große Teilstriche des Zahlenstrahls beschriften": "Renseigner les grandes graduations de l’axe",
-    "Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.": "Saisir la valeur à la main. Entrée : enregistrer et continuer. Échap : laisser vides les graduations restantes de cet axe.",
+    "Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.": "Les flèches changent de champ. Entrée confirme et revient aux champs sautés. Échap passe le reste.",
     "Zuerst mit links den Nullpunkt setzen.": "Place d’abord le zéro par un clic gauche.",
     "Geodreieck: Nullpunkt auf einen Rasterkreuzpunkt klicken. Danach am Nullpunkt schieben oder an einer Spitze drehen.": "Équerre : place le zéro sur une intersection. Saisis le zéro pour déplacer ou un sommet pour tourner.",
     "Geodreieck: Nullpunkt greifen zum Schieben, Spitzen zum Drehen, rechte Maustaste an einer Kante zum Zeichnen.": "Équerre : saisis le zéro pour déplacer, les sommets pour tourner, trace au bouton droit sur un bord.",
@@ -6610,7 +6697,7 @@ const LOCALE_FR = {
     },
     {
       "title": "Axes gradués avec flèches et graduations",
-      "html": "<p>Active Axe gradué puis clique sur le départ et l’arrivée. La flèche pointe vers l’arrivée ; l’axe reste horizontal ou vertical, y compris vers la gauche ou le haut. Après le premier axe, l’outil reste actif. Termine les graduations ou passe-les avec Échap, puis trace le second axe. Après le deuxième axe valide, l’outil précédent est restauré. Échap hors des champs ou un clic sur le bouton permet de terminer plus tôt.</p><p>Une intersection perpendiculaire avec un axe existant, un trait normal horizontal/vertical ou un trait de crayon adapté devient l’origine. Les axes existants ont priorité, puis les traits normaux, puis le crayon. Sans croisement, le départ est l’origine. Elle porte un grand trait mais ni texte ni champ. Les petits traits sont tous les 5 mm, les grands tous les 10 mm depuis l’origine. Vers la flèche : positif ; en sens inverse : négatif.</p><p>Les valeurs sont toujours saisies à la main, jamais préremplies. Des champs vides apparaissent aux grandes graduations non nulles, d’abord vers la flèche puis en sens inverse. Entrée/Tab enregistre et avance. Échap laisse vides le champ courant et les suivants de cet axe, puis propose l’ancien axe concerné. Un nouvel Échap le passe aussi. Cliquer dehors termine toute la saisie en conservant les valeurs entrées. Maximum : 12 caractères par graduation.</p><p>Quand le nouvel axe croise un ancien axe, leurs graduations se calent sur l’origine commune. Les anciennes valeurs des axes concernés sont effacées, même s’il n’y en avait pas. Après le nouvel axe, les champs de l’ancien sont proposés. Tout reste manuel. Ajouter l’axe et effacer les anciennes valeurs forme une seule étape d’annulation.</p><p>Avec le stylo, double-clique sur l’axe ou clique sur une valeur pour la modifier. La gomme retire l’axe entier en touchant son trait, une graduation ou la flèche. Axes et valeurs sont conservés en .schmier, PDF et impression ; les champs vides sont omis. La copie d’une zone exige les deux extrémités dans le rectangle.</p>",
+      "html": "<p>Les flèches déplacent le focus vers les champs voisins. Entrée confirme le champ actuel et revient aux champs sautés avant de terminer. Confirmez un champ vide avec Entrée pour laisser la graduation sans texte.</p><p>Active Axe gradué puis clique sur le départ et l’arrivée. La flèche pointe vers l’arrivée ; l’axe reste horizontal ou vertical, y compris vers la gauche ou le haut. Après le premier axe, l’outil reste actif. Termine les graduations ou passe-les avec Échap, puis trace le second axe. Après le deuxième axe valide, l’outil précédent est restauré. Échap hors des champs ou un clic sur le bouton permet de terminer plus tôt.</p><p>Une intersection perpendiculaire avec un axe existant, un trait normal horizontal/vertical ou un trait de crayon adapté devient l’origine. Les axes existants ont priorité, puis les traits normaux, puis le crayon. Sans croisement, le départ est l’origine. Elle porte un grand trait mais ni texte ni champ. Les petits traits sont tous les 5 mm, les grands tous les 10 mm depuis l’origine. Vers la flèche : positif ; en sens inverse : négatif.</p><p>Les valeurs sont toujours saisies à la main, jamais préremplies. Des champs vides apparaissent aux grandes graduations non nulles, d’abord vers la flèche puis en sens inverse. Entrée/Tab enregistre et avance. Échap laisse vides le champ courant et les suivants de cet axe, puis propose l’ancien axe concerné. Un nouvel Échap le passe aussi. Cliquer dehors termine toute la saisie en conservant les valeurs entrées. Maximum : 12 caractères par graduation.</p><p>Quand le nouvel axe croise un ancien axe, leurs graduations se calent sur l’origine commune. Les anciennes valeurs des axes concernés sont effacées, même s’il n’y en avait pas. Après le nouvel axe, les champs de l’ancien sont proposés. Tout reste manuel. Ajouter l’axe et effacer les anciennes valeurs forme une seule étape d’annulation.</p><p>Avec le stylo, double-clique sur l’axe ou clique sur une valeur pour la modifier. La gomme retire l’axe entier en touchant son trait, une graduation ou la flèche. Axes et valeurs sont conservés en .schmier, PDF et impression ; les champs vides sont omis. La copie d’une zone exige les deux extrémités dans le rectangle.</p>",
       "keywords": ""
     },
     {
@@ -6625,6 +6712,7 @@ const LOCALE_FR = {
     }
   ],
   "helpAdditions": [
+    {"title": "Gabarit de fonctions", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Une unité correspond à 10 mm (deux carreaux). Faites glisser un des quatre pivots sur une intersection. Tournez autour du sommet de la parabole ou de l’origine du sinus, du cosinus ou de la tangente. La poignée supérieure s’enclenche près des multiples de 45 degrés. Maintenez Maj pour tourner librement. Tracez la parabole extérieure ou une courbe intérieure avec le bouton droit enfoncé.</p><p>Maintenez Y pour utiliser le clavier. Les flèches déplacent le pivot et Tab change de courbe et de pivot. Entrée ou la touche de l’outil confirme. Pendant la rotation, Espace alterne entre les crans de 45 degrés et les pas de 1 degré. Choisissez ensuite le début et la fin avec Gauche/Droite et confirmez chaque point. Échap annule le segment en cours ou ferme le gabarit. Maintenez Y à nouveau pour le masquer directement. Le trait continu peut être gommé, annulé, enregistré et exporté en PDF.</p>"},
     {
       "title": "Plein écran",
       "keywords": "fullscreen full screen plein écran vollbild bildschirm",
@@ -6875,8 +6963,8 @@ LOCALE_FR.dynamicPatterns = [
         ],
         [/^(Positive|Negative) Marke (\d+) von (\d+), Zahlenstrahl (\d+)$/, m => `Graduation ${m[1]==='Positive'?'positive':'négative'} ${m[2]} sur ${m[3]}, axe ${m[4]}`
         ],
-        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · händisch eintragen · Enter: weiter · Esc: diesen Strahl überspringen$/,
-          m => `Axe ${m[1]} · graduation ${m[2]==='positive'?'positive':'négative'} ${m[3]}/${m[4]} · saisir à la main · Entrée : continuer · Échap : passer l’axe`
+        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · Pfeile: Feld wechseln · Enter: bestätigen · Esc: diesen Strahl überspringen$/,
+          m => `Axe ${m[1]} · graduation ${m[2]==='positive'?'positive':'négative'} ${m[3]}/${m[4]} · Flèches : changer de champ · Entrée : confirmer · Échap : passer cet axe`
         ]
       ];
 
@@ -7091,7 +7179,7 @@ for (const [id, label, key, target, mods = 0] of [
   ['label','Aufgabenbezeichnung','a','#taskLabel'], ['cut','Bereich ausschneiden','x','#cutRegion'],
   ['copy','Bereich kopieren','c','#copyRegion'], ['large','Doppelhohe Schrift','u','#largeMode'],
   ['erase','Radierer','r','.swatch[data-tool="eraser"]'], ['compass','Zirkel','k','#compassToggle'],
-  ['ruler','Geodreieck','g','#geoToggle'], ['axis','Zahlenstrahl','n','#numberLineToggle'],
+  ['ruler','Geodreieck','g','#geoToggle'], ['template','Funktionsschablone','y','#functionTemplateToggle'], ['axis','Zahlenstrahl','n','#numberLineToggle'],
   ['integral','Integrale auswählen','i','#integral'], ['greek','Griechische Zeichen','p','#greek'],
   ['root','Wurzeln auswählen','q','#root'], ['rootDirect','Wurzel einfügen','w',''],
   ['logic','Logikzeichen','l','#logic'], ['sets','Mengenzeichen','m','#sets'],
@@ -7160,6 +7248,14 @@ function normaliseShortcuts(value) {
   for (const definition of shortcutDefinitions) {
     const candidate = value?.[definition.id];
     if (validShortcut(candidate) && candidate !== definition.binding) bindings[definition.id] = candidate;
+  }
+  // Keep old custom layouts when the new template's default is already assigned.
+  if (!bindings.template && shortcutConflicts(bindings).has('template')) {
+    const used = new Set(shortcutDefinitions.filter(definition => definition.id !== 'template')
+      .flatMap(definition => shortcutTriggers(definition, bindings)));
+    bindings.template = ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']
+      .find(trigger => !used.has(trigger));
+    if (!bindings.template) delete bindings.template;
   }
   return shortcutConflicts(bindings).size ? {} : bindings;
 }
@@ -7397,6 +7493,284 @@ window.addEventListener('close',event=>{
   }
 },true);
 
+// Source: src/js/function-template.js [part-01]
+// All coordinates are millimetres. One graph unit is 10 mm on both axes.
+const templateGuides = [
+  { label: 'y = x²', origin: [0, 0], from: -4, to: 4, fn: x => x * x },
+  { label: 'y = sin x', origin: [-10 * Math.PI, -113], from: 0, to: 2 * Math.PI, fn: Math.sin },
+  { label: 'y = cos x', origin: [-10 * Math.PI, -141], from: 0, to: 2 * Math.PI, fn: Math.cos },
+  { label: 'y = tan x', origin: [-12, -65], from: -Math.PI / 4, to: Math.PI / 4, fn: Math.tan }
+].map(guide => {
+  const count = Math.ceil((guide.to - guide.from) * 55);
+  const points = Array.from({ length: count + 1 }, (_, index) => {
+    const x = guide.from + index / count * (guide.to - guide.from);
+    return [guide.origin[0] + x * 10, guide.origin[1] - guide.fn(x) * 10];
+  });
+  return { ...guide, points };
+});
+let functionTemplate = null;
+
+function templatePoint(point, inverse = false) {
+  const { angle, pivot, guide } = functionTemplate;
+  const origin = templateGuides[guide].origin;
+  const from = inverse ? pivot : origin;
+  const to = inverse ? origin : pivot;
+  const radians = (inverse ? -angle : angle) * Math.PI / 180;
+  const x = point[0] - from[0], y = point[1] - from[1];
+  return [to[0] + x * Math.cos(radians) - y * Math.sin(radians),
+    to[1] + x * Math.sin(radians) + y * Math.cos(radians)];
+}
+
+function templatePath(points) {
+  return points.map((point, index) => (index ? 'L' : 'M') + point.join(' ')).join(' ');
+}
+
+function templateRange(guide, start, end) {
+  return templateGuides[guide].points.slice(Math.min(start, end), Math.max(start, end) + 1);
+}
+
+function stopFunctionTemplate() {
+  functionTemplate = null;
+  $('functionTemplateOverlay')?.remove();
+  $('functionTemplateToggle').setAttribute('aria-pressed', 'false');
+}
+
+function templateStatus() {
+  const state = functionTemplate;
+  status(tr({
+    move: 'Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.',
+    rotate: 'Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.',
+    start: 'Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.',
+    end: 'Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.',
+    mouse: 'Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.'
+  }[state.phase]));
+}
+
+function toggleFunctionTemplate(keyboard = false) {
+  if (tutorial) return;
+  if (functionTemplate) { stopFunctionTemplate(); select(pos); return; }
+  finishMark();
+  if (imageSession) cancelImageSession();
+  if (constructionPointTool) cancelConstructionPoint();
+  cancelStretchBracket();
+  hideCompass();
+  if (geo.visible) toggleGeo();
+  cancelNumberLine(true, true);
+  cancelKeyboardLine();
+  cancelRegion();
+  cancelKeyboardArea();
+  cancelStrike();
+  resetCorner();
+  tool = 'pen';
+  const pivot = keyboard
+    ? [Math.max(45, Math.min(165, (pos % COLS + 1) * 5)), Math.max(165, (Math.floor(pos / COLS) + 1) * 5)]
+    : [105, 195];
+  functionTemplate = { page, document: doc, pivot, angle: 0, snap: true, guide: 0, cursor: 220,
+    phase: keyboard ? 'move' : 'mouse', gesture: null, start: null };
+  $('functionTemplateToggle').setAttribute('aria-pressed', 'true');
+  select(pos);
+  renderFunctionTemplate();
+  templateStatus();
+}
+
+function renderFunctionTemplate() {
+  $('functionTemplateOverlay')?.remove();
+  const state = functionTemplate;
+  if (!state) return;
+  if (state.page !== page || state.document !== doc || tutorial) { stopFunctionTemplate(); return; }
+  const root = geoSvg('svg', { id: 'functionTemplateOverlay', class: 'function-template-overlay',
+    viewBox: '0 0 210 297', 'aria-hidden': 'true' }, $('paper'));
+  const [x, y] = state.pivot;
+  const [ox, oy] = templateGuides[state.guide].origin;
+  const body = geoSvg('g', { transform: `translate(${x} ${y}) rotate(${state.angle}) translate(${-ox} ${-oy})` }, root);
+  geoSvg('path', { d: templatePath(templateGuides[0].points) + ' Z', class: 'function-template-body' }, body);
+  for (const [index, guide] of templateGuides.entries()) {
+    const [gx, gy] = guide.origin;
+    if (index) {
+      const first = guide.points[0][0], last = guide.points.at(-1)[0];
+      geoSvg('path', { d: `M${first} ${gy}H${last}`, class: 'function-template-axis' }, body);
+      const ticks = index === 3 ? [-Math.PI / 4, 0, Math.PI / 4] : [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 2 * Math.PI];
+      const labels = index === 3 ? ['−π/4', '0', 'π/4'] : ['0', 'π/2', 'π', '3π/2', '2π'];
+      ticks.forEach((value, i) => {
+        const tx = gx + value * 10;
+        geoSvg('path', { d: `M${tx} ${gy - 1}v2`, class: 'function-template-axis' }, body);
+        geoSvg('text', { x: tx, y: gy + 4.8, 'text-anchor': 'middle' }, body).textContent = labels[i];
+      });
+    }
+    geoSvg('path', { d: templatePath(guide.points), class: 'function-template-guide',
+      'data-guide': index }, body);
+    geoSvg('text', { x: gx + (index ? 5 : -5), y: gy - (index ? 5 : 8) }, body).textContent = guide.label;
+    geoSvg('circle', { cx: gx, cy: gy, r: 2.2, 'data-pivot': index,
+      class: 'function-template-pivot' + (state.guide === index ? ' active' : '') }, body);
+  }
+  geoSvg('text', { x: 0, y: -16, 'text-anchor': 'middle' }, body).textContent = '1 = 10 mm';
+  geoSvg('path', { d: 'M0 -160v-5', class: 'function-template-axis' }, body);
+  geoSvg('circle', { cx: 0, cy: -166, r: 3, class: 'function-template-rotate' }, body);
+  const pending = state.gesture?.kind === 'draw' ? state.gesture : state.phase === 'end'
+    ? { guide: state.guide, start: state.start, end: state.cursor } : null;
+  if (pending) geoSvg('path', { d: templatePath(templateRange(pending.guide, pending.start, pending.end)),
+    class: 'function-template-preview' }, body);
+  if (state.phase === 'start' || state.phase === 'end') {
+    const [cx, cy] = templateGuides[state.guide].points[state.cursor];
+    geoSvg('circle', { cx, cy, r: 1.65, class: 'function-template-pencil' }, body);
+  }
+}
+
+function templateChoosePivot(guide) {
+  const state = functionTemplate;
+  state.pivot = templatePoint(templateGuides[guide].origin);
+  state.guide = guide;
+  state.cursor = Math.floor(templateGuides[guide].points.length / 2);
+}
+
+function nearestTemplateSample(point, guide) {
+  const [x, y] = templatePoint(point, true);
+  let nearest = 0, best = Infinity;
+  templateGuides[guide].points.forEach(([px, py], index) => {
+    const distance = (x - px) ** 2 + (y - py) ** 2;
+    if (distance < best) { best = distance; nearest = index; }
+  });
+  return { index: nearest, distance: best };
+}
+
+function drawTemplateRange(guide, start, end) {
+  const points = templateRange(guide, start, end).map(point => templatePoint(point));
+  addGroupedPencilStroke({ points, page, id: newPencilStrokeId(), dashed: dashedLines() });
+}
+
+function templatePaperPoint(event) {
+  const r = $('paper').getBoundingClientRect();
+  return [(event.clientX - r.left) * 210 / r.width, (event.clientY - r.top) * 297 / r.height];
+}
+
+function templateSnappedPoint([x, y]) {
+  const step = paperTypeAt() === 'millimeter' ? 1 : 5;
+  return [Math.max(0, Math.min(210, Math.round(x / step) * step)),
+    Math.max(0, Math.min(297, Math.round(y / step) * step))];
+}
+
+function templatePointer(event, penTrace = false) {
+  const state = functionTemplate;
+  if (!state || state.page !== page || tutorial) return;
+  const point = event.type === 'pointercancel' ? null : templatePaperPoint(event);
+  const target = event.target;
+  const onBody = target.closest?.('#functionTemplateOverlay');
+  if (event.type === 'pointerdown') {
+    if ((!onBody && !penTrace) || state.gesture || ![0, 2].includes(event.button)) return;
+    if (event.button === 2 || penTrace) {
+      const samples = templateGuides.map((_, guide) => ({ guide, ...nearestTemplateSample(point, guide) }));
+      const { guide, index, distance } = samples.reduce((best, sample) => sample.distance < best.distance ? sample : best);
+      if (distance > 16) return;
+      state.gesture = { kind: 'draw', guide, start: index, end: index, id: event.pointerId };
+    } else if (target.hasAttribute('data-pivot')) {
+      templateChoosePivot(Number(target.dataset.pivot));
+      state.gesture = { kind: 'move', offset: [state.pivot[0] - point[0], state.pivot[1] - point[1]], id: event.pointerId };
+    } else if (target.classList.contains('function-template-rotate')) {
+      state.gesture = { kind: 'rotate', angle: state.angle - templatePointerAngle(point), id: event.pointerId };
+    }
+    if (state.gesture) {
+      state.phase = 'mouse';
+      $('paper').setPointerCapture(event.pointerId);
+    }
+  } else {
+    const gesture = state.gesture;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    if (event.type !== 'pointercancel') {
+      if (gesture.kind === 'move') state.pivot = templateSnappedPoint(point.map((value, i) => value + gesture.offset[i]));
+      if (gesture.kind === 'rotate') {
+        const angle = gesture.angle + templatePointerAngle(point);
+        const snapped = Math.round(angle / 45) * 45;
+        state.angle = !event.shiftKey && Math.abs(angle - snapped) <= 6 ? snapped : angle;
+      }
+      if (gesture.kind === 'draw') gesture.end = nearestTemplateSample(point, gesture.guide).index;
+    }
+    if (event.type !== 'pointermove') {
+      state.gesture = null;
+      if (gesture.kind === 'draw' && event.type === 'pointerup') drawTemplateRange(gesture.guide, gesture.start, gesture.end);
+    }
+  }
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  renderFunctionTemplate();
+}
+
+function templatePointerAngle([x, y]) {
+  const [px, py] = functionTemplate.pivot;
+  return Math.atan2(y - py, x - px) * 180 / Math.PI;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
+    $('paper').addEventListener(type, templatePointer, true);
+  }
+  $('paper').addEventListener('click', event => {
+    if (!event.target.closest?.('#functionTemplateOverlay')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+  $('functionTemplateToggle').onclick = () => toggleFunctionTemplate();
+  $('toolbar').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (functionTemplate && button && !['functionTemplateToggle', 'lineStyleToggle',
+      'zoomIn', 'zoomOut', 'undo', 'redo'].includes(button.id)) stopFunctionTemplate();
+  }, true);
+});
+
+function confirmFunctionTemplate() {
+  const state = functionTemplate;
+  if (!state || state.gesture) return;
+  if (state.phase === 'mouse') state.phase = 'move';
+  else if (state.phase === 'move') state.phase = 'rotate';
+  else if (state.phase === 'rotate') state.phase = 'start';
+  else if (state.phase === 'start') { state.start = state.cursor; state.phase = 'end'; }
+  else {
+    drawTemplateRange(state.guide, state.start, state.cursor);
+    state.start = null;
+    state.phase = 'start';
+  }
+  renderFunctionTemplate();
+  templateStatus();
+}
+
+function handleFunctionTemplateKey(event) {
+  const state = functionTemplate;
+  if (!state || state.gesture || event.target !== $('editor') || event.ctrlKey || event.altKey || event.metaKey) return;
+  const { key } = event;
+  const confirm = key === 'Enter';
+  const arrow = key.startsWith('Arrow');
+  if (!confirm && !arrow && !['Escape', 'Tab', ' '].includes(key)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (key === 'Escape') {
+    if (state.phase === 'end') { state.phase = 'start'; state.start = null; }
+    else { stopFunctionTemplate(); return; }
+  } else if (key === 'Tab' && state.phase !== 'end' && !event.repeat) {
+    templateChoosePivot((state.guide + (event.shiftKey ? 3 : 1)) % templateGuides.length);
+  } else if (confirm && !event.repeat) {
+    confirmFunctionTemplate();
+    return;
+  } else if (state.phase === 'rotate') {
+    if (key === ' ' && !event.repeat) state.snap = !state.snap;
+    if (arrow) {
+      const step = state.snap && !event.shiftKey ? 45 : 1;
+      const direction = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1;
+      state.angle = (Math.round(state.angle / step) + direction) * step % 360;
+    }
+  } else if (arrow && (state.phase === 'move' || state.phase === 'mouse')) {
+    state.phase = 'move';
+    const step = paperTypeAt() === 'millimeter' ? 1 : 5;
+    const offsets = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    state.pivot = templateSnappedPoint(state.pivot.map((value, i) => value + offsets[key][i]));
+  } else if (arrow) {
+    const direction = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1;
+    const points = templateGuides[state.guide].points;
+    state.cursor = Math.max(0, Math.min(points.length - 1, state.cursor + direction * (event.shiftKey ? 16 : 4)));
+  }
+  renderFunctionTemplate();
+  templateStatus();
+}
+window.addEventListener('keydown', handleFunctionTemplateKey, true);
+
 // Source: src/js/keyboard-notice.js [part-01]
 const KEYBOARD_NOTICE_KEY = 'schmierpapier.keyboardNoticeDismissed';
 let keyboardNoticeShown = false;
@@ -7498,7 +7872,7 @@ function actionHoldButton(code, held) {
     return document.querySelectorAll('.swatch[data-tool="marker"]')[Number(code.slice(-1)) - 5];
   if (/^(?:Digit|Numpad)[89]$/.test(code)) return $(code.endsWith('8') ? 'parenOpen' : 'parenClose');
   const ids = {
-    KeyJ: 'lineStyleToggle', KeyH: 'constructionPoint', KeyV: 'fractionInsert', KeyF: 'settingsOpen', KeyA: 'taskLabel', KeyB: 'insertImage', KeyO: 'open', KeyS: 'strikeToggle', KeyG: 'geoToggle', KeyK: 'compassToggle',
+    KeyJ: 'lineStyleToggle', KeyH: 'constructionPoint', KeyV: 'fractionInsert', KeyF: 'settingsOpen', KeyA: 'taskLabel', KeyB: 'insertImage', KeyO: 'open', KeyS: 'strikeToggle', KeyG: 'geoToggle', KeyY: 'functionTemplateToggle', KeyK: 'compassToggle',
     KeyI: 'integral', KeyL: 'logic', KeyM: 'sets', KeyU: 'largeMode', KeyZ: 'percent',
     KeyQ: 'root', KeyW: 'root', KeyN: 'numberLineToggle', KeyR: null, KeyX: 'cutRegion',
     KeyC: 'copyRegion', KeyE: 'pdf', KeyD: 'pageView', PageUp: 'prev', PageDown: 'next',
@@ -9214,8 +9588,9 @@ function status(s) {
 }
 
 // Source: src/js/release-notes.js [part-01]
-const APP_VERSION = '0.7.5';
+const APP_VERSION = '0.8.0';
 const RELEASE_NOTES = [
+  { version: '0.8.0', items: ["Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.", "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung."] },
   { version: '0.7.5', items: ["Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt."] },
   { version: '0.7.0', items: ["Beim Einfügen eines Bruchs stehen Zähler und Nenner rechtsbündig untereinander.", "Unter „Einstellungen → Tasten neu belegen“ kannst du die Tastenkürzel anpassen.", "Return und Nummernblock-Enter können beide ein Gleichzeichen schreiben. Doppelte Belegungen werden vor dem Speichern markiert."] },
   { version: '0.6.5', items: ["Vorschau und Piktogramme der Homepage liegen als separate SVG-Dateien vor; auch die handschriftliche Beispielrechnung ist vektorisiert.", "Homepage in HTML, CSS, JavaScript, Sprach- und Bilddateien aufgeteilt; erkennbare Bots und Vorabrufe erhöhen den Downloadzähler nicht.", "Doppelhohe Schrift gilt für alle Symbole, einschließlich Logik, Mengenlehre, Währungs- und Satzzeichen sowie ↯. Angeheftetes Komma und Punkt bleiben klein.", "Starthinweis zur Shift-Taste mit optionaler Erinnerungssperre; mehr Satz- und Währungszeichen sowie der Widerspruchsblitz in den Symbolmenüs.", "Optional dunkles Papier im Darkmode: in den Einstellungen aktivierbar, standardmäßig aus; PDF und Druck bleiben hell.", "Wurzel- und Integralmenüs zeigen kompakte Symbole mit getrennten Größenpfeilen; alle Zeichen bleiben innerhalb ihrer Buttons.", "Beschriftungsfelder am Zahlenstrahl sind im Darkmode dunkel mit heller Schrift; Papier und gespeicherte Beschriftungsfarben bleiben unverändert.", "G oder K lange halten schaltet das aktive Geodreieck beziehungsweise den Zirkel aus; kurzes Drücken bestätigt weiterhin den Schritt.", "Nach dem Setzen oder Bearbeiten eines Punkts schaltet sich das Punkt-Werkzeug automatisch aus. Für einen weiteren Punkt erneut aktivieren.", "Einheitliche Bestätigung per Enter oder Werkzeugtaste; Eingabedialoge warten auf das Loslassen gehaltener Tasten.", "Linien durchgezogen oder gestrichelt zeichnen (J halten) und beschriftete Konstruktionspunkte setzen (H halten)."] },
@@ -9346,7 +9721,8 @@ function render() {
   renderSpread();
   applyPaperType();
   renderGeo();
-  renderCompass()
+  renderCompass();
+  renderFunctionTemplate();
 }
 
 function select(i, focus = true, rememberColumn = false) {
@@ -10921,7 +11297,7 @@ function preparePrint() {
     sheet.className = 'paper' + (paperTypeAt() === 'millimeter' ? ' millimeter' : '');
     setPaperGrid(sheet, paperTypeAt(p));
     sheet.querySelector('.editor')?.remove();
-    sheet.querySelector('.geo-overlay')?.remove();
+    sheet.querySelectorAll('.geo-overlay,.function-template-overlay').forEach(el => el.remove());
     sheet.querySelector('.compass-overlay')?.remove();
     sheet.querySelector('.axis-label-editor')?.remove();
     sheet.querySelectorAll('.region-box,.paper-badge,.keyboard-line-preview,.keyboard-area,.stretch-bracket-preview,.construction-point-preview').forEach(el => el.remove());
@@ -11110,7 +11486,7 @@ function renderSpread() {
   page = savedPage;
   renderLines();
   companion.querySelector('.editor')?.remove();
-  companion.querySelector('.geo-overlay')?.remove();
+  companion.querySelectorAll('.geo-overlay,.function-template-overlay').forEach(el => el.remove());
   companion.querySelector('.compass-overlay')?.remove();
   companion.querySelector('.axis-label-editor')?.remove();
   companion.querySelectorAll('.region-box,.paper-badge,.keyboard-line-preview,.keyboard-area,.stretch-bracket-preview,.construction-point-preview').forEach(el => el.remove());
@@ -11846,6 +12222,13 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
   root.setAttribute('role', 'group');
   root.setAttribute('aria-label', 'Große Teilstriche des Zahlenstrahls beschriften');
   const fields = [];
+  const confirmed = new Set();
+  const orderedOnPaper = ticks.map((_, i) => i).sort((a, b) =>
+    ticks[a].x - ticks[b].x || ticks[a].y - ticks[b].y);
+  function focusLabel(i) {
+    fields[i].focus();
+    fields[i].select();
+  }
   ticks.forEach((tick, i) => {
     const layout = numberLabelLayout(axis, tick),
       input = document.createElement('input');
@@ -11860,7 +12243,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
     input.setAttribute('aria-label',
       `${tick.value>0?'Positive':'Negative'} Marke ${i+1} von ${ticks.length}, Zahlenstrahl ${index+1}`);
     input.title =
-      'Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.';
+      'Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.';
     const left = layout.anchor === 'middle' ? layout.x - 4 : layout.anchor === 'end' ? layout.x - 8 :
       layout.x;
     Object.assign(input.style, {
@@ -11878,15 +12261,22 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
         nextNumberLabelAxis();
         return
       }
-      if (e.key === 'Enter' || e.key === 'Tab' && !e.shiftKey) {
+      if (!e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && e.key.startsWith('Arrow')) {
         e.preventDefault();
+        const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+        const next = orderedOnPaper[orderedOnPaper.indexOf(i) + step];
+        if (next !== undefined) focusLabel(next);
+        return;
+      }
+      if (!e.isComposing && (e.key === 'Enter' || e.key === 'Tab' && !e.shiftKey)) {
+        e.preventDefault();
+        if (e.repeat) return;
         saveNumberLabel(tick.distance, input.value);
-        if (i + 1 < fields.length) {
-          fields[i + 1].focus({
-            preventScroll: true
-          });
-          fields[i + 1].select()
-        } else nextNumberLabelAxis()
+        confirmed.add(i);
+        const next = ticks.findIndex((_, candidate) => candidate > i && !confirmed.has(candidate));
+        const firstPending = next < 0 ? ticks.findIndex((_, candidate) => !confirmed.has(candidate)) : next;
+        if (firstPending >= 0) focusLabel(firstPending);
+        else nextNumberLabelAxis();
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
@@ -11897,7 +12287,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
       root.querySelectorAll('.axis-label-input').forEach(field => field.classList.toggle('current',
         field === input));
       status(
-        `Zahlenstrahl ${index+1} · ${tick.value>0?'positive':'negative'} Marke ${i+1}/${ticks.length} · händisch eintragen · Enter: weiter · Esc: diesen Strahl überspringen`
+        `Zahlenstrahl ${index+1} · ${tick.value>0?'positive':'negative'} Marke ${i+1}/${ticks.length} · Pfeile: Feld wechseln · Enter: bestätigen · Esc: diesen Strahl überspringen`
         )
     });
     root.append(input);
@@ -12334,7 +12724,15 @@ function finishCompassStroke(commit = true, redraw = true) {
   const stroke = compass.stroke;
   if (!stroke) return;
   compass.stroke = null;
-  if (commit && stroke.points.length > 1 && doc.pencilLines[stroke.page]) {
+  if (commit) addGroupedPencilStroke(stroke, redraw);
+  if (redraw) {
+    renderLines();
+    renderCompass()
+  }
+}
+
+function addGroupedPencilStroke(stroke, redraw = true) {
+  if (stroke.points.length > 1 && doc.pencilLines[stroke.page]) {
     const added = [],
       keys = new Set(doc.pencilLines[stroke.page].map(line => {
         const a = line.slice(0, 2).join(','),
@@ -12360,10 +12758,6 @@ function finishCompassStroke(commit = true, redraw = true) {
       if (redraw) changed();
       else persist()
     }
-  }
-  if (redraw) {
-    renderLines();
-    renderCompass()
   }
 }
 
@@ -13208,9 +13602,14 @@ function transferGeoToCompanion(e) {
   return true;
 }
 
-function geoCapture(e) {
+function geoCapture(e, penTrace = false) {
   if (!geo.visible || region || e.target.closest?.('.axis-label-editor')) return;
-  if (geo.keyboard) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (geo.keyboard && !penTrace) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.type === 'pointercancel') {
+    geo.gesture = null;
+    renderGeo();
+    return;
+  }
   if ((e.type === 'pointermove' || e.type === 'pointerup') && transferGeoToCompanion(e) && e.type ===
     'pointermove') {
     e.preventDefault();
@@ -13236,7 +13635,7 @@ function geoCapture(e) {
         );
       return
     }
-    if (e.button === 2) {
+    if (e.button === 2 || penTrace) {
       e.preventDefault();
       e.stopImmediatePropagation();
       const edge = nearestGeoEdge(point);
@@ -13244,6 +13643,7 @@ function geoCapture(e) {
         status('Zum Zeichnen mit rechts nahe an einer der drei Außenkanten beginnen.');
         return
       }
+      geo.keyboard = null;
       geo.edgeHover = edge;
       geo.gesture = {
         kind: 'draw',
@@ -13328,18 +13728,13 @@ function geoCapture(e) {
     renderGeo();
   }
 }
-for (const type of ['pointerdown', 'pointermove', 'pointerup']) $('paper').addEventListener(type, geoCapture,
-  true);
+for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
+  $('paper').addEventListener(type, geoCapture, true);
+}
 $('paper').addEventListener('click', e => {
   if (geo.visible && (geo.placing || Date.now() < geoClickUntil || e.target.closest?.('.geo-overlay'))) {
     e.preventDefault();
     e.stopImmediatePropagation()
-  }
-}, true);
-$('paper').addEventListener('pointercancel', () => {
-  if (geo.gesture) {
-    geo.gesture = null;
-    renderGeo()
   }
 }, true);
 window.addEventListener('keydown', e => {
@@ -15100,14 +15495,16 @@ function finishActionHold(code, short = false) {
   if (tutorial || keyboardArea) {
     tourFeedback('Halte die angegebene Taste länger gedrückt, bis die Aktion startet.'); return;
   }
-  if (['+', '-'].includes(held.key)) write(held.key);
-  else if (['KeyV', 'KeyF', 'KeyA', 'KeyL', 'KeyM', 'KeyB', 'KeyO', 'KeyS', 'KeyG', 'KeyK', 'KeyI', 'KeyU', 'KeyZ', 'KeyQ', 'KeyW', 'KeyN', 'KeyR', 'KeyX', 'KeyC', 'KeyE', 'KeyD'].includes(code)) writeShortcutTap(held.key, held.shortcut);
+  if (code === 'KeyY' && functionTemplate) confirmFunctionTemplate();
+  else if (['+', '-'].includes(held.key)) write(held.key);
+  else if (['KeyV', 'KeyF', 'KeyA', 'KeyL', 'KeyM', 'KeyB', 'KeyO', 'KeyS', 'KeyG', 'KeyY', 'KeyK', 'KeyI', 'KeyU', 'KeyZ', 'KeyQ', 'KeyW', 'KeyN', 'KeyR', 'KeyX', 'KeyC', 'KeyE', 'KeyD'].includes(code)) writeShortcutTap(held.key, held.shortcut);
   else if (code === 'Delete') held.target.dispatchEvent(new KeyboardEvent('keydown', {key: 'Delete', code, bubbles: true, cancelable: true}));
   else if (['PageUp', 'PageDown'].includes(code)) window.scrollBy(0, (code === 'PageUp' ? -1 : 1) * innerHeight * .85);
 }
 
 function runHeldAction(code) {
   const zoomKey = actionHolds.get(code)?.key;
+  if (functionTemplate && !['KeyY', 'KeyJ', '+', '-'].includes(zoomKey === '+' || zoomKey === '-' ? zoomKey : code)) stopFunctionTemplate();
   if (zoomKey === '+' || zoomKey === '-') holdZoom(code);
   else if (/^(?:Digit|Numpad)[89]$/.test(code)) holdBracketMenu(code);
   else if (code === 'KeyB') startImageSession();
@@ -15116,6 +15513,7 @@ function runHeldAction(code) {
   else if (['KeyR', 'KeyX', 'KeyC'].includes(code)) holdEditRegion(code);
   else if (code === 'PageUp' || code === 'PageDown') holdPageTravel(code);
   else if (code === 'KeyG') holdSetSquare(code);
+  else if (code === 'KeyY') toggleFunctionTemplate(true);
   else if (code === 'KeyK') holdCompass(code);
   else if (code === 'KeyJ') toggleLineStyle();
   else if (code === 'KeyH') toggleConstructionPoint();
@@ -15292,7 +15690,7 @@ function initialiseExtendedControls() {
     }
     const bracketKey = /^(?:Digit|Numpad)[89]$/.test(actionHoldCode(event));
     const zoomKey = event.key === '+' || event.key === '-';
-    const supported = /^(?:Digit|Numpad)[5-7]$/.test(actionHoldCode(event)) || zoomKey || bracketKey || ['KeyV', 'KeyF', 'KeyA', 'KeyL', 'KeyM', 'KeyB', 'KeyO', 'KeyS', 'KeyG', 'KeyK', 'KeyI', 'KeyU', 'KeyZ', 'KeyQ', 'KeyW', 'KeyN', 'KeyR', 'KeyX', 'KeyC', 'KeyE', 'KeyD', 'PageUp', 'PageDown', 'Insert', 'Delete'].includes(actionHoldCode(event));
+    const supported = /^(?:Digit|Numpad)[5-7]$/.test(actionHoldCode(event)) || zoomKey || bracketKey || ['KeyV', 'KeyF', 'KeyA', 'KeyL', 'KeyM', 'KeyB', 'KeyO', 'KeyS', 'KeyG', 'KeyY', 'KeyK', 'KeyI', 'KeyU', 'KeyZ', 'KeyQ', 'KeyW', 'KeyN', 'KeyR', 'KeyX', 'KeyC', 'KeyE', 'KeyD', 'PageUp', 'PageDown', 'Insert', 'Delete'].includes(actionHoldCode(event));
     if (keyboardArea && plain && !supported) {
       event.preventDefault(); event.stopImmediatePropagation(); return;
     }
@@ -15475,6 +15873,7 @@ window.addEventListener('keydown', e => {
  * Ein Kontakt ist ein Strich bzw. eine Radiergeste und ein gemeinsamer Undo-Schritt.
  */
 let penGesture = null;
+let guidedPen = null;
 let penContactUntil = 0;
 
 function freehandPath(points) {
@@ -15604,17 +16003,50 @@ function finishPenGesture() {
   if (gesture.checkpointed) changed();
 }
 
+function startGuidedPen(event) {
+  if (!event.target.closest?.('#paper') || penIsEraser(event) || event.button !== 0) return false;
+  let guide;
+  if (functionTemplate?.page === page && !functionTemplate.gesture) {
+    guide = templatePointer;
+  } else if (geo.visible && !geo.gesture && !region &&
+      (geo.placing || nearestGeoEdge(paperPoint(event)).distance <= 3)) {
+    guide = geoCapture;
+  }
+  if (!guide) return false;
+  guide(event, true);
+  if (!event.defaultPrevented) return false;
+  guidedPen = { id: event.pointerId, guide, document: doc, page };
+  return true;
+}
+
+function endGuidedPen(event) {
+  const stroke = guidedPen;
+  if (!stroke || (event.pointerId !== undefined && event.pointerId !== stroke.id)) return;
+  guidedPen = null;
+  stroke.guide({ type: 'pointercancel', pointerId: stroke.id }, true);
+  if ($('paper').hasPointerCapture(stroke.id)) $('paper').releasePointerCapture(stroke.id);
+}
+
 function capturePen(event) {
   // Palm contacts during/just after writing must not operate mouse-style tools.
-  if (event.pointerType === 'touch' && (penGesture || Date.now() < penContactUntil)) {
+  if (event.pointerType === 'touch' && (penGesture || guidedPen || Date.now() < penContactUntil)) {
     event.preventDefault();
     event.stopImmediatePropagation();
     return;
   }
   if (event.pointerType !== 'pen' || tutorial || stretchBracket || $('helpDialog').open) return;
-  if (event.type === 'pointerdown') {
-    if (penGesture || !(event.buttons & 33) && ![0, 5].includes(event.button)) return;
-    if (!startPenGesture(event)) return;
+  if (guidedPen?.id === event.pointerId) {
+    const stroke = guidedPen;
+    if (event.type === 'pointercancel' || stroke.document !== doc || stroke.page !== page ||
+        (event.type === 'pointermove' && !event.buttons)) {
+      endGuidedPen(event);
+    } else {
+      if (event.type === 'pointerup') guidedPen = null;
+      stroke.guide(event, true);
+    }
+  } else if (event.type === 'pointerdown') {
+    if (guidedPen || penGesture || !(event.buttons & 33) && ![0, 5].includes(event.button)) return;
+    if (!startGuidedPen(event) && !startPenGesture(event)) return;
   } else {
     if (!penGesture || penGesture.pointerId !== event.pointerId) return;
     if (event.type === 'pointermove') {
@@ -15644,7 +16076,9 @@ window.addEventListener('click', event => {
   }
 }, true);
 window.addEventListener('blur', finishPenGesture);
+window.addEventListener('blur', endGuidedPen);
 $('paper').addEventListener('lostpointercapture', finishPenGesture);
+$('paper').addEventListener('lostpointercapture', endGuidedPen);
 
 function paintFreehand(context, scale, strokes) {
   context.save();

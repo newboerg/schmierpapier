@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.0
+
+- Lors de la graduation des axes, les flèches changent de champ et Entrée revient aux champs sautés.
+- Gabarit de parabole, sinus, cosinus et tangente utilisable à la souris et au clavier.
+
 ## v0.7.5
 
 - La virgule et le point attachés à un caractère double hauteur sont agrandis et placés en bas à droite.

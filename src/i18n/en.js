@@ -1,6 +1,15 @@
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "When labelling number lines, use arrow keys to move between fields. Enter revisits skipped fields.",
+    "Funktionsschablone": "Function template",
+    "Funktionsschablone (Y halten)": "Function template (hold Y)",
+    "Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Template: arrow keys move the pivot. Tab switches curves. Enter or Y confirms.",
+    "Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.": "Template: Left/Right rotates. Space switches between snapping and free rotation. Enter or Y confirms.",
+    "Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Template: Left/Right moves the start. Tab switches curves. Enter or Y confirms.",
+    "Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.": "Template: Left/Right moves the end. Enter or Y draws the segment.",
+    "Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.": "Template: drag a pivot, rotate with the handle, right-drag to trace a curve. Shift releases angle snapping.",
+    "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.": "Function template for parabola, sine, cosine and tangent with mouse and keyboard operation.",
     "Für diese Rechnung brauchst du die normale runde Klammer in der mittleren Zeile, ganz links. Hoch/Runter wechselt die Größe, Links/Rechts die Form. Bestätige ohne Strg oder Shift; die großen Formen gehören nicht zu diesem Schritt.": "This calculation needs the normal round bracket in the middle row, at the far left. Up/Down change size, Left/Right shape. Confirm without Ctrl or Shift; large forms are not part of this step.",
     "Datei laden (Strg+O oder O halten)": "Load file (Ctrl+O or hold O)",
     "Durchstreichen (S halten)": "Strike through (hold S)",
@@ -164,7 +173,7 @@ const LOCALE_EN = {
     "Beschriftung beendet. Nicht eingegebene Marken bleiben leer.": "Labelling finished. Unentered labels stay blank.",
     "Dieser Zahlenstrahl hat außer dem unbeschrifteten Nullpunkt noch keine großen Marken.": "This number line has no large ticks except its unlabelled origin.",
     "Große Teilstriche des Zahlenstrahls beschriften": "Label the large number-line ticks",
-    "Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.": "Enter the label manually. Enter: save and next. Esc: leave the remaining labels of this axis blank.",
+    "Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.": "Arrows change fields. Enter confirms and returns to skipped fields. Esc skips the rest.",
     "Zuerst mit links den Nullpunkt setzen.": "First left-click to place the zero point.",
     "Geodreieck: Nullpunkt auf einen Rasterkreuzpunkt klicken. Danach am Nullpunkt schieben oder an einer Spitze drehen.": "Set square: click a grid intersection to place zero. Drag zero to move or a vertex to rotate.",
     "Geodreieck: Nullpunkt greifen zum Schieben, Spitzen zum Drehen, rechte Maustaste an einer Kante zum Zeichnen.": "Set square: drag zero to move, vertices to rotate, right-drag an edge to draw.",
@@ -960,7 +969,7 @@ const LOCALE_EN = {
     },
     {
       "title": "Number lines with arrows and ticks",
-      "html": "<p>Activate Number line, then left-click a start and end intersection. The arrow points to the end; horizontal and vertical directions are allowed, including left and up. After the first line the tool stays active. Finish its labels or skip them with Esc, then draw the second line. After the second valid line, the previous tool is restored automatically. Esc outside label fields or clicking the tool button ends earlier.</p><p>A perpendicular intersection with an existing number line, ordinary horizontal/vertical line or suitable pencil line becomes the origin. Existing number lines take priority, then ordinary lines, then pencil lines. Without a crossing the start is the origin. It has a large tick but no label or field. Ticks run every 5 mm, large ticks every 10 mm, phased from the origin. Towards the arrow is positive, backwards negative.</p><p>Labels are always entered by hand, never auto-filled. Empty fields appear at large nonzero ticks, first towards the arrow, then backwards. Enter/Tab saves and advances. Esc leaves the current and remaining fields of that axis empty, then offers any affected older axis. Another Esc skips that axis. Clicking outside ends the whole label sequence but keeps entered values. Up to 12 characters per label.</p><p>When a new line crosses an older number line, both tick layouts use the common origin. Old labels on affected axes are cleared, even if none were previously entered. After labelling the new line, you are offered fields for the old one. Values must be entered manually. Adding the new axis and clearing old labels form one undo step.</p><p>With the pen active, double-click an axis or click an existing label to edit labels again. The eraser removes the whole number line when touching its axis, ticks or arrow. Labels and lines survive save/load and PDF/print; empty input fields are omitted. Region copying requires both endpoints inside the selected rectangle.</p>",
+      "html": "<p>Arrow keys move between adjacent label fields. Enter confirms the current field and returns to any skipped fields before finishing. Confirm a blank field with Enter to leave the label empty.</p><p>Activate Number line, then left-click a start and end intersection. The arrow points to the end; horizontal and vertical directions are allowed, including left and up. After the first line the tool stays active. Finish its labels or skip them with Esc, then draw the second line. After the second valid line, the previous tool is restored automatically. Esc outside label fields or clicking the tool button ends earlier.</p><p>A perpendicular intersection with an existing number line, ordinary horizontal/vertical line or suitable pencil line becomes the origin. Existing number lines take priority, then ordinary lines, then pencil lines. Without a crossing the start is the origin. It has a large tick but no label or field. Ticks run every 5 mm, large ticks every 10 mm, phased from the origin. Towards the arrow is positive, backwards negative.</p><p>Labels are always entered by hand, never auto-filled. Empty fields appear at large nonzero ticks, first towards the arrow, then backwards. Enter/Tab saves and advances. Esc leaves the current and remaining fields of that axis empty, then offers any affected older axis. Another Esc skips that axis. Clicking outside ends the whole label sequence but keeps entered values. Up to 12 characters per label.</p><p>When a new line crosses an older number line, both tick layouts use the common origin. Old labels on affected axes are cleared, even if none were previously entered. After labelling the new line, you are offered fields for the old one. Values must be entered manually. Adding the new axis and clearing old labels form one undo step.</p><p>With the pen active, double-click an axis or click an existing label to edit labels again. The eraser removes the whole number line when touching its axis, ticks or arrow. Labels and lines survive save/load and PDF/print; empty input fields are omitted. Region copying requires both endpoints inside the selected rectangle.</p>",
       "keywords": ""
     },
     {
@@ -975,6 +984,7 @@ const LOCALE_EN = {
     }
   ],
   "helpAdditions": [
+    {"title": "Function template", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>One unit is 10 mm (two writing squares). Drag one of the four pivots to a grid intersection. Rotate around the vertex of the parabola or the origin of sine, cosine or tangent. The top handle snaps near multiples of 45 degrees. Hold Shift for free rotation. Right-drag along the outer parabola or one of the three inner curves.</p><p>Hold Y for keyboard operation. Use arrows to move the pivot, Tab to select a curve and pivot, and Enter or the tool key to confirm. While rotating, Space switches between 45-degree snapping and 1-degree steps. Then choose the start and end with Left/Right and confirm each. Escape cancels the pending segment or closes the template. Hold Y again to hide it directly. The result is a continuous pencil stroke that can be erased, undone, saved and exported to PDF.</p>"},
     {
       "title": "Fullscreen",
       "keywords": "fullscreen full screen plein écran vollbild bildschirm",
@@ -1225,7 +1235,7 @@ LOCALE_EN.dynamicPatterns = [
         ],
         [/^(Positive|Negative) Marke (\d+) von (\d+), Zahlenstrahl (\d+)$/, m => `${m[1]} label ${m[2]} of ${m[3]}, number line ${m[4]}`
         ],
-        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · händisch eintragen · Enter: weiter · Esc: diesen Strahl überspringen$/,
-          m => `Number line ${m[1]} · ${m[2]} label ${m[3]}/${m[4]} · enter manually · Enter: next · Esc: skip axis`
+        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · Pfeile: Feld wechseln · Enter: bestätigen · Esc: diesen Strahl überspringen$/,
+          m => `Number line ${m[1]} · ${m[2]} label ${m[3]}/${m[4]} · Arrows: change field · Enter: confirm · Esc: skip axis`
         ]
       ];

@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.0
+
+- When labelling number lines, use arrow keys to move between fields. Enter revisits skipped fields.
+- Function template for parabola, sine, cosine and tangent with mouse and keyboard operation.
+
 ## v0.7.5
 
 - Commas and dots attached to double-height characters are larger and sit at the lower right.

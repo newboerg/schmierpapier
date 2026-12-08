@@ -272,7 +272,15 @@ function finishCompassStroke(commit = true, redraw = true) {
   const stroke = compass.stroke;
   if (!stroke) return;
   compass.stroke = null;
-  if (commit && stroke.points.length > 1 && doc.pencilLines[stroke.page]) {
+  if (commit) addGroupedPencilStroke(stroke, redraw);
+  if (redraw) {
+    renderLines();
+    renderCompass()
+  }
+}
+
+function addGroupedPencilStroke(stroke, redraw = true) {
+  if (stroke.points.length > 1 && doc.pencilLines[stroke.page]) {
     const added = [],
       keys = new Set(doc.pencilLines[stroke.page].map(line => {
         const a = line.slice(0, 2).join(','),
@@ -298,10 +306,6 @@ function finishCompassStroke(commit = true, redraw = true) {
       if (redraw) changed();
       else persist()
     }
-  }
-  if (redraw) {
-    renderLines();
-    renderCompass()
   }
 }
 

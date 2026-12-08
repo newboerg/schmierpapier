@@ -455,9 +455,14 @@ function transferGeoToCompanion(e) {
   return true;
 }
 
-function geoCapture(e) {
+function geoCapture(e, penTrace = false) {
   if (!geo.visible || region || e.target.closest?.('.axis-label-editor')) return;
-  if (geo.keyboard) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (geo.keyboard && !penTrace) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.type === 'pointercancel') {
+    geo.gesture = null;
+    renderGeo();
+    return;
+  }
   if ((e.type === 'pointermove' || e.type === 'pointerup') && transferGeoToCompanion(e) && e.type ===
     'pointermove') {
     e.preventDefault();
@@ -483,7 +488,7 @@ function geoCapture(e) {
         );
       return
     }
-    if (e.button === 2) {
+    if (e.button === 2 || penTrace) {
       e.preventDefault();
       e.stopImmediatePropagation();
       const edge = nearestGeoEdge(point);
@@ -491,6 +496,7 @@ function geoCapture(e) {
         status('Zum Zeichnen mit rechts nahe an einer der drei Außenkanten beginnen.');
         return
       }
+      geo.keyboard = null;
       geo.edgeHover = edge;
       geo.gesture = {
         kind: 'draw',
@@ -575,18 +581,13 @@ function geoCapture(e) {
     renderGeo();
   }
 }
-for (const type of ['pointerdown', 'pointermove', 'pointerup']) $('paper').addEventListener(type, geoCapture,
-  true);
+for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
+  $('paper').addEventListener(type, geoCapture, true);
+}
 $('paper').addEventListener('click', e => {
   if (geo.visible && (geo.placing || Date.now() < geoClickUntil || e.target.closest?.('.geo-overlay'))) {
     e.preventDefault();
     e.stopImmediatePropagation()
-  }
-}, true);
-$('paper').addEventListener('pointercancel', () => {
-  if (geo.gesture) {
-    geo.gesture = null;
-    renderGeo()
   }
 }, true);
 window.addEventListener('keydown', e => {

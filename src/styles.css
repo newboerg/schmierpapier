@@ -1368,6 +1368,58 @@
       touch-action: none
     }
 
+    .function-template-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      pointer-events: none;
+      touch-action: none;
+    }
+    .function-template-body {
+      fill: #dcece9d9;
+      stroke: #395b57;
+      stroke-width: .4;
+      pointer-events: all;
+    }
+    .function-template-guide {
+      fill: none;
+      stroke: #37665e;
+      stroke-width: .9;
+      cursor: crosshair;
+      pointer-events: stroke;
+    }
+    .function-template-axis {
+      fill: none;
+      stroke: #516e69;
+      stroke-width: .27;
+    }
+    .function-template-overlay text {
+      font: 2.8px system-ui, sans-serif;
+      fill: #203d38;
+    }
+    .function-template-pivot, .function-template-rotate {
+      fill: #fff9d8;
+      stroke: #55430d;
+      stroke-width: .4;
+      pointer-events: all;
+    }
+    .function-template-pivot { cursor: move; }
+    .function-template-pivot.active, .function-template-rotate { fill: #ffd86a; }
+    .function-template-rotate { cursor: grab; }
+    .function-template-preview {
+      fill: none;
+      stroke: #c12e30;
+      stroke-width: .85;
+      stroke-dasharray: 1.4 1;
+    }
+    .function-template-pencil {
+      fill: #ffe985;
+      stroke: #a02225;
+      stroke-width: .55;
+    }
+
     .geo-body {
       pointer-events: all;
       cursor: default

@@ -1,6 +1,15 @@
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Lors de la graduation des axes, les flèches changent de champ et Entrée revient aux champs sautés.",
+    "Funktionsschablone": "Gabarit de fonctions",
+    "Funktionsschablone (Y halten)": "Gabarit de fonctions (maintenir Y)",
+    "Schablone: Pfeiltasten verschieben den Drehpunkt. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Gabarit : les flèches déplacent le pivot. Tab change de courbe. Entrée ou Y confirme.",
+    "Schablone: Links/Rechts dreht. Leertaste wechselt zwischen Raster und freier Drehung. Enter oder Y bestätigt.": "Gabarit : Gauche/Droite fait tourner. Espace bascule entre crans et rotation libre. Entrée ou Y confirme.",
+    "Schablone: Links/Rechts wählt den Anfang. Tab wechselt die Kurve. Enter oder Y bestätigt.": "Gabarit : Gauche/Droite choisit le début. Tab change de courbe. Entrée ou Y confirme.",
+    "Schablone: Links/Rechts wählt das Ende. Enter oder Y zeichnet den Abschnitt.": "Gabarit : Gauche/Droite choisit la fin. Entrée ou Y trace le segment.",
+    "Schablone: Drehpunkt ziehen, am Griff drehen, mit rechts eine Kurve nachziehen. Umschalt löst die Winkelrastung.": "Gabarit : déplacez un pivot, tournez avec la poignée, tracez avec le bouton droit. Maj désactive les crans.",
+    "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.": "Gabarit de parabole, sinus, cosinus et tangente utilisable à la souris et au clavier.",
     "Für diese Rechnung brauchst du die normale runde Klammer in der mittleren Zeile, ganz links. Hoch/Runter wechselt die Größe, Links/Rechts die Form. Bestätige ohne Strg oder Shift; die großen Formen gehören nicht zu diesem Schritt.": "Ce calcul demande la parenthèse normale de la ligne centrale, tout à gauche. Haut/Bas changent la taille, Gauche/Droite la forme. Valide sans Ctrl ni Maj ; les grandes formes ne conviennent pas à cette étape.",
     "Datei laden (Strg+O oder O halten)": "Charger un fichier (Ctrl+O ou maintenir O)",
     "Durchstreichen (S halten)": "Barrer (maintenir S)",
@@ -164,7 +173,7 @@ const LOCALE_FR = {
     "Beschriftung beendet. Nicht eingegebene Marken bleiben leer.": "Saisie terminée. Les graduations non renseignées restent vides.",
     "Dieser Zahlenstrahl hat außer dem unbeschrifteten Nullpunkt noch keine großen Marken.": "Cet axe n’a pas de grandes graduations en dehors de son origine sans texte.",
     "Große Teilstriche des Zahlenstrahls beschriften": "Renseigner les grandes graduations de l’axe",
-    "Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.": "Saisir la valeur à la main. Entrée : enregistrer et continuer. Échap : laisser vides les graduations restantes de cet axe.",
+    "Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.": "Les flèches changent de champ. Entrée confirme et revient aux champs sautés. Échap passe le reste.",
     "Zuerst mit links den Nullpunkt setzen.": "Place d’abord le zéro par un clic gauche.",
     "Geodreieck: Nullpunkt auf einen Rasterkreuzpunkt klicken. Danach am Nullpunkt schieben oder an einer Spitze drehen.": "Équerre : place le zéro sur une intersection. Saisis le zéro pour déplacer ou un sommet pour tourner.",
     "Geodreieck: Nullpunkt greifen zum Schieben, Spitzen zum Drehen, rechte Maustaste an einer Kante zum Zeichnen.": "Équerre : saisis le zéro pour déplacer, les sommets pour tourner, trace au bouton droit sur un bord.",
@@ -960,7 +969,7 @@ const LOCALE_FR = {
     },
     {
       "title": "Axes gradués avec flèches et graduations",
-      "html": "<p>Active Axe gradué puis clique sur le départ et l’arrivée. La flèche pointe vers l’arrivée ; l’axe reste horizontal ou vertical, y compris vers la gauche ou le haut. Après le premier axe, l’outil reste actif. Termine les graduations ou passe-les avec Échap, puis trace le second axe. Après le deuxième axe valide, l’outil précédent est restauré. Échap hors des champs ou un clic sur le bouton permet de terminer plus tôt.</p><p>Une intersection perpendiculaire avec un axe existant, un trait normal horizontal/vertical ou un trait de crayon adapté devient l’origine. Les axes existants ont priorité, puis les traits normaux, puis le crayon. Sans croisement, le départ est l’origine. Elle porte un grand trait mais ni texte ni champ. Les petits traits sont tous les 5 mm, les grands tous les 10 mm depuis l’origine. Vers la flèche : positif ; en sens inverse : négatif.</p><p>Les valeurs sont toujours saisies à la main, jamais préremplies. Des champs vides apparaissent aux grandes graduations non nulles, d’abord vers la flèche puis en sens inverse. Entrée/Tab enregistre et avance. Échap laisse vides le champ courant et les suivants de cet axe, puis propose l’ancien axe concerné. Un nouvel Échap le passe aussi. Cliquer dehors termine toute la saisie en conservant les valeurs entrées. Maximum : 12 caractères par graduation.</p><p>Quand le nouvel axe croise un ancien axe, leurs graduations se calent sur l’origine commune. Les anciennes valeurs des axes concernés sont effacées, même s’il n’y en avait pas. Après le nouvel axe, les champs de l’ancien sont proposés. Tout reste manuel. Ajouter l’axe et effacer les anciennes valeurs forme une seule étape d’annulation.</p><p>Avec le stylo, double-clique sur l’axe ou clique sur une valeur pour la modifier. La gomme retire l’axe entier en touchant son trait, une graduation ou la flèche. Axes et valeurs sont conservés en .schmier, PDF et impression ; les champs vides sont omis. La copie d’une zone exige les deux extrémités dans le rectangle.</p>",
+      "html": "<p>Les flèches déplacent le focus vers les champs voisins. Entrée confirme le champ actuel et revient aux champs sautés avant de terminer. Confirmez un champ vide avec Entrée pour laisser la graduation sans texte.</p><p>Active Axe gradué puis clique sur le départ et l’arrivée. La flèche pointe vers l’arrivée ; l’axe reste horizontal ou vertical, y compris vers la gauche ou le haut. Après le premier axe, l’outil reste actif. Termine les graduations ou passe-les avec Échap, puis trace le second axe. Après le deuxième axe valide, l’outil précédent est restauré. Échap hors des champs ou un clic sur le bouton permet de terminer plus tôt.</p><p>Une intersection perpendiculaire avec un axe existant, un trait normal horizontal/vertical ou un trait de crayon adapté devient l’origine. Les axes existants ont priorité, puis les traits normaux, puis le crayon. Sans croisement, le départ est l’origine. Elle porte un grand trait mais ni texte ni champ. Les petits traits sont tous les 5 mm, les grands tous les 10 mm depuis l’origine. Vers la flèche : positif ; en sens inverse : négatif.</p><p>Les valeurs sont toujours saisies à la main, jamais préremplies. Des champs vides apparaissent aux grandes graduations non nulles, d’abord vers la flèche puis en sens inverse. Entrée/Tab enregistre et avance. Échap laisse vides le champ courant et les suivants de cet axe, puis propose l’ancien axe concerné. Un nouvel Échap le passe aussi. Cliquer dehors termine toute la saisie en conservant les valeurs entrées. Maximum : 12 caractères par graduation.</p><p>Quand le nouvel axe croise un ancien axe, leurs graduations se calent sur l’origine commune. Les anciennes valeurs des axes concernés sont effacées, même s’il n’y en avait pas. Après le nouvel axe, les champs de l’ancien sont proposés. Tout reste manuel. Ajouter l’axe et effacer les anciennes valeurs forme une seule étape d’annulation.</p><p>Avec le stylo, double-clique sur l’axe ou clique sur une valeur pour la modifier. La gomme retire l’axe entier en touchant son trait, une graduation ou la flèche. Axes et valeurs sont conservés en .schmier, PDF et impression ; les champs vides sont omis. La copie d’une zone exige les deux extrémités dans le rectangle.</p>",
       "keywords": ""
     },
     {
@@ -975,6 +984,7 @@ const LOCALE_FR = {
     }
   ],
   "helpAdditions": [
+    {"title": "Gabarit de fonctions", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Une unité correspond à 10 mm (deux carreaux). Faites glisser un des quatre pivots sur une intersection. Tournez autour du sommet de la parabole ou de l’origine du sinus, du cosinus ou de la tangente. La poignée supérieure s’enclenche près des multiples de 45 degrés. Maintenez Maj pour tourner librement. Tracez la parabole extérieure ou une courbe intérieure avec le bouton droit enfoncé.</p><p>Maintenez Y pour utiliser le clavier. Les flèches déplacent le pivot et Tab change de courbe et de pivot. Entrée ou la touche de l’outil confirme. Pendant la rotation, Espace alterne entre les crans de 45 degrés et les pas de 1 degré. Choisissez ensuite le début et la fin avec Gauche/Droite et confirmez chaque point. Échap annule le segment en cours ou ferme le gabarit. Maintenez Y à nouveau pour le masquer directement. Le trait continu peut être gommé, annulé, enregistré et exporté en PDF.</p>"},
     {
       "title": "Plein écran",
       "keywords": "fullscreen full screen plein écran vollbild bildschirm",
@@ -1225,7 +1235,7 @@ LOCALE_FR.dynamicPatterns = [
         ],
         [/^(Positive|Negative) Marke (\d+) von (\d+), Zahlenstrahl (\d+)$/, m => `Graduation ${m[1]==='Positive'?'positive':'négative'} ${m[2]} sur ${m[3]}, axe ${m[4]}`
         ],
-        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · händisch eintragen · Enter: weiter · Esc: diesen Strahl überspringen$/,
-          m => `Axe ${m[1]} · graduation ${m[2]==='positive'?'positive':'négative'} ${m[3]}/${m[4]} · saisir à la main · Entrée : continuer · Échap : passer l’axe`
+        [/^Zahlenstrahl (\d+) · (positive|negative) Marke (\d+)\/(\d+) · Pfeile: Feld wechseln · Enter: bestätigen · Esc: diesen Strahl überspringen$/,
+          m => `Axe ${m[1]} · graduation ${m[2]==='positive'?'positive':'négative'} ${m[3]}/${m[4]} · Flèches : changer de champ · Entrée : confirmer · Échap : passer cet axe`
         ]
       ];

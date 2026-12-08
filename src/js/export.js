@@ -244,7 +244,7 @@ function preparePrint() {
     sheet.className = 'paper' + (paperTypeAt() === 'millimeter' ? ' millimeter' : '');
     setPaperGrid(sheet, paperTypeAt(p));
     sheet.querySelector('.editor')?.remove();
-    sheet.querySelector('.geo-overlay')?.remove();
+    sheet.querySelectorAll('.geo-overlay,.function-template-overlay').forEach(el => el.remove());
     sheet.querySelector('.compass-overlay')?.remove();
     sheet.querySelector('.axis-label-editor')?.remove();
     sheet.querySelectorAll('.region-box,.paper-badge,.keyboard-line-preview,.keyboard-area,.stretch-bracket-preview,.construction-point-preview').forEach(el => el.remove());

@@ -7,6 +7,7 @@
  * Ein Kontakt ist ein Strich bzw. eine Radiergeste und ein gemeinsamer Undo-Schritt.
  */
 let penGesture = null;
+let guidedPen = null;
 let penContactUntil = 0;
 
 function freehandPath(points) {
@@ -136,17 +137,50 @@ function finishPenGesture() {
   if (gesture.checkpointed) changed();
 }
 
+function startGuidedPen(event) {
+  if (!event.target.closest?.('#paper') || penIsEraser(event) || event.button !== 0) return false;
+  let guide;
+  if (functionTemplate?.page === page && !functionTemplate.gesture) {
+    guide = templatePointer;
+  } else if (geo.visible && !geo.gesture && !region &&
+      (geo.placing || nearestGeoEdge(paperPoint(event)).distance <= 3)) {
+    guide = geoCapture;
+  }
+  if (!guide) return false;
+  guide(event, true);
+  if (!event.defaultPrevented) return false;
+  guidedPen = { id: event.pointerId, guide, document: doc, page };
+  return true;
+}
+
+function endGuidedPen(event) {
+  const stroke = guidedPen;
+  if (!stroke || (event.pointerId !== undefined && event.pointerId !== stroke.id)) return;
+  guidedPen = null;
+  stroke.guide({ type: 'pointercancel', pointerId: stroke.id }, true);
+  if ($('paper').hasPointerCapture(stroke.id)) $('paper').releasePointerCapture(stroke.id);
+}
+
 function capturePen(event) {
   // Palm contacts during/just after writing must not operate mouse-style tools.
-  if (event.pointerType === 'touch' && (penGesture || Date.now() < penContactUntil)) {
+  if (event.pointerType === 'touch' && (penGesture || guidedPen || Date.now() < penContactUntil)) {
     event.preventDefault();
     event.stopImmediatePropagation();
     return;
   }
   if (event.pointerType !== 'pen' || tutorial || stretchBracket || $('helpDialog').open) return;
-  if (event.type === 'pointerdown') {
-    if (penGesture || !(event.buttons & 33) && ![0, 5].includes(event.button)) return;
-    if (!startPenGesture(event)) return;
+  if (guidedPen?.id === event.pointerId) {
+    const stroke = guidedPen;
+    if (event.type === 'pointercancel' || stroke.document !== doc || stroke.page !== page ||
+        (event.type === 'pointermove' && !event.buttons)) {
+      endGuidedPen(event);
+    } else {
+      if (event.type === 'pointerup') guidedPen = null;
+      stroke.guide(event, true);
+    }
+  } else if (event.type === 'pointerdown') {
+    if (guidedPen || penGesture || !(event.buttons & 33) && ![0, 5].includes(event.button)) return;
+    if (!startGuidedPen(event) && !startPenGesture(event)) return;
   } else {
     if (!penGesture || penGesture.pointerId !== event.pointerId) return;
     if (event.type === 'pointermove') {
@@ -176,7 +210,9 @@ window.addEventListener('click', event => {
   }
 }, true);
 window.addEventListener('blur', finishPenGesture);
+window.addEventListener('blur', endGuidedPen);
 $('paper').addEventListener('lostpointercapture', finishPenGesture);
+$('paper').addEventListener('lostpointercapture', endGuidedPen);
 
 function paintFreehand(context, scale, strokes) {
   context.save();

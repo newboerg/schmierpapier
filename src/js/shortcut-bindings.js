@@ -30,7 +30,7 @@ for (const [id, label, key, target, mods = 0] of [
   ['label','Aufgabenbezeichnung','a','#taskLabel'], ['cut','Bereich ausschneiden','x','#cutRegion'],
   ['copy','Bereich kopieren','c','#copyRegion'], ['large','Doppelhohe Schrift','u','#largeMode'],
   ['erase','Radierer','r','.swatch[data-tool="eraser"]'], ['compass','Zirkel','k','#compassToggle'],
-  ['ruler','Geodreieck','g','#geoToggle'], ['axis','Zahlenstrahl','n','#numberLineToggle'],
+  ['ruler','Geodreieck','g','#geoToggle'], ['template','Funktionsschablone','y','#functionTemplateToggle'], ['axis','Zahlenstrahl','n','#numberLineToggle'],
   ['integral','Integrale auswählen','i','#integral'], ['greek','Griechische Zeichen','p','#greek'],
   ['root','Wurzeln auswählen','q','#root'], ['rootDirect','Wurzel einfügen','w',''],
   ['logic','Logikzeichen','l','#logic'], ['sets','Mengenzeichen','m','#sets'],
@@ -99,6 +99,14 @@ function normaliseShortcuts(value) {
   for (const definition of shortcutDefinitions) {
     const candidate = value?.[definition.id];
     if (validShortcut(candidate) && candidate !== definition.binding) bindings[definition.id] = candidate;
+  }
+  // Keep old custom layouts when the new template's default is already assigned.
+  if (!bindings.template && shortcutConflicts(bindings).has('template')) {
+    const used = new Set(shortcutDefinitions.filter(definition => definition.id !== 'template')
+      .flatMap(definition => shortcutTriggers(definition, bindings)));
+    bindings.template = ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']
+      .find(trigger => !used.has(trigger));
+    if (!bindings.template) delete bindings.template;
   }
   return shortcutConflicts(bindings).size ? {} : bindings;
 }

@@ -410,6 +410,13 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
   root.setAttribute('role', 'group');
   root.setAttribute('aria-label', 'Große Teilstriche des Zahlenstrahls beschriften');
   const fields = [];
+  const confirmed = new Set();
+  const orderedOnPaper = ticks.map((_, i) => i).sort((a, b) =>
+    ticks[a].x - ticks[b].x || ticks[a].y - ticks[b].y);
+  function focusLabel(i) {
+    fields[i].focus();
+    fields[i].select();
+  }
   ticks.forEach((tick, i) => {
     const layout = numberLabelLayout(axis, tick),
       input = document.createElement('input');
@@ -424,7 +431,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
     input.setAttribute('aria-label',
       `${tick.value>0?'Positive':'Negative'} Marke ${i+1} von ${ticks.length}, Zahlenstrahl ${index+1}`);
     input.title =
-      'Marke händisch eintragen. Enter: speichern und weiter. Esc: restliche Marken dieses Strahls leer lassen.';
+      'Pfeiltasten wechseln das Feld. Enter bestätigt und holt übersprungene Felder nach. Esc überspringt den Rest.';
     const left = layout.anchor === 'middle' ? layout.x - 4 : layout.anchor === 'end' ? layout.x - 8 :
       layout.x;
     Object.assign(input.style, {
@@ -442,15 +449,22 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
         nextNumberLabelAxis();
         return
       }
-      if (e.key === 'Enter' || e.key === 'Tab' && !e.shiftKey) {
+      if (!e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && e.key.startsWith('Arrow')) {
         e.preventDefault();
+        const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+        const next = orderedOnPaper[orderedOnPaper.indexOf(i) + step];
+        if (next !== undefined) focusLabel(next);
+        return;
+      }
+      if (!e.isComposing && (e.key === 'Enter' || e.key === 'Tab' && !e.shiftKey)) {
+        e.preventDefault();
+        if (e.repeat) return;
         saveNumberLabel(tick.distance, input.value);
-        if (i + 1 < fields.length) {
-          fields[i + 1].focus({
-            preventScroll: true
-          });
-          fields[i + 1].select()
-        } else nextNumberLabelAxis()
+        confirmed.add(i);
+        const next = ticks.findIndex((_, candidate) => candidate > i && !confirmed.has(candidate));
+        const firstPending = next < 0 ? ticks.findIndex((_, candidate) => !confirmed.has(candidate)) : next;
+        if (firstPending >= 0) focusLabel(firstPending);
+        else nextNumberLabelAxis();
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
@@ -461,7 +475,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
       root.querySelectorAll('.axis-label-input').forEach(field => field.classList.toggle('current',
         field === input));
       status(
-        `Zahlenstrahl ${index+1} · ${tick.value>0?'positive':'negative'} Marke ${i+1}/${ticks.length} · händisch eintragen · Enter: weiter · Esc: diesen Strahl überspringen`
+        `Zahlenstrahl ${index+1} · ${tick.value>0?'positive':'negative'} Marke ${i+1}/${ticks.length} · Pfeile: Feld wechseln · Enter: bestätigen · Esc: diesen Strahl überspringen`
         )
     });
     root.append(input);

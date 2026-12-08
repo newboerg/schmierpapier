@@ -46,7 +46,7 @@ function renderSpread() {
   page = savedPage;
   renderLines();
   companion.querySelector('.editor')?.remove();
-  companion.querySelector('.geo-overlay')?.remove();
+  companion.querySelectorAll('.geo-overlay,.function-template-overlay').forEach(el => el.remove());
   companion.querySelector('.compass-overlay')?.remove();
   companion.querySelector('.axis-label-editor')?.remove();
   companion.querySelectorAll('.region-box,.paper-badge,.keyboard-line-preview,.keyboard-area,.stretch-bracket-preview,.construction-point-preview').forEach(el => el.remove());

@@ -2,6 +2,11 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.8.0
+
+- Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.
+- Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung.
+
 ## v0.7.5
 
 - Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt.
