@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.7
+
+- L’aide-mémoire A4 place les raccourcis à l’horizontale sur une moitié et le logo Schmierpapier retourné sur l’autre.
+
 ## v0.8.6
 
 - L’aide propose un aide-mémoire A4 pliable avec les raccourcis clavier actuels.

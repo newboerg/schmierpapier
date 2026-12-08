@@ -13,7 +13,7 @@ const shortcutSheetCss = `
   .shortcut-sheet { font: var(--sheet-size, 8.2pt)/1.22 system-ui, sans-serif; position: relative; }
   .shortcut-sheet h3 { margin: 0 0 1.3mm; font-size: 15pt; line-height: 1.12; }
   .shortcut-sheet .sheet-meta { margin: 0 0 3mm; font-size: 8pt; color: #384b40; }
-  .shortcut-sheet .sheet-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12mm; }
+  .shortcut-sheet .sheet-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
   .shortcut-sheet .sheet-column h4 {
     font-size: 9.3pt; margin: 2.4mm 0 .7mm; padding-bottom: .5mm;
     border-bottom: .2mm solid #65786c;
@@ -26,16 +26,36 @@ const shortcutSheetCss = `
   }
   .shortcut-sheet dt, .shortcut-sheet dd { margin: 0; overflow-wrap: anywhere; }
   .shortcut-sheet dd { text-align: right; font-weight: 650; }
-  .shortcut-sheet .sheet-fold {
-    position: absolute; left: 50%; top: 0; bottom: 0;
+  .shortcut-sheet .sheet-fold, .shortcut-sheet .sheet-cover { display: none; }
+  .shortcut-sheet.sheet-print {
+    width: 194mm; height: 280mm;
+    --sheet-size: 7.6pt;
+  }
+  .sheet-print .sheet-fold {
+    display: block; position: absolute; left: 50%; top: 0; bottom: 0;
     border-inline-start: .25mm dashed #74877b; pointer-events: none;
   }
-  .shortcut-sheet.sheet-compact .sheet-row { padding-block: .22mm; }
-  .shortcut-sheet.sheet-compact .sheet-column h4 { margin-block: 1.5mm .5mm; }
-  @media print {
-    .shortcut-sheet { min-height: 279mm; }
-    .shortcut-sheet :is(h3, .sheet-meta) { max-width: 90mm; }
+  .sheet-print :is(.sheet-panel, .sheet-cover) {
+    position: absolute; box-sizing: border-box; top: 0;
+    width: 280mm; height: 97mm; padding: 2mm;
+    transform-origin: top left; transform: translateX(97mm) rotate(90deg);
   }
+  .sheet-print .sheet-panel { left: 0; }
+  .sheet-print .sheet-cover {
+    display: grid; place-items: center; left: 50%;
+  }
+  .sheet-cover img { width: 135mm; height: auto; transform: rotate(180deg); }
+  .sheet-print h3 { font-size: 13pt; margin-bottom: .6mm; }
+  .sheet-print .sheet-meta { margin-bottom: .9mm; font-size: 7pt; }
+  .sheet-print .sheet-column h4 { margin: 1mm 0 .45mm; padding-bottom: .25mm; font-size: 8.4pt; }
+  .sheet-print .sheet-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: .13mm; gap: 1mm; line-height: 1.05;
+  }
+  .sheet-print dt, .sheet-print dd { font-size: inherit; }
+  .sheet-print h4 { line-height: 1.1; }
+  .sheet-print.sheet-compact .sheet-row { padding-block: .1mm; }
+
 `;
 
 function shortcutSheetSections() {
@@ -65,7 +85,7 @@ function shortcutSheetSections() {
       const keys = display(definition);
       if (id === 'equal' && settings.combineEnter) keys.unshift(...display(shortcutById.get('newline')));
       rows.push({ name: tr(definition.label) + (digit ? ' ' + digit[2] : ''),
-        keys: [...new Set(keys)].join(' / ') });
+        keys: [...new Set(keys)].join(' / ').replaceAll(' + ', '+') });
     }
     rows.sort((a, b) => a.name.localeCompare(b.name, language, { numeric: true }));
     return { title: tr(title), rows };
@@ -74,18 +94,22 @@ function shortcutSheetSections() {
 
 function shortcutSheetColumns(sections) {
   const count = sections.reduce((total, section) => total + section.rows.length + 2, 0);
-  const target = Math.ceil(count / 2);
-  const columns = [[], []];
+  const target = Math.ceil(count / 4);
+  const columns = [[], [], [], []];
+  let column = 0;
   let height = 0;
   for (const section of sections) {
-    const fit = Math.max(0, Math.min(section.rows.length, target - height - 2));
-    if (fit) {
-      columns[0].push({ ...section, rows: section.rows.slice(0, fit) });
-      height += fit + 2;
-    }
-    if (fit < section.rows.length) {
-      columns[1].push({ ...section, rows: section.rows.slice(fit) });
-      height = target;
+    let remaining = section.rows;
+    while (remaining.length) {
+      if (column < columns.length - 1 && height + 3 > target) {
+        column++;
+        height = 0;
+      }
+      const capacity = column < columns.length - 1 ? target - height - 2 : remaining.length;
+      const rows = remaining.slice(0, capacity);
+      columns[column].push({ ...section, rows });
+      height += rows.length + 2;
+      remaining = remaining.slice(rows.length);
     }
   }
   return columns;
@@ -124,11 +148,14 @@ function shortcutSheetElement() {
   const fold = document.createElement('div');
   fold.className = 'sheet-fold';
   fold.setAttribute('aria-hidden', 'true');
-  sheet.append(fold, heading, legend, columns);
+  const panel = document.createElement('div');
+  panel.className = 'sheet-panel';
+  panel.append(heading, legend, columns);
+  sheet.append(fold, panel);
   return sheet;
 }
 
-function printShortcutSheet() {
+async function printShortcutSheet() {
   document.getElementById('shortcutSheetPrintFrame')?.remove();
   const frame = document.createElement('iframe');
   frame.id = 'shortcutSheetPrintFrame';
@@ -144,14 +171,22 @@ function printShortcutSheet() {
     body { margin: 0; color: #17231d; background: white; }${shortcutSheetCss}`;
   sheetDoc.head.append(style);
   const sheet = shortcutSheetElement();
+  sheet.classList.add('sheet-print');
+  const cover = sheetDoc.createElement('div');
+  cover.className = 'sheet-cover';
+  const wordmark = document.querySelector('.brand img').cloneNode();
+  cover.append(wordmark);
+  sheet.append(cover);
   sheetDoc.body.append(sheet);
-  const heightLimit = frame.clientHeight;
-  if (sheet.scrollHeight > heightLimit) {
+  const panel = sheet.querySelector('.sheet-panel');
+  if (panel.scrollHeight > panel.clientHeight) {
     sheet.classList.add('sheet-compact');
-    for (let size = 8; size >= 6 && sheet.scrollHeight > heightLimit; size -= .2) {
-      sheet.style.setProperty('--sheet-size', size.toFixed(1) + 'pt');
+    for (let tenths = 74; tenths >= 54 && panel.scrollHeight > panel.clientHeight; tenths -= 2) {
+      sheet.style.setProperty('--sheet-size', tenths / 10 + 'pt');
     }
   }
+  await wordmark.decode().catch(() => {});
+  if (!frame.isConnected) return;
   frame.contentWindow.addEventListener('afterprint', () => frame.remove(), { once: true });
   frame.contentWindow.print();
 }

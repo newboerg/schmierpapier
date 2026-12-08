@@ -1,6 +1,7 @@
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.",
     "Spickzettel": "Spickzettel",
     "Spickzettel für Tastenkürzel": "Spickzettel für Tastenkürzel",
     "Schmierpapier · Spickzettel": "Schmierpapier · Spickzettel",

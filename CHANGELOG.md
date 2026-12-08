@@ -2,6 +2,10 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.8.7
+
+- Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.
+
 ## v0.8.6
 
 - Die Hilfe bietet einen faltbaren A4-Spickzettel mit der aktuellen Tastenbelegung.

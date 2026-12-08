@@ -2157,7 +2157,7 @@
     .tall-character, .task-label, .decimal-mark { font-family: var(--writing-font); }
     .help-head > div { flex: 1; }
     .shortcut-sheet-preview { overflow-x: auto; margin-block: 12px; }
-    .shortcut-sheet-preview .shortcut-sheet { min-width: 520px; padding: 14px; }
+    .shortcut-sheet-preview .shortcut-sheet { min-width: 790px; padding: 14px; }
     .shortcut-sheet-preview .shortcut-sheet .sheet-meta { color: inherit; }
 
     #symbolSearchDialog {

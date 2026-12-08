@@ -1,6 +1,7 @@
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "L’aide-mémoire A4 place les raccourcis à l’horizontale sur une moitié et le logo Schmierpapier retourné sur l’autre.",
     "Spickzettel": "Aide-mémoire",
     "Spickzettel für Tastenkürzel": "Aide-mémoire des raccourcis clavier",
     "Schmierpapier · Spickzettel": "Schmierpapier · Aide-mémoire",

@@ -1,6 +1,7 @@
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "The A4 cheat sheet places the shortcuts sideways on one half and the reversed Schmierpapier logo on the other.",
     "Spickzettel": "Cheat sheet",
     "Spickzettel für Tastenkürzel": "Keyboard shortcut cheat sheet",
     "Schmierpapier · Spickzettel": "Schmierpapier · Cheat sheet",

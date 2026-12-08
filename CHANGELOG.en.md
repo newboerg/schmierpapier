@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.7
+
+- The A4 cheat sheet places the shortcuts sideways on one half and the reversed Schmierpapier logo on the other.
+
 ## v0.8.6
 
 - Help includes a foldable A4 cheat sheet with the current keyboard shortcuts.
