@@ -151,7 +151,7 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
           </button>
           <input id="name" aria-label="Dokumentname" value="Mein Rechenblatt" maxlength="80">
           <button id="save" title="Dokument als .schmier speichern (Strg + S)">
-            .schmier speichern
+            Speichern
           </button>
         </div>
         <div class="toolbar-group paging" data-toolbar-group="output" role="group" aria-label="Ausgabe">
@@ -195,14 +195,25 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
             </svg>
           </button>
           <label class="language-picker" title="Sprache wählen · Auswahl wird in diesem Browser gespeichert">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="12" cy="12" r="9">
-              </circle>
-              <ellipse cx="12" cy="12" rx="4" ry="9">
-              </ellipse>
-              <path d="M3 12h18M5 6h14M5 18h14">
-              </path>
-            </svg>
+            <span class="language-flags" aria-hidden="true">
+              <svg class="language-flag" data-flag="de" viewBox="0 0 24 16">
+                <path fill="#161616" d="M0 0h24v16H0z"/>
+                <path fill="#d00000" d="M0 5.33h24V16H0z"/>
+                <path fill="#ffce00" d="M0 10.67h24V16H0z"/>
+              </svg>
+              <svg class="language-flag" data-flag="en" viewBox="0 0 24 16">
+                <path fill="#19376a" d="M0 0h24v16H0z"/>
+                <path fill="none" stroke="#fff" stroke-width="3.1" d="m0 0 24 16M24 0 0 16"/>
+                <path fill="none" stroke="#bf1835" stroke-width="1.15" d="m0 0 24 16M24 0 0 16"/>
+                <path fill="none" stroke="#fff" stroke-width="5.2" d="M12 0v16M0 8h24"/>
+                <path fill="none" stroke="#bf1835" stroke-width="2.9" d="M12 0v16M0 8h24"/>
+              </svg>
+              <svg class="language-flag" data-flag="fr" viewBox="0 0 24 16">
+                <path fill="#12378e" d="M0 0h8v16H0z"/>
+                <path fill="#fff" d="M8 0h8v16H8z"/>
+                <path fill="#ed2939" d="M16 0h8v16h-8z"/>
+              </svg>
+            </span>
             <select id="language" aria-label="Sprache">
               <option value="de" lang="de">
                 Deutsch
@@ -365,9 +376,6 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
               <path d="M14 21v-6M5 21v-2M9 21v-2M19 21v-2M23 21v-2">
               </path>
             </svg>
-            <span>
-              Geodreieck
-            </span>
           </button>
           <button id="functionTemplateToggle" title="Funktionsschablone (Y halten)" aria-label="Funktionsschablone" aria-pressed="false">
             <svg width="26" height="23" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -494,7 +502,9 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
           </span>
           <button id="symbolSearchOpen" type="button" title="Symbolsuche (F2)" aria-label="Symbolsuche" aria-haspopup="dialog">
             <svg width="26" height="23" viewBox="0 0 26 23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <circle cx="10" cy="9" r="6.8"/><path d="m15 14 6 6M6.5 9h7M10 5.5v7"/>
+              <circle cx="10" cy="9" r="7"/>
+              <path d="m15.2 14.2 6 6"/>
+              <path d="M5.7 7.1h8.6M8 7.1v3.3c0 1-.3 1.65-1 2.2m4.7-5.5v4.1c0 1.05.8 1.45 1.9.9" stroke-width="1.45" stroke-linecap="round"/>
             </svg>
           </button>
         </div>

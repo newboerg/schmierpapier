@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.9
+
+- The toolbar is more compact. The language picker shows a flag, the set square uses only its icon, and the file button reads “Save”. Symbol search uses a magnifying glass with π.
+
 ## v0.8.8
 
 - The function template moves, rotates and traces more smoothly. Grid corners for regular lines are inactive while the template is open.

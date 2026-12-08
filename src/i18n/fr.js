@@ -1,6 +1,7 @@
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Die Werkzeugleiste ist kompakter. Die Sprachwahl zeigt eine Flagge, das Geodreieck nur sein Symbol, und der Datei-Button heißt „Speichern“. Die Symbolsuche trägt eine Lupe mit π.": "La barre d’outils est plus compacte. La langue est indiquée par un drapeau, l’équerre par son icône seule, et le bouton de sauvegarde s’appelle « Enregistrer ». La recherche de symboles utilise une loupe avec π.",
     "Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.": "Le gabarit se déplace, tourne et se trace plus fluidement. La sélection des coins du quadrillage est en pause tant que le gabarit est actif.",
     "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "L’aide-mémoire A4 place les raccourcis à l’horizontale sur une moitié et le logo Schmierpapier retourné sur l’autre.",
     "Spickzettel": "Aide-mémoire",
@@ -125,7 +126,6 @@ const LOCALE_FR = {
     "Datei laden": "Charger un fichier",
     "Dokumentname": "Nom du document",
     "Dokument als .schmier speichern (Strg + S)": "Enregistrer en .schmier (Ctrl + S)",
-    ".schmier speichern": "Enregistrer .schmier",
     "Alle Blätter als PDF exportieren": "Exporter toutes les pages en PDF",
     "PDF exportieren": "Exporter en PDF",
     "Alle Blätter drucken": "Imprimer toutes les pages",
@@ -368,7 +368,7 @@ const LOCALE_FR = {
     "Das andere Blatt aktivieren": "Activer l’autre page",
     "Klicke links auf die gold markierte Klammer am Anfang der Rechnung in Zeile 6. So aktivierst du das andere Blatt direkt.": "Clique sur la parenthèse dorée au début du calcul de la ligne 6 sur la page de gauche.",
     "Das Übungsblatt als Datei sichern": "Enregistrer l’exercice",
-    "Klicke auf „.schmier speichern“. Du lädst eine Sicherung des Übungsblatts mit deinen Rechnungen herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Clique sur « Enregistrer .schmier » pour télécharger une sauvegarde modifiable de l’exercice. « Charger un fichier » permet de la rouvrir.",
+    "Klicke auf „Speichern“. Du lädst eine Sicherung des Übungsblatts mit deinen Rechnungen herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Clique sur « Enregistrer » pour télécharger une sauvegarde modifiable de l’exercice. « Charger un fichier » permet de la rouvrir.",
     "Die Rechnungen als PDF exportieren": "Exporter les calculs en PDF",
     "Klicke auf „PDF exportieren“. Warte auf die PDF mit allen Übungsblättern. Farben, Bruchstriche und Hochzahlen bleiben erhalten. Der Druckbutton darunter öffnet stattdessen den Druckdialog.": "Clique sur « Exporter en PDF » et attends le PDF de toutes les pages d’exercice. Les couleurs, fractions et exposants sont conservés. Le bouton Imprimer voisin ouvre la boîte de dialogue d’impression.",
     "Ungültige alte Kästchenposition.": "Données invalides : ancienne position de case.",
@@ -558,7 +558,7 @@ const LOCALE_FR = {
     "Klicke erneut auf Hochstellen oder halte Shift allein etwa 0,6 Sekunden und lasse los. Die nächste Eingabe wird normal groß. Strg allein länger halten und loslassen schaltet Tiefstellen entsprechend ein oder aus.": "Clique à nouveau sur Exposant ou maintiens Maj seule environ 0,6 seconde puis relâche. La prochaine saisie est normale. Ctrl seule maintenue puis relâchée active ou désactive de même Indice.",
     "Wähle „Doppelseite“ oder halte D etwa 0,6 Sekunden. D schaltet zwischen Einzel- und Doppelseite um. Beide Seiten werden an die Fensterbreite angepasst.": "Choisis « Double page » ou maintiens D environ 0,6 seconde. D alterne entre page simple et double. Les pages s’adaptent à la largeur.",
     "Klicke links auf die gold markierte Klammer in Zeile 6 oder halte PageUp (Bild ↑), um die erste Seite zu aktivieren.": "Clique sur la parenthèse dorée à gauche, ligne 6, ou maintiens Page précédente pour activer la première page.",
-    "Klicke auf „.schmier speichern“ oder drücke Strg+S (am Mac auch ⌘+S). Du lädst eine bearbeitbare Sicherung des Übungsblatts herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Clique sur « Enregistrer .schmier » ou appuie sur Ctrl+S (ou ⌘+S sur Mac). Une copie modifiable de l’exercice est téléchargée. Utilise ensuite « Charger un fichier » pour tes documents.",
+    "Klicke auf „Speichern“ oder drücke Strg+S (am Mac auch ⌘+S). Du lädst eine bearbeitbare Sicherung des Übungsblatts herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Clique sur « Enregistrer » ou appuie sur Ctrl+S (ou ⌘+S sur Mac). Une copie modifiable de l’exercice est téléchargée. Utilise ensuite « Charger un fichier » pour tes documents.",
     "Klicke auf „PDF exportieren“ oder halte E etwa 0,6 Sekunden. Warte auf die PDF mit allen Übungsseiten. Farben, Bruchstriche und Hochzahlen bleiben erhalten. Danach kannst du das Tutorial mit Esc beenden.": "Clique sur « Exporter en PDF » ou maintiens E environ 0,6 seconde. Attends le PDF de toutes les pages. Couleurs, barres de fraction et exposants sont conservés. Ensuite, Échap termine le tutoriel.",
     "Du hast die wichtigsten Werkzeuge selbst ausprobiert. Drücke Esc oder klicke unten, um das Tutorial zu beenden und zu deinem unveränderten Dokument zurückzukehren. Die heruntergeladenen Dateien enthalten nur das Übungsblatt.": "Tu as essayé les principaux outils. Appuie sur Échap ou clique ci-dessous pour terminer le tutoriel et retrouver ton document intact. Les téléchargements contiennent seulement les pages d’exercice.",
     "Gehe zuerst zum gold markierten Kästchen und bestätige dort mit Enter.": "Rejoins d’abord la case dorée puis confirme avec Entrée.",
@@ -985,7 +985,7 @@ const LOCALE_FR = {
     },
     {
       "title": "Nouveau document, nom et fichiers .schmier",
-      "html": "<p>Nouveau fichier ouvre un document vide avec une page quadrillée. Si le document contient du travail, une confirmation apparaît ; enregistre-le avant pour garder une copie séparée. Cette création peut être annulée. Le champ du nom sert à nommer les téléchargements .schmier et PDF.</p><p>Enregistrer .schmier ou Ctrl + S télécharge un document modifiable contenant toutes les pages, leurs papiers, textes, couleurs, surlignages et dessins. L’application HTML est un fichier distinct. Charger un fichier ouvre un .schmier et demande confirmation si le document courant contient du travail. Les fichiers sont vérifiés ; un fichier invalide produit une erreur. Limites : 200 pages et 64 Mo.</p><p>Les téléchargements vont à l’emplacement choisi par le navigateur, souvent Téléchargements. Un nouvel enregistrement crée généralement un nouveau téléchargement ; l’application ne remplace pas silencieusement un fichier existant.</p>",
+      "html": "<p>Nouveau fichier ouvre un document vide avec une page quadrillée. Si le document contient du travail, une confirmation apparaît ; enregistre-le avant pour garder une copie séparée. Cette création peut être annulée. Le champ du nom sert à nommer les téléchargements .schmier et PDF.</p><p>Enregistrer ou Ctrl + S télécharge un document modifiable contenant toutes les pages, leurs papiers, textes, couleurs, surlignages et dessins. L’application HTML est un fichier distinct. Charger un fichier ouvre un .schmier et demande confirmation si le document courant contient du travail. Les fichiers sont vérifiés ; un fichier invalide produit une erreur. Limites : 200 pages et 64 Mo.</p><p>Les téléchargements vont à l’emplacement choisi par le navigateur, souvent Téléchargements. Un nouvel enregistrement crée généralement un nouveau téléchargement ; l’application ne remplace pas silencieusement un fichier existant.</p>",
       "keywords": ""
     },
     {

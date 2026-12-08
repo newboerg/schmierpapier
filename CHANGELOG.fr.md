@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.9
+
+- La barre d’outils est plus compacte. La langue est indiquée par un drapeau, l’équerre par son icône seule, et le bouton de sauvegarde s’appelle « Enregistrer ». La recherche de symboles utilise une loupe avec π.
+
 ## v0.8.8
 
 - Le gabarit se déplace, tourne et se trace plus fluidement. La sélection des coins du quadrillage est en pause tant que le gabarit est actif.

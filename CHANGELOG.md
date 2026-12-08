@@ -2,6 +2,10 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.8.9
+
+- Die Werkzeugleiste ist kompakter. Die Sprachwahl zeigt eine Flagge, das Geodreieck nur sein Symbol, und der Datei-Button heißt „Speichern“. Die Symbolsuche trägt eine Lupe mit π.
+
 ## v0.8.8
 
 - Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.

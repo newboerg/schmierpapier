@@ -1,6 +1,7 @@
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Die Werkzeugleiste ist kompakter. Die Sprachwahl zeigt eine Flagge, das Geodreieck nur sein Symbol, und der Datei-Button heißt „Speichern“. Die Symbolsuche trägt eine Lupe mit π.": "The toolbar is more compact. The language picker shows a flag, the set square uses only its icon, and the file button reads “Save”. Symbol search uses a magnifying glass with π.",
     "Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.": "The function template moves, rotates and traces more smoothly. Grid corners for regular lines are inactive while the template is open.",
     "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "The A4 cheat sheet places the shortcuts sideways on one half and the reversed Schmierpapier logo on the other.",
     "Spickzettel": "Cheat sheet",
@@ -125,7 +126,6 @@ const LOCALE_EN = {
     "Datei laden": "Load file",
     "Dokumentname": "Document name",
     "Dokument als .schmier speichern (Strg + S)": "Save document as .schmier (Ctrl + S)",
-    ".schmier speichern": "Save .schmier",
     "Alle Blätter als PDF exportieren": "Export all pages as PDF",
     "PDF exportieren": "Export PDF",
     "Alle Blätter drucken": "Print all pages",
@@ -368,7 +368,7 @@ const LOCALE_EN = {
     "Das andere Blatt aktivieren": "Activate the other page",
     "Klicke links auf die gold markierte Klammer am Anfang der Rechnung in Zeile 6. So aktivierst du das andere Blatt direkt.": "Click the gold parenthesis at the start of the calculation in row 6 on the left page.",
     "Das Übungsblatt als Datei sichern": "Save the practice document",
-    "Klicke auf „.schmier speichern“. Du lädst eine Sicherung des Übungsblatts mit deinen Rechnungen herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Click “Save .schmier” to download an editable backup of the practice document. Use “Load file” to open it later.",
+    "Klicke auf „Speichern“. Du lädst eine Sicherung des Übungsblatts mit deinen Rechnungen herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Click “Save” to download an editable backup of the practice document. Use “Load file” to open it later.",
     "Die Rechnungen als PDF exportieren": "Export the calculations as PDF",
     "Klicke auf „PDF exportieren“. Warte auf die PDF mit allen Übungsblättern. Farben, Bruchstriche und Hochzahlen bleiben erhalten. Der Druckbutton darunter öffnet stattdessen den Druckdialog.": "Click “Export PDF” and wait for the PDF containing all practice pages. Colours, fraction bars and exponents are preserved. The adjacent Print button opens the print dialog.",
     "Ungültige alte Kästchenposition.": "Invalid legacy cell position.",
@@ -558,7 +558,7 @@ const LOCALE_EN = {
     "Klicke erneut auf Hochstellen oder halte Shift allein etwa 0,6 Sekunden und lasse los. Die nächste Eingabe wird normal groß. Strg allein länger halten und loslassen schaltet Tiefstellen entsprechend ein oder aus.": "Click Superscript again or hold Shift alone for about 0.6 seconds and release. The next input is normal size. Holding Ctrl alone and releasing similarly toggles Subscript on or off.",
     "Wähle „Doppelseite“ oder halte D etwa 0,6 Sekunden. D schaltet zwischen Einzel- und Doppelseite um. Beide Seiten werden an die Fensterbreite angepasst.": "Choose “Double page” or hold D for about 0.6 seconds. D toggles Single/Double page. Pages fit the window width.",
     "Klicke links auf die gold markierte Klammer in Zeile 6 oder halte PageUp (Bild ↑), um die erste Seite zu aktivieren.": "Click the gold parenthesis on the left in row 6, or hold PageUp to activate the first page.",
-    "Klicke auf „.schmier speichern“ oder drücke Strg+S (am Mac auch ⌘+S). Du lädst eine bearbeitbare Sicherung des Übungsblatts herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Click “Save .schmier” or press Ctrl+S (also ⌘+S on Mac). This downloads an editable copy of the practice document. Later, use “Load file” to open your own documents.",
+    "Klicke auf „Speichern“ oder drücke Strg+S (am Mac auch ⌘+S). Du lädst eine bearbeitbare Sicherung des Übungsblatts herunter. Eigene Dokumente öffnest du später über „Datei laden“.": "Click “Save” or press Ctrl+S (also ⌘+S on Mac). This downloads an editable copy of the practice document. Later, use “Load file” to open your own documents.",
     "Klicke auf „PDF exportieren“ oder halte E etwa 0,6 Sekunden. Warte auf die PDF mit allen Übungsseiten. Farben, Bruchstriche und Hochzahlen bleiben erhalten. Danach kannst du das Tutorial mit Esc beenden.": "Click “Export PDF” or hold E for about 0.6 seconds. Wait for the PDF containing all practice pages. Colours, fraction bars and powers are preserved. Afterwards, Esc ends the tutorial.",
     "Du hast die wichtigsten Werkzeuge selbst ausprobiert. Drücke Esc oder klicke unten, um das Tutorial zu beenden und zu deinem unveränderten Dokument zurückzukehren. Die heruntergeladenen Dateien enthalten nur das Übungsblatt.": "You have tried the main tools. Press Esc or click below to end the tutorial and return to your unchanged document. Downloads contain only the practice pages.",
     "Gehe zuerst zum gold markierten Kästchen und bestätige dort mit Enter.": "First move to the gold cell and confirm there with Enter.",
@@ -985,7 +985,7 @@ const LOCALE_EN = {
     },
     {
       "title": "New documents, names and .schmier files",
-      "html": "<p>New file starts an empty document with one squared page. If there is content, a confirmation is shown; save it first to keep a separate copy. Creating a new document can be undone. The document-name field supplies the filenames for .schmier and PDF downloads.</p><p>Save .schmier or Ctrl + S downloads an editable file containing all pages, their paper types, text, colours, highlights and drawings. The HTML application is a separate file. Load file opens a saved .schmier file and confirms replacement if the current document contains work. Imported files are validated; invalid files show an error. Limits are 200 pages and 64 MB.</p><p>Downloads go to the browser’s selected location, often Downloads. Saving again usually creates another download; the app does not silently overwrite an existing file.</p>",
+      "html": "<p>New file starts an empty document with one squared page. If there is content, a confirmation is shown; save it first to keep a separate copy. Creating a new document can be undone. The document-name field supplies the filenames for .schmier and PDF downloads.</p><p>Save or Ctrl + S downloads an editable file containing all pages, their paper types, text, colours, highlights and drawings. The HTML application is a separate file. Load file opens a saved .schmier file and confirms replacement if the current document contains work. Imported files are validated; invalid files show an error. Limits are 200 pages and 64 MB.</p><p>Downloads go to the browser’s selected location, often Downloads. Saving again usually creates another download; the app does not silently overwrite an existing file.</p>",
       "keywords": ""
     },
     {

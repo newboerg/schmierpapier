@@ -309,7 +309,7 @@ function tutorialSteps() {
       done: () => page === 0
     },
     button('#save', 'Das Übungsblatt als Datei sichern',
-      'Klicke auf „.schmier speichern“ oder drücke Strg+S (am Mac auch ⌘+S). Du lädst eine bearbeitbare Sicherung des Übungsblatts herunter. Eigene Dokumente öffnest du später über „Datei laden“.',
+      'Klicke auf „Speichern“ oder drücke Strg+S (am Mac auch ⌘+S). Du lädst eine bearbeitbare Sicherung des Übungsblatts herunter. Eigene Dokumente öffnest du später über „Datei laden“.',
       () => tutorial.saved, { shortcut: 'save' }),
     button('#pdf', 'Die Rechnungen als PDF exportieren',
       'Klicke auf „PDF exportieren“ oder halte E etwa 0,6 Sekunden. Warte auf die PDF mit allen Übungsseiten. Farben, Bruchstriche und Hochzahlen bleiben erhalten. Danach kannst du das Tutorial mit Esc beenden.',

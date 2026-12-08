@@ -16,9 +16,13 @@ Schmierpapier offre un espace pour calculer, essayer et dessiner directement dan
 
 L’application vise à favoriser le travail autonome en cours de mathématiques : le clavier et la souris permettent d’écrire les calculs dans des cases, de disposer clairement les fractions et de réaliser des constructions géométriques avec des outils numériques. De nombreuses fonctions sont accessibles par des boutons, sans devoir utiliser une combinaison de touches pour chaque action.
 
-Version **0.8.8**
+Version **0.8.9**
 
 Site du projet : [schmierpapier.org](https://schmierpapier.org). Le logo dans l’en-tête de l’application l’ouvre dans un nouvel onglet.
+
+## Nouveautés de la v0.8.9
+
+- La barre d’outils est plus compacte. La langue est indiquée par un drapeau, l’équerre par son icône seule, et le bouton de sauvegarde s’appelle « Enregistrer ». La recherche de symboles utilise une loupe avec π.
 
 ## Nouveautés de la v0.8.8
 
