@@ -87,7 +87,7 @@ function numberLineShape(axis, axes = doc.numberLines[page], straight = doc.line
       const layout = numberLabelLayout(axis, tick);
       labels.push({
         ...layout,
-        text,
+        text: normaliseNumberLabel(text),
         distance: tick.distance
       })
     }
@@ -113,6 +113,44 @@ function numberLabelLayout(axis, tick) {
     x: Math.max(3, Math.min(207, tick.x + (left ? -3.2 : 3.2))),
     y: Math.max(3, Math.min(294, tick.y)),
     anchor: left ? 'end' : 'start'
+  };
+}
+
+const axisGreekNames = {
+  pi: 'π', alpha: 'α', beta: 'β', theta: 'θ', phi: 'φ',
+  omega: 'ω', lambda: 'λ', tau: 'τ', sigma: 'σ'
+};
+
+function normaliseNumberLabel(value) {
+  return value.replace(/[\p{L}\p{M}]+/gu, name => {
+    const key = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    if (!Object.hasOwn(axisGreekNames, key)) return name;
+    const letter = axisGreekNames[key];
+    return /^\p{Lu}/u.test(name) ? letter.toUpperCase() : letter;
+  });
+}
+
+// Use the same positions and dimensions for SVG, print and the canvas PDF.
+const numberFractionMeasure = document.createElement('canvas').getContext('2d');
+const numberFractionTerm = /^[+−-]?(?:\d+(?:[.,]\d+)?\p{Script=Greek}?|\p{Script=Greek})$/u;
+
+function numberLabelParts(label) {
+  const values = label.text.split('/').map(part => part.trim());
+  if (values.length !== 2 || !values.every(term => numberFractionTerm.test(term))) {
+    return { text: [{ ...label, size: 3.6, maxWidth: 10 }] };
+  }
+  const size = 2.5;
+  numberFractionMeasure.font = `${size}px ${writingFont()}`;
+  const width = Math.max(3, ...values.map(value =>
+    Math.min(9, numberFractionMeasure.measureText(value).width) + 1));
+  const half = width / 2;
+  const offset = label.anchor === 'end' ? -half : label.anchor === 'start' ? half : 0;
+  const x = Math.max(half, Math.min(210 - half, label.x + offset));
+  const y = Math.max(3.2, Math.min(293.8, label.y + (label.anchor === 'middle' ? .7 : 0)));
+  return {
+    text: values.map((value, i) => ({ text: value, x, y: y + (i ? 1.65 : -1.65),
+      anchor: 'middle', size, maxWidth: width - 1 })),
+    bar: { x, y, width }
   };
 }
 
@@ -143,22 +181,29 @@ function drawNumberLineSvg(layer, axis, preview = false) {
   }, group);
   if (!preview)
     for (const label of shape.labels) {
-      const text = geoSvg('text', {
-        x: label.x,
-        y: label.y,
-        fill: axis[4],
-        'font-size': 3.6,
-        'font-family': writingFont(),
-        'text-anchor': label.anchor,
-        'dominant-baseline': 'central',
+      const labelGroup = geoSvg('g', {
         class: 'numberline-label',
+        'aria-label': label.text,
         'data-axis-index': doc.numberLines[page].indexOf(axis),
         'data-distance': label.distance
       }, group);
-      text.textContent = label.text;
-      if (Array.from(label.text).length > 4) {
-        text.setAttribute('textLength', '10');
-        text.setAttribute('lengthAdjust', 'spacingAndGlyphs')
+      const parts = numberLabelParts(label);
+      if (parts.bar) {
+        const { x, y, width } = parts.bar;
+        geoSvg('rect', { x: x - width / 2, y: y - 3.2, width, height: 6.4, fill: 'transparent' }, labelGroup);
+        geoSvg('line', { x1: x - width / 2, y1: y, x2: x + width / 2, y2: y,
+          stroke: axis[4], 'stroke-width': '.22' }, labelGroup);
+      }
+      for (const part of parts.text) {
+        const text = geoSvg('text', { x: part.x, y: part.y, fill: axis[4],
+          'font-size': part.size, 'font-family': writingFont(), 'text-anchor': part.anchor,
+          'dominant-baseline': 'central' }, labelGroup);
+        text.textContent = part.text;
+        if (parts.bar ? numberFractionMeasure.measureText(part.text).width > part.maxWidth
+                      : Array.from(part.text).length > 4) {
+          text.setAttribute('textLength', part.maxWidth);
+          text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
       }
     }
 }
@@ -372,7 +417,7 @@ function saveNumberLabel(distance, value) {
   if (!session || session.page !== page) return;
   const axis = doc.numberLines[page][session.index];
   if (!axis) return;
-  const text = Array.from(value.replace(/[\u0000-\u001f\u007f]/g, '')).slice(0, 12).join('');
+  const text = Array.from(normaliseNumberLabel(value.replace(/[\u0000-\u001f\u007f]/g, ''))).slice(0, 12).join('');
   axis[5] ??= {};
   if ((axis[5][distance] || '') === text) return;
   if (!session.edited.has(distance)) {
@@ -426,7 +471,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
     input.placeholder = '…';
     input.autocomplete = 'off';
     input.spellcheck = false;
-    input.value = axis[5]?.[tick.distance] || '';
+    input.value = normaliseNumberLabel(axis[5]?.[tick.distance] || '');
     input.dataset.side = tick.value > 0 ? 'positive' : 'negative';
     input.setAttribute('aria-label',
       `${tick.value>0?'Positive':'Negative'} Marke ${i+1} von ${ticks.length}, Zahlenstrahl ${index+1}`);
@@ -441,6 +486,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
       textAlign: layout.anchor === 'end' ? 'right' : layout.anchor === 'start' ? 'left' : 'center'
     });
     input.addEventListener('input', () => saveNumberLabel(tick.distance, input.value));
+    input.addEventListener('blur', () => { input.value = normaliseNumberLabel(input.value); });
     input.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.key === 'Escape') {

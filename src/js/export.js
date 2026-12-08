@@ -83,11 +83,22 @@ async function pdfExport() {
           c.fill()
         }
         c.save();
-        c.font = `${3.6*scale}px ${writingFont()}`;
         c.textBaseline = 'middle';
         for (const label of shape.labels) {
-          c.textAlign = label.anchor === 'end' ? 'right' : label.anchor === 'start' ? 'left' : 'center';
-          c.fillText(label.text, label.x * scale, label.y * scale, 10 * scale)
+          const parts = numberLabelParts(label);
+          if (parts.bar) {
+            const { x, y, width } = parts.bar;
+            c.lineWidth = .22 * scale;
+            c.beginPath();
+            c.moveTo((x - width / 2) * scale, y * scale);
+            c.lineTo((x + width / 2) * scale, y * scale);
+            c.stroke();
+          }
+          for (const part of parts.text) {
+            c.font = `${part.size * scale}px ${writingFont()}`;
+            c.textAlign = part.anchor === 'end' ? 'right' : part.anchor === 'start' ? 'left' : 'center';
+            c.fillText(part.text, part.x * scale, part.y * scale, part.maxWidth * scale);
+          }
         }
         c.restore()
       }

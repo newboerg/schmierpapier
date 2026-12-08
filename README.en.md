@@ -16,9 +16,14 @@ Schmierpapier provides a place to calculate, experiment and draw directly in the
 
 The application supports independent work in maths lessons: use the keyboard and mouse to write calculations in cells, arrange fractions clearly and draw geometric constructions with digital tools. Many features are available through buttons, so a keyboard shortcut is not required for every action.
 
-Version **0.8.1**
+Version **0.8.5**
 
 Project website: [schmierpapier.org](https://schmierpapier.org). The logo in the app header opens it in a new tab.
+
+## New in v0.8.5
+
+- The function template offers three sine guides with half, standard and double amplitude. Two grid squares on the scale equal π/4.
+- Number line labels turn Greek names such as pi into symbols and display pi/2 as a small stacked fraction.
 
 ## New in v0.8.1
 

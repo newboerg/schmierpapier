@@ -3,6 +3,7 @@
 // @part part-01
 const APP_VERSION = '{{version}}';
 const RELEASE_NOTES = [
+  { version: '0.8.5', items: ["Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.", "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch."] },
   { version: '0.8.1', items: ["Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen."] },
   { version: '0.8.0', items: ["Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.", "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung."] },
   { version: '0.7.5', items: ["Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt."] },

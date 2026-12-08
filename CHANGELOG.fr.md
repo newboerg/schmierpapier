@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.5
+
+- Le gabarit propose trois courbes de sinus, avec une amplitude de moitié, normale ou double. Deux carreaux correspondent à π/4 sur l’échelle.
+- Les graduations convertissent les noms grecs comme pi en symboles et affichent pi/2 sous forme de petite fraction.
+
 ## v0.8.1
 
 - Rechercher des symboles mathématiques avec le bouton ou F2 et les insérer dans la case active.

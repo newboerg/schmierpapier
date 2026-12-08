@@ -1378,45 +1378,76 @@
       touch-action: none;
     }
     .function-template-body {
-      fill: #dcece9d9;
-      stroke: #395b57;
+      fill: #dbedef;
+      fill-opacity: .42;
+      stroke: #809598;
       stroke-width: .4;
       pointer-events: all;
     }
     .function-template-guide {
       fill: none;
-      stroke: #37665e;
+      stroke: #526165;
       stroke-width: .9;
       cursor: crosshair;
       pointer-events: stroke;
     }
+    .function-template-reflection {
+      fill: none;
+      stroke: white;
+      stroke-opacity: .7;
+      stroke-width: .8;
+    }
+    .function-template-scale-band {
+      fill: none;
+      stroke: #ffe500;
+      stroke-opacity: .78;
+      stroke-width: 5.2;
+      stroke-linecap: round;
+    }
     .function-template-axis {
       fill: none;
-      stroke: #516e69;
+      stroke: #526165;
       stroke-width: .27;
     }
     .function-template-overlay text {
       font: 2.8px system-ui, sans-serif;
-      fill: #203d38;
+      fill: #3a474a;
     }
-    .function-template-pivot, .function-template-rotate {
-      fill: #fff9d8;
-      stroke: #55430d;
-      stroke-width: .4;
+    .function-template-scale-label text { font-size: 2.25px; }
+    .function-template-handle-hit {
+      fill: transparent;
       pointer-events: all;
     }
+    .function-template-handle-face {
+      fill: #ffda4c38;
+      stroke: #a77816;
+      stroke-width: .32;
+    }
     .function-template-pivot { cursor: move; }
-    .function-template-pivot.active, .function-template-rotate { fill: #ffd86a; }
     .function-template-rotate { cursor: grab; }
+    .function-template-pivot.active .function-template-handle-face {
+      fill: #f3b64928;
+      stroke: #ba4934;
+    }
+    .function-template-pivot.active .function-template-rotate-icon { stroke: #ba4934; }
+    .function-template-pivot:hover .function-template-handle-face,
+    .function-template-rotate:hover .function-template-handle-face { fill: #ffda4c80; }
+    .function-template-rotate-icon {
+      fill: none;
+      stroke: #a77816;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .function-template-preview {
       fill: none;
-      stroke: #c12e30;
+      stroke: #d52b2b;
       stroke-width: .85;
       stroke-dasharray: 1.4 1;
     }
     .function-template-pencil {
       fill: #ffe985;
-      stroke: #a02225;
+      stroke: #ba4934;
       stroke-width: .55;
     }
 

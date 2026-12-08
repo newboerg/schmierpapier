@@ -1415,45 +1415,76 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
       touch-action: none;
     }
     .function-template-body {
-      fill: #dcece9d9;
-      stroke: #395b57;
+      fill: #dbedef;
+      fill-opacity: .42;
+      stroke: #809598;
       stroke-width: .4;
       pointer-events: all;
     }
     .function-template-guide {
       fill: none;
-      stroke: #37665e;
+      stroke: #526165;
       stroke-width: .9;
       cursor: crosshair;
       pointer-events: stroke;
     }
+    .function-template-reflection {
+      fill: none;
+      stroke: white;
+      stroke-opacity: .7;
+      stroke-width: .8;
+    }
+    .function-template-scale-band {
+      fill: none;
+      stroke: #ffe500;
+      stroke-opacity: .78;
+      stroke-width: 5.2;
+      stroke-linecap: round;
+    }
     .function-template-axis {
       fill: none;
-      stroke: #516e69;
+      stroke: #526165;
       stroke-width: .27;
     }
     .function-template-overlay text {
       font: 2.8px system-ui, sans-serif;
-      fill: #203d38;
+      fill: #3a474a;
     }
-    .function-template-pivot, .function-template-rotate {
-      fill: #fff9d8;
-      stroke: #55430d;
-      stroke-width: .4;
+    .function-template-scale-label text { font-size: 2.25px; }
+    .function-template-handle-hit {
+      fill: transparent;
       pointer-events: all;
     }
+    .function-template-handle-face {
+      fill: #ffda4c38;
+      stroke: #a77816;
+      stroke-width: .32;
+    }
     .function-template-pivot { cursor: move; }
-    .function-template-pivot.active, .function-template-rotate { fill: #ffd86a; }
     .function-template-rotate { cursor: grab; }
+    .function-template-pivot.active .function-template-handle-face {
+      fill: #f3b64928;
+      stroke: #ba4934;
+    }
+    .function-template-pivot.active .function-template-rotate-icon { stroke: #ba4934; }
+    .function-template-pivot:hover .function-template-handle-face,
+    .function-template-rotate:hover .function-template-handle-face { fill: #ffda4c80; }
+    .function-template-rotate-icon {
+      fill: none;
+      stroke: #a77816;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .function-template-preview {
       fill: none;
-      stroke: #c12e30;
+      stroke: #d52b2b;
       stroke-width: .85;
       stroke-dasharray: 1.4 1;
     }
     .function-template-pencil {
       fill: #ffe985;
-      stroke: #a02225;
+      stroke: #ba4934;
       stroke-width: .55;
     }
 
@@ -2620,7 +2651,7 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
           <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMTM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+PHRpdGxlIGlkPSJ0aXRsZSI+U2NobWllcnBhcGllciAtIEhlbGwgLyBTdGFuZGFyZDwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPlNjaG1pZXJwYXBpZXI6IGhhbmRzY2hyaWZ0bGljaGVzIHggbWl0IHRpZWZnZXN0ZWxsdGVyIDEgaW0gbWl0dGxlcmVuIEZlbGQgZWluZXMgM3gzLVJhc3RlcnMuPC9kZXNjPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiPjxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZWFmM2U3IiAvPjxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2NDRlIiBzdHJva2Utd2lkdGg9IjIuMCIgLz48cGF0aCBkPSJNNDggMTZWMTEyIE04MCAxNlYxMTIgTTE2IDQ4SDExMiBNMTYgODBIMTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDY0NGUiIHN0cm9rZS13aWR0aD0iMS40NSIgLz48cmVjdCB4PSI0OCIgeT0iNDgiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2NDRlIiBzdHJva2Utd2lkdGg9IjIuOSIgLz48Zz48cGF0aCBkPSJNNzAuNDAwNiA3My4xUTcwLjE2NDMgNzMuMSA2OS43ODAzIDczLjA0MDlRNjkuMzk2MyA3Mi45ODE5IDY5LjE2IDcyLjc0NTZRNjguOTIzNyA3Mi43NDU2IDY4LjMzMyA3Mi41NjgzUTY3Ljc0MjIgNzIuMzkxMSA2Ny4yNjk2IDcyLjE1NDhRNjYuNjc4OSA3MS45MTg1IDY1LjY3NDYgNzEuMTgwMVE2NC42NzAzIDcwLjQ0MTYgNjMuNjY2IDY5LjU1NTVRNjIuNjYxOCA2OC42Njk0IDYxLjk4MjQgNjcuOTAxNFE2MS4zMDMxIDY3LjEzMzQgNjEuMzAzMSA2Ni43NzlRNjEuMzAzMSA2Ni40ODM2IDYxLjAwNzcgNjYuNDgzNlE2MS4wMDc3IDY2LjQ4MzYgNjAuODMwNSA2Ni4yNzY4UTYwLjY1MzIgNjYuMDcwMSA2MC42NTMyIDY1LjgzMzhRNjAuNjUzMiA2NS4yNDMgNjAuMDYyNSA2NS4yNDNRNjAuMDYyNSA2NS4yNDMgNTkuMDU4MiA2Ni4wNzAxUTU4LjA1MzkgNjYuODk3MSA1Ni44NzI0IDY4LjA3ODZRNTUuMjE4MyA2OS43MzI3IDU0LjQyMDggNzAuNDcxMlE1My42MjMzIDcxLjIwOTYgNTMuMTUwNyA3MS4yMDk2UTUyLjY3ODEgNzEuMjA5NiA1Mi4wODc0IDcwLjg1NTJRNTEuNDk2NiA3MC41MDA3IDUxLjA1MzYgNjkuOTk4NlE1MC42MTA1IDY5LjQ5NjQgNTAuNjEwNSA2OS4wMjM4UTUwLjYxMDUgNjkuMDIzOCA1MS44MjE1IDY3LjY2NTFRNTMuMDMyNiA2Ni4zMDY0IDU0LjY4NjcgNjQuODg4Nkw1OC40Njc1IDYxLjE2NjlMNTcuODE3NiA1OC45MjJRNTcuNDA0MSA1Ny45NzY4IDU2Ljk2MSA1Ni45NDNRNTYuNTE4IDU1LjkwOTIgNTYuMjgxNyA1NS4yMDAzUTU1LjU3MjggNTQuMTk2IDU1LjU0MzIgNTMuOTMwMlE1NS41MTM3IDUzLjY2NDMgNTUuOTg2MyA1Mi45NTU1UTU2LjQ1ODkgNTIuNDgyOSA1Ni43ODM4IDUyLjMzNTJRNTcuMTA4NyA1Mi4xODc1IDU3LjgxNzYgNTIuNjYwMVE1OC4xNzIxIDUyLjY2MDEgNTguNzYyOCA1My42MzQ4UTU5LjM1MzYgNTQuNjA5NSA1OS44NTU3IDU1Ljc2MTVRNjAuMzU3OSA1Ni45MTM1IDYwLjM1NzkgNTcuMzg2MVE2MC4zNTc5IDU4LjMzMTMgNjEuMDY2OCA1OC4xNTRRNjEuNzc1NyA1Ny45NzY4IDYzLjE5MzUgNTcuMDMxNlE2My45MDIzIDU2LjM4MTggNjQuMzE1OSA1NS45Mzg3UTY0LjcyOTQgNTUuNDk1NyA2NC43Mjk0IDU1LjQ5NTdRNjQuOTA2NiA1NS4zMTg0IDY1Ljc5MjcgNTQuNjk4MlE2Ni42Nzg5IDU0LjA3NzkgNjcuNjI0MSA1My40MjhRNjguNTY5MyA1Mi43NzgyIDY4Ljg2NDYgNTIuNjYwMVE2OS4zMzcyIDUyLjMwNTYgNjkuOTI4IDUyLjYzMDVRNzAuNTE4NyA1Mi45NTU1IDcwLjkzMjMgNTMuNTc1N1E3MS4zNDU4IDU0LjE5NiA3MS4zNDU4IDU0Ljg0NThRNzEuMzQ1OCA1NS41NTQ3IDcwLjk5MTMgNTUuOTY4M1E3MC42MzY5IDU2LjM4MTggNjkuNDU1NCA1Ny4wMzE2UTY4LjM5MiA1Ny43OTk2IDY3LjU5NDUgNTguMzkwM1E2Ni43OTcgNTguOTgxMSA2NS45NDA0IDU5LjY2MDVRNjUuMDgzOCA2MC4zMzk4IDYzLjc4NDIgNjEuNDYyMkw2Mi4yNDgzIDYyLjcwMjhMNjMuMTkzNSA2NC4yOTc4UTYzLjQyOTcgNjQuNzExNCA2My44NzI4IDY1LjQ3OTNRNjQuMzE1OSA2Ni4yNDczIDY0LjcyOTQgNjYuNDgzNlE2NS4wODM4IDY2Ljk1NjIgNjYuMDg4MSA2Ny43ODMzUTY3LjA5MjQgNjguNjEwMyA2OC4wNjcxIDY5LjI4OTdRNjkuMDQxOSA2OS45NjkgNjkuMTYgNjkuOTY5UTY5LjM5NjMgNjkuOTY5IDY5LjY5MTcgNzAuMTQ2M1E2OS45ODcxIDcwLjMyMzUgNzAuNDAwNiA3MC41NTk4UTcwLjg3MzIgNzEuMDMyNCA3MS4wMjA5IDcxLjYyMzFRNzEuMTY4NiA3Mi4yMTM5IDcxLjAyMDkgNzIuNjU2OVE3MC44NzMyIDczLjEgNzAuNDAwNiA3My4xWiIgZmlsbD0iIzI0NjQ0ZSIgLz48L2c+PGc+PHBhdGggZD0iTTc0LjUxNTEgNzcuMzgxMlE3NC40NjU5IDc3LjQxNDEgNzQuMzgzNyA3Ny4zODk0UTc0LjMwMTYgNzcuMzY0OCA3NC4yMDMxIDc3LjI5MDlRNzQuMTA0NSA3Ny4yMTcgNzMuOTg5NSA3Ny4xMTg0UTczLjkyMzggNzcuMDUyNyA3My45MDc0IDc2Ljk2MjRRNzMuODkxIDc2Ljg3MjEgNzMuOTQwMyA3Ni42NDIxUTczLjk4OTUgNzYuNDEyMiA3NC4wODgxIDc1LjkwM1E3NC4xNTM4IDc1LjU3NDUgNzQuMjM1OSA3NS4yNDZRNzQuMzE4IDc0LjkxNzUgNzQuMzgzNyA3NC42OTU3UTc0LjQ0OTQgNzQuNDc0IDc0LjQ0OTQgNzQuNDc0UTc0LjUzMTYgNzQuNDQxMiA3NC42ODc2IDczLjk4MTNRNzQuODQzNiA3My41MjEzIDc1LjA0MDcgNzIuODY0M1E3NS4xMDY0IDcyLjYzNDQgNzUuMjcwNyA3Mi4wOTI0UTc1LjQzNDkgNzEuNTUwMyA3NS41OTkyIDcxLjA0MTJRNzUuNzQ3IDcwLjU2NDggNzUuODQ1NiA3MC4xNzg5UTc1Ljk0NDEgNjkuNzkyOSA3NS45NDQxIDY5Ljc5MjlRNzUuOTQ0MSA2OS43OTI5IDc1LjcwNTkgNjkuOTMyNVE3NS40Njc4IDcwLjA3MjEgNzUuMTA2NCA3MC4yOTM4UTc0Ljc0NTEgNzAuNTE1NiA3NC40MDAyIDcwLjc3ODRRNzQuMTIwOSA3MC45NDI2IDczLjczNDkgNzEuMjM4M1E3My4zNDkgNzEuNTMzOSA3My4wNTMzIDcxLjcxNDZRNzIuNjA5OCA3Mi4wNTk1IDcyLjUxMTMgNzIuMTAwNlE3Mi40MTI3IDcyLjE0MTYgNzIuMjY0OSA3Mi4wNTk1UTcyLjA1MTQgNzEuODc4OCA3MS45Nzc1IDcxLjY4MTdRNzEuOTAzNiA3MS40ODQ2IDcyLjAwMjEgNzEuMzIwNFE3Mi4wMzUgNzEuMzA0IDcyLjIwNzQgNzEuMTg5UTcyLjM3OTkgNzEuMDc0IDcyLjU5MzQgNzAuOTI2MlE3Mi44MDY5IDcwLjc3ODQgNzIuOTk1OCA3MC42NDdRNzMuMTg0NyA3MC41MTU2IDczLjI2NjggNzAuNDY2M1E3My4zMTYxIDcwLjQ2NjMgNzMuNDQ3NSA3MC4zNTEzUTczLjU3ODkgNzAuMjM2MyA3My43MjY3IDcwLjEzNzhRNzMuODA4OSA3MC4wMzkyIDc0LjMwMTYgNjkuNjk0M1E3NC43OTQ0IDY5LjM0OTQgNzUuMzY5MiA2OC45MjIzUTc1Ljk3NyA2OC41NDQ2IDc2LjM5NTggNjguMzE0NlE3Ni44MTQ2IDY4LjA4NDcgNzYuODgwMyA2OC4xMDExUTc2LjkyOTYgNjguMTAxMSA3Ny4wMzY0IDY4LjE2NjhRNzcuMTQzMSA2OC4yMzI1IDc3LjI0MTcgNjguMzMxUTc3LjM0MDIgNjguNDI5NiA3Ny4zNTY3IDY4LjUyODFRNzcuNDU1MiA2OC42NDMxIDc3LjI1ODEgNjkuMDUzN1E3Ny4xOTI0IDY5LjIwMTYgNzcuMDQ0NiA2OS41ODc2UTc2Ljg5NjggNjkuOTczNSA3Ni43MjQzIDcwLjQ3NDVRNzYuNTUxOCA3MC45NzU1IDc2LjM5NTggNzEuNDZRNzYuMjM5OCA3MS45NDQ1IDc2LjE0MTIgNzIuMjg5NVE3Ni4wMDk4IDcyLjc5ODYgNzUuOTAzIDczLjA3NzlRNzUuNzk2MyA3My4zNTcxIDc1LjcwNTkgNzMuNjExN1E3NS42MTU2IDczLjg2NjMgNzUuNTAwNiA3NC4zMDk4UTc1LjM4NTcgNzQuNTcyNiA3NS4yNjI1IDc0Ljk3NVE3NS4xMzkzIDc1LjM3NzQgNzUuMDQwNyA3NS43NjM0UTc0Ljk0MjIgNzYuMTQ5NCA3NC44OTI5IDc2LjM5NTdRNzQuNzYxNSA3Ni43NTcxIDc0LjY3OTQgNzcuMDM2M1E3NC41OTczIDc3LjMxNTUgNzQuNTE1MSA3Ny4zODEyWiIgZmlsbD0iIzI0NjQ0ZSIgLz48L2c+PC9nPjxnPjxwYXRoIGQ9Ik0xODIuMzU2OSA1MC40MDMzVjU3Ljk2MzlRMTc5LjQxNDEgNTYuNjQ3OSAxNzYuNjE0NyA1NS45NzhRMTczLjgxNTQgNTUuMzA4MSAxNzEuMzI3MSA1NS4zMDgxUTE2OC4wMjU0IDU1LjMwODEgMTY2LjQ0NjMgNTYuMjE3M1ExNjQuODY3MiA1Ny4xMjY1IDE2NC44NjcyIDU5LjA0MDVRMTY0Ljg2NzIgNjAuNDc2MSAxNjUuOTMxOSA2MS4yNzc2UTE2Ni45OTY2IDYyLjA3OTEgMTY5Ljc5NTkgNjIuNjUzM0wxNzMuNzE5NyA2My40NDI5UTE3OS42NzcyIDY0LjYzOTIgMTgyLjE4OTUgNjcuMDc5NlExODQuNzAxNyA2OS41MiAxODQuNzAxNyA3NC4wMTgxUTE4NC43MDE3IDc5LjkyNzcgMTgxLjE5NjUgODIuODEwOFExNzcuNjkxNCA4NS42OTM4IDE3MC40ODk3IDg1LjY5MzhRMTY3LjA5MjMgODUuNjkzOCAxNjMuNjcwOSA4NS4wNDc5UTE2MC4yNDk1IDg0LjQwMTkgMTU2LjgyODEgODMuMTMzOFY3NS4zNTc5UTE2MC4yNDk1IDc3LjE3NjMgMTYzLjQ0MzYgNzguMDk3NFExNjYuNjM3NyA3OS4wMTg2IDE2OS42MDQ1IDc5LjAxODZRMTcyLjYxOTEgNzkuMDE4NiAxNzQuMjIyMiA3OC4wMTM3UTE3NS44MjUyIDc3LjAwODggMTc1LjgyNTIgNzUuMTQyNlExNzUuODI1MiA3My40Njc4IDE3NC43MzY2IDcyLjU1ODZRMTczLjY0NzkgNzEuNjQ5NCAxNzAuMzk0IDcwLjkzMTZMMTY2LjgyOTEgNzAuMTQyMVExNjEuNDY5NyA2OC45OTM3IDE1OC45OTM0IDY2LjQ4MTRRMTU2LjUxNzEgNjMuOTY5MiAxNTYuNTE3MSA1OS43MTA0UTE1Ni41MTcxIDU0LjM3NSAxNTkuOTYyNCA1MS41MDM5UTE2My40MDc3IDQ4LjYzMjggMTY5Ljg2NzcgNDguNjMyOFExNzIuODEwNSA0OC42MzI4IDE3NS45MjA5IDQ5LjA3NTRRMTc5LjAzMTIgNDkuNTE4MSAxODIuMzU2OSA1MC40MDMzWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMjEyLjcwODYgNTkuMDQwNVY2Ni4wMjY5UTIxMC45NjIgNjQuODMwNiAyMDkuMjAzNSA2NC4yNTYzUTIwNy40NDQ5IDYzLjY4MjEgMjA1LjU1NDggNjMuNjgyMVEyMDEuOTY1OSA2My42ODIxIDE5OS45NjgxIDY1Ljc3NTZRMTk3Ljk3MDMgNjcuODY5MSAxOTcuOTcwMyA3MS42MjU1UTE5Ny45NzAzIDc1LjM4MTggMTk5Ljk2ODEgNzcuNDc1M1EyMDEuOTY1OSA3OS41Njg4IDIwNS41NTQ4IDc5LjU2ODhRMjA3LjU2NDYgNzkuNTY4OCAyMDkuMzcwOSA3OC45NzA3UTIxMS4xNzczIDc4LjM3MjYgMjEyLjcwODYgNzcuMjAwMlY4NC4yMTA0UTIxMC42OTg4IDg0Ljk1MjEgMjA4LjYyOTIgODUuMzIzUTIwNi41NTk3IDg1LjY5MzggMjA0LjQ3ODEgODUuNjkzOFExOTcuMjI4NiA4NS42OTM4IDE5My4xMzczIDgxLjk3MzRRMTg5LjA0NiA3OC4yNTI5IDE4OS4wNDYgNzEuNjI1NVExODkuMDQ2IDY0Ljk5OCAxOTMuMTM3MyA2MS4yNzc2UTE5Ny4yMjg2IDU3LjU1NzEgMjA0LjQ3ODEgNTcuNTU3MVEyMDYuNTgzNiA1Ny41NTcxIDIwOC42MjkyIDU3LjkyOFEyMTAuNjc0OSA1OC4yOTg4IDIxMi43MDg2IDU5LjA0MDVaIiBmaWxsPSIjMjQ2NDRlIiAvPjxwYXRoIGQ9Ik0yNDUuNjkyMSA2OC42ODI2Vjg1SDIzNy4wNzg4VjgyLjM0NDJWNzIuNTU4NlEyMzcuMDc4OCA2OS4wNDE1IDIzNi45MjMzIDY3LjcyNTZRMjM2Ljc2NzggNjYuNDA5NyAyMzYuMzg1IDY1Ljc4NzZRMjM1Ljg4MjUgNjQuOTUwMiAyMzUuMDIxMiA2NC40ODM2UTIzNC4xNTk5IDY0LjAxNzEgMjMzLjA1OTMgNjQuMDE3MVEyMzAuMzc5NiA2NC4wMTcxIDIyOC44NDgzIDY2LjA4NjdRMjI3LjMxNzEgNjguMTU2MiAyMjcuMzE3MSA3MS44MTY5Vjg1SDIxOC43NTE3VjQ3Ljc3MTVIMjI3LjMxNzFWNjIuMTI3UTIyOS4yNTUxIDU5Ljc4MjIgMjMxLjQzMjMgNTguNjY5N1EyMzMuNjA5NiA1Ny41NTcxIDIzNi4yNDE0IDU3LjU1NzFRMjQwLjg4MyA1Ny41NTcxIDI0My4yODc1IDYwLjQwNDNRMjQ1LjY5MjEgNjMuMjUxNSAyNDUuNjkyMSA2OC42ODI2WiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMjc3LjEyMDQgNjIuNjUzM1EyNzguNzQ3NCA2MC4xNjUgMjgwLjk4NDQgNTguODYxMVEyODMuMjIxNSA1Ny41NTcxIDI4NS45MDEyIDU3LjU1NzFRMjkwLjUxODggNTcuNTU3MSAyOTIuOTM1NCA2MC40MDQzUTI5NS4zNTE5IDYzLjI1MTUgMjk1LjM1MTkgNjguNjgyNlY4NUgyODYuNzM4NlY3MS4wMjczUTI4Ni43NjI1IDcwLjcxNjMgMjg2Ljc3NDUgNzAuMzgxM1EyODYuNzg2NCA3MC4wNDY0IDI4Ni43ODY0IDY5LjQyNDNRMjg2Ljc4NjQgNjYuNTc3MSAyODUuOTQ5IDY1LjI5NzFRMjg1LjExMTYgNjQuMDE3MSAyODMuMjQ1NCA2NC4wMTcxUTI4MC44MDUgNjQuMDE3MSAyNzkuNDc3MSA2Ni4wMjY5UTI3OC4xNDkyIDY4LjAzNjYgMjc4LjEwMTQgNzEuODQwOFY4NUgyNjkuNDg4MVY3MS4wMjczUTI2OS40ODgxIDY2LjU3NzEgMjY4LjcyMjUgNjUuMjk3MVEyNjcuOTU2OCA2NC4wMTcxIDI2NS45OTQ5IDY0LjAxNzFRMjYzLjUzMDYgNjQuMDE3MSAyNjIuMTkwNyA2Ni4wMzg4UTI2MC44NTA5IDY4LjA2MDUgMjYwLjg1MDkgNzEuODE2OVY4NUgyNTIuMjM3NlY1OC4yMDMxSDI2MC44NTA5VjYyLjEyN1EyNjIuNDMgNTkuODU0IDI2NC40NzU2IDU4LjcwNTZRMjY2LjUyMTMgNTcuNTU3MSAyNjguOTg1NiA1Ny41NTcxUTI3MS43NjEgNTcuNTU3MSAyNzMuODkwNCA1OC44OTdRMjc2LjAxOTggNjAuMjM2OCAyNzcuMTIwNCA2Mi42NTMzWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMzAxLjk5MzEgNTguMjAzMUgzMTAuNTU4NVY4NUgzMDEuOTkzMVpNMzAxLjk5MzEgNDcuNzcxNUgzMTAuNTU4NVY1NC43NTc4SDMwMS45OTMxWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMzQ0LjE4OCA3MS41Mjk4VjczLjk3MDJIMzI0LjE2MjFRMzI0LjQ3MzEgNzYuOTg0OSAzMjYuMzM5NCA3OC40OTIyUTMyOC4yMDU2IDc5Ljk5OTUgMzMxLjU1NTIgNzkuOTk5NVEzMzQuMjU4OCA3OS45OTk1IDMzNy4wOTQgNzkuMTk4UTMzOS45MjkyIDc4LjM5NjUgMzQyLjkxOTkgNzYuNzY5NVY4My4zNzNRMzM5Ljg4MTMgODQuNTIxNSAzMzYuODQyOCA4NS4xMDc3UTMzMy44MDQyIDg1LjY5MzggMzMwLjc2NTYgODUuNjkzOFEzMjMuNDkyMiA4NS42OTM4IDMxOS40NjA3IDgxLjk5NzNRMzE1LjQyOTIgNzguMzAwOCAzMTUuNDI5MiA3MS42MjU1UTMxNS40MjkyIDY1LjA2OTggMzE5LjM4ODkgNjEuMzEzNVEzMjMuMzQ4NiA1Ny41NTcxIDMzMC4yODcxIDU3LjU1NzFRMzM2LjYwMzUgNTcuNTU3MSAzNDAuMzk1OCA2MS4zNjEzUTM0NC4xODggNjUuMTY1NSAzNDQuMTg4IDcxLjUyOThaTTMzNS4zODMzIDY4LjY4MjZRMzM1LjM4MzMgNjYuMjQyMiAzMzMuOTU5NyA2NC43NDY4UTMzMi41MzYxIDYzLjI1MTUgMzMwLjIzOTMgNjMuMjUxNVEzMjcuNzUxIDYzLjI1MTUgMzI2LjE5NTggNjQuNjUxMVEzMjQuNjQwNiA2Ni4wNTA4IDMyNC4yNTc4IDY4LjY4MjZaIiBmaWxsPSIjMjQ2NDRlIiAvPjxwYXRoIGQ9Ik0zNjkuMjI4MSA2NS41MDA1UTM2OC4xMDM2IDY0Ljk3NDEgMzY2Ljk5MTEgNjQuNzIyOVEzNjUuODc4NSA2NC40NzE3IDM2NC43NTQgNjQuNDcxN1EzNjEuNDUyMiA2NC40NzE3IDM1OS42Njk4IDY2LjU4OTFRMzU3Ljg4NzMgNjguNzA2NSAzNTcuODg3MyA3Mi42NTQzVjg1SDM0OS4zMjE5VjU4LjIwMzFIMzU3Ljg4NzNWNjIuNjA1NVEzNTkuNTM4MiA1OS45NzM2IDM2MS42Nzk1IDU4Ljc2NTRRMzYzLjgyMDkgNTcuNTU3MSAzNjYuODExNiA1Ny41NTcxUTM2Ny4yNDIzIDU3LjU1NzEgMzY3Ljc0NDcgNTcuNTkzUTM2OC4yNDcyIDU3LjYyODkgMzY5LjIwNDIgNTcuNzQ4NVoiIGZpbGw9IiMyNDY0NGUiIC8+PHBhdGggZD0iTTM4MC43MDIzIDgxLjEyNFY5NS4xOTI0SDM3Mi4xMzY5VjU4LjIwMzFIMzgwLjcwMjNWNjIuMTI3UTM4Mi40NzI5IDU5Ljc4MjIgMzg0LjYyNjIgNTguNjY5N1EzODYuNzc5NSA1Ny41NTcxIDM4OS41Nzg4IDU3LjU1NzFRMzk0LjUzMTQgNTcuNTU3MSAzOTcuNzEzNiA2MS40OTI5UTQwMC44OTU3IDY1LjQyODcgNDAwLjg5NTcgNzEuNjI1NVE0MDAuODk1NyA3Ny44MjIzIDM5Ny43MTM2IDgxLjc1ODFRMzk0LjUzMTQgODUuNjkzOCAzODkuNTc4OCA4NS42OTM4UTM4Ni43Nzk1IDg1LjY5MzggMzg0LjYyNjIgODQuNTgxM1EzODIuNDcyOSA4My40Njg4IDM4MC43MDIzIDgxLjEyNFpNMzg2LjM5NjcgNjMuNzc3OFEzODMuNjQ1MiA2My43Nzc4IDM4Mi4xNzM4IDY1Ljc5OTZRMzgwLjcwMjMgNjcuODIxMyAzODAuNzAyMyA3MS42MjU1UTM4MC43MDIzIDc1LjQyOTcgMzgyLjE3MzggNzcuNDUxNFEzODMuNjQ1MiA3OS40NzMxIDM4Ni4zOTY3IDc5LjQ3MzFRMzg5LjE0ODEgNzkuNDczMSAzOTAuNTk1NyA3Ny40NjM0UTM5Mi4wNDMyIDc1LjQ1MzYgMzkyLjA0MzIgNzEuNjI1NVEzOTIuMDQzMiA2Ny43OTc0IDM5MC41OTU3IDY1Ljc4NzZRMzg5LjE0ODEgNjMuNzc3OCAzODYuMzk2NyA2My43Nzc4WiIgZmlsbD0iIzIzMzUyYyIgLz48cGF0aCBkPSJNNDE3Ljg3MjkgNzIuOTQxNFE0MTUuMTkzMiA3Mi45NDE0IDQxMy44NDE0IDczLjg1MDZRNDEyLjQ4OTYgNzQuNzU5OCA0MTIuNDg5NiA3Ni41MzAzUTQxMi40ODk2IDc4LjE1NzIgNDEzLjU3ODIgNzkuMDc4NFE0MTQuNjY2OCA3OS45OTk1IDQxNi42MDQ4IDc5Ljk5OTVRNDE5LjAyMTMgNzkuOTk5NSA0MjAuNjcyMiA3OC4yNjQ5UTQyMi4zMjMgNzYuNTMwMyA0MjIuMzIzIDczLjkyMjRWNzIuOTQxNFpNNDMwLjk2MDMgNjkuNzExNFY4NUg0MjIuMzIzVjgxLjAyODNRNDIwLjYwMDQgODMuNDY4OCA0MTguNDQ3MSA4NC41ODEzUTQxNi4yOTM3IDg1LjY5MzggNDEzLjIwNzMgODUuNjkzOFE0MDkuMDQ0MiA4NS42OTM4IDQwNi40NDgzIDgzLjI2NTRRNDAzLjg1MjMgODAuODM2OSA0MDMuODUyMyA3Ni45NjA5UTQwMy44NTIzIDcyLjI0NzYgNDA3LjA5NDMgNzAuMDQ2NFE0MTAuMzM2MiA2Ny44NDUyIDQxNy4yNzQ3IDY3Ljg0NTJINDIyLjMyM1Y2Ny4xNzUzUTQyMi4zMjMgNjUuMTQxNiA0MjAuNzIgNjQuMTk2NVE0MTkuMTE3IDYzLjI1MTUgNDE1LjcxOTUgNjMuMjUxNVE0MTIuOTY4MSA2My4yNTE1IDQxMC41OTk0IDYzLjgwMThRNDA4LjIzMDggNjQuMzUyMSA0MDYuMTk3MSA2NS40NTI2VjU4LjkyMDlRNDA4Ljk0ODUgNTguMjUxIDQxMS43MjM5IDU3LjkwNDFRNDE0LjQ5OTMgNTcuNTU3MSA0MTcuMjc0NyA1Ny41NTcxUTQyNC41MjQyIDU3LjU1NzEgNDI3Ljc0MjIgNjAuNDE2M1E0MzAuOTYwMyA2My4yNzU0IDQzMC45NjAzIDY5LjcxMTRaIiBmaWxsPSIjMjMzNTJjIiAvPjxwYXRoIGQ9Ik00NDYuMTQzIDgxLjEyNFY5NS4xOTI0SDQzNy41Nzc1VjU4LjIwMzFINDQ2LjE0M1Y2Mi4xMjdRNDQ3LjkxMzUgNTkuNzgyMiA0NTAuMDY2OCA1OC42Njk3UTQ1Mi4yMjAxIDU3LjU1NzEgNDU1LjAxOTQgNTcuNTU3MVE0NTkuOTcyMSA1Ny41NTcxIDQ2My4xNTQyIDYxLjQ5MjlRNDY2LjMzNjMgNjUuNDI4NyA0NjYuMzM2MyA3MS42MjU1UTQ2Ni4zMzYzIDc3LjgyMjMgNDYzLjE1NDIgODEuNzU4MVE0NTkuOTcyMSA4NS42OTM4IDQ1NS4wMTk0IDg1LjY5MzhRNDUyLjIyMDEgODUuNjkzOCA0NTAuMDY2OCA4NC41ODEzUTQ0Ny45MTM1IDgzLjQ2ODggNDQ2LjE0MyA4MS4xMjRaTTQ1MS44MzczIDYzLjc3NzhRNDQ5LjA4NTggNjMuNzc3OCA0NDcuNjE0NCA2NS43OTk2UTQ0Ni4xNDMgNjcuODIxMyA0NDYuMTQzIDcxLjYyNTVRNDQ2LjE0MyA3NS40Mjk3IDQ0Ny42MTQ0IDc3LjQ1MTRRNDQ5LjA4NTggNzkuNDczMSA0NTEuODM3MyA3OS40NzMxUTQ1NC41ODg4IDc5LjQ3MzEgNDU2LjAzNjMgNzcuNDYzNFE0NTcuNDgzOCA3NS40NTM2IDQ1Ny40ODM4IDcxLjYyNTVRNDU3LjQ4MzggNjcuNzk3NCA0NTYuMDM2MyA2NS43ODc2UTQ1NC41ODg4IDYzLjc3NzggNDUxLjgzNzMgNjMuNzc3OFoiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTQ3MS4zMDI3IDU4LjIwMzFINDc5Ljg2ODJWODVINDcxLjMwMjdaTTQ3MS4zMDI3IDQ3Ljc3MTVINDc5Ljg2ODJWNTQuNzU3OEg0NzEuMzAyN1oiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTUxMy40OTc3IDcxLjUyOThWNzMuOTcwMkg0OTMuNDcxOFE0OTMuNzgyOCA3Ni45ODQ5IDQ5NS42NDkgNzguNDkyMlE0OTcuNTE1MiA3OS45OTk1IDUwMC44NjQ4IDc5Ljk5OTVRNTAzLjU2ODUgNzkuOTk5NSA1MDYuNDAzNyA3OS4xOThRNTA5LjIzODkgNzguMzk2NSA1MTIuMjI5NiA3Ni43Njk1VjgzLjM3M1E1MDkuMTkxIDg0LjUyMTUgNTA2LjE1MjQgODUuMTA3N1E1MDMuMTEzOSA4NS42OTM4IDUwMC4wNzUzIDg1LjY5MzhRNDkyLjgwMTkgODUuNjkzOCA0ODguNzcwNCA4MS45OTczUTQ4NC43Mzg5IDc4LjMwMDggNDg0LjczODkgNzEuNjI1NVE0ODQuNzM4OSA2NS4wNjk4IDQ4OC42OTg2IDYxLjMxMzVRNDkyLjY1ODMgNTcuNTU3MSA0OTkuNTk2OCA1Ny41NTcxUTUwNS45MTMyIDU3LjU1NzEgNTA5LjcwNTQgNjEuMzYxM1E1MTMuNDk3NyA2NS4xNjU1IDUxMy40OTc3IDcxLjUyOThaTTUwNC42OTMgNjguNjgyNlE1MDQuNjkzIDY2LjI0MjIgNTAzLjI2OTQgNjQuNzQ2OFE1MDEuODQ1OCA2My4yNTE1IDQ5OS41NDg5IDYzLjI1MTVRNDk3LjA2MDYgNjMuMjUxNSA0OTUuNTA1NSA2NC42NTExUTQ5My45NTAzIDY2LjA1MDggNDkzLjU2NzUgNjguNjgyNloiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTUzOC41Mzc4IDY1LjUwMDVRNTM3LjQxMzMgNjQuOTc0MSA1MzYuMzAwNyA2NC43MjI5UTUzNS4xODgyIDY0LjQ3MTcgNTM0LjA2MzcgNjQuNDcxN1E1MzAuNzYxOSA2NC40NzE3IDUyOC45Nzk0IDY2LjU4OTFRNTI3LjE5NyA2OC43MDY1IDUyNy4xOTcgNzIuNjU0M1Y4NUg1MTguNjMxNVY1OC4yMDMxSDUyNy4xOTdWNjIuNjA1NVE1MjguODQ3OSA1OS45NzM2IDUzMC45ODkyIDU4Ljc2NTRRNTMzLjEzMDYgNTcuNTU3MSA1MzYuMTIxMyA1Ny41NTcxUTUzNi41NTIgNTcuNTU3MSA1MzcuMDU0NCA1Ny41OTNRNTM3LjU1NjggNTcuNjI4OSA1MzguNTEzOSA1Ny43NDg1WiIgZmlsbD0iIzIzMzUyYyIgLz48L2c+PC9zdmc+Cg==" alt="Schmierpapier" width="600" height="136">
         </a>
         <span class="version">
-          v 0.8.1
+          v 0.8.5
         </span>
       </div>
       <div class="toolbar-groups" id="toolbarGroups">
@@ -3273,7 +3304,7 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
         <div class="help-head">
           <div>
             <h2 id="helpTitle">Schmierpapier · Hilfe</h2>
-            <p>Alle Werkzeuge und Tastenkürzel · v 0.8.1</p>
+            <p>Alle Werkzeuge und Tastenkürzel · v 0.8.5</p>
           </div>
           <button id="helpClose" title="Hilfe schließen (Esc)" aria-label="Hilfe schließen">✕</button>
         </div>
@@ -3309,6 +3340,8 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.": "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.",
+    "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.": "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.",
     "Symbolsuche": "Symbolsuche",
     "Symbolsuche (F2)": "Symbolsuche (F2)",
     "Symbolsuche schließen": "Symbolsuche schließen",
@@ -3470,7 +3503,7 @@ const LOCALE_DE = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Hilfe",
-    "Alle Werkzeuge und Tastenkürzel · v 0.8.1": "Alle Werkzeuge und Tastenkürzel · v 0.8.1",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.5": "Alle Werkzeuge und Tastenkürzel · v 0.8.5",
     "Hilfe schließen (Esc)": "Hilfe schließen (Esc)",
     "Hilfe schließen": "Hilfe schließen",
     "Hilfe durchsuchen": "Hilfe durchsuchen",
@@ -4295,8 +4328,9 @@ const LOCALE_DE = {
     }
   ],
   "helpAdditions": [
+    {"title": "Zahlenstrahl: Griechische Zeichen und Brüche", "keywords": "pi theta phi Zahl Zahlenstrahl number line fraction graduations Bruch", "html": "<p>Schreibe pi, theta, phi, omega, alpha, beta, lambda, tau oder sigma. Ein Großbuchstabe am Anfang ergibt das entsprechende große Zeichen. Schreibweisen wie pi/2, -3pi/4 oder 1/2 erscheinen als Bruch mit Zähler, Strich und Nenner.</p>"},
     {"title": "Symbolsuche", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Die Lupe in der Symbolleiste oder F2 öffnet die Suche. Gib einen Namen oder das Zeichen selbst ein. Wähle aus mehreren Treffern mit Hoch/Runter und Enter oder per Klick. Bei genau einem Treffer fügt Enter ihn sofort ein. Esc schließt die Suche. F2 lässt sich in den Einstellungen neu belegen.</p><p>Griechische Namen reagieren auf den Anfangsbuchstaben: pi ergibt π, Pi und PI ergeben Π. Auch pi-klein und Pi-gross funktionieren. Bei anderen Symbolen ist die Großschreibung egal.</p>"},
-    {"title": "Funktionsschablone", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Eine Einheit entspricht 10 mm (zwei Schreibkästchen). Ziehe mit der Maus einen der vier Punkte auf eine Rasterkreuzung. Die Parabelspitze oder der Nullpunkt von Sinus, Kosinus oder Tangens wird zur Drehachse. Der obere Griff dreht und rastet nahe Vielfachen von 45 Grad ein. Shift erlaubt freie Drehung. Mit gedrückter rechter Maustaste an der Außenparabel oder in einer der drei inneren Kurven entlangfahren.</p><p>Y halten startet die Tastaturbedienung. Pfeile verschieben den Drehpunkt, Tab wechselt die Kurve und ihren Drehpunkt. Enter oder die Werkzeugtaste bestätigt. In der Drehphase schaltet Leertaste zwischen 45-Grad-Rastung und 1-Grad-Schritten um. Dann Anfang und Ende mit Links/Rechts wählen und jeweils bestätigen. Esc verwirft den begonnenen Abschnitt oder schließt die Schablone. Halte Y erneut, um sie direkt auszublenden. Zeichnungen bleiben zusammenhängende Bleistiftstriche für Radierer, Rückgängig, Datei und PDF.</p>"},
+    {"title": "Funktionsschablone", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Parabel und Tangens bleiben als Führungen verfügbar. Der Tangens reicht von −75° bis +75°. Die drei Sinuskurven verlaufen längs in der Schablone. Beim ersten Wechsel zu einem Punkt richtet sich seine Kurve waagerecht aus. Danach merkt sich jeder Punkt seinen zuletzt eingestellten Winkel, bis die App geschlossen wird. Auf der Winkelskala entsprechen π/4 genau 10 mm und eine Amplitudeneinheit ebenfalls 10 mm. Ziehe einen der fünf Punkte auf eine Rasterkreuzung. Der Parabelscheitel oder der Ursprung der gewählten trigonometrischen Führung wird zur Drehachse. Der obere Griff dreht und rastet nahe Vielfachen von 45 Grad ein. Shift erlaubt freie Drehung. Mit gedrückter rechter Maustaste an der Außenparabel oder in einer der vier inneren Kurven entlangfahren.</p><p>Y halten startet die Tastaturbedienung. Pfeile verschieben den Drehpunkt, Tab wechselt die Kurve und ihren Drehpunkt. Enter oder die Werkzeugtaste bestätigt. In der Drehphase schaltet Leertaste zwischen 45-Grad-Rastung und 1-Grad-Schritten um. Dann Anfang und Ende mit Links/Rechts wählen und jeweils bestätigen. Esc verwirft den begonnenen Abschnitt oder schließt die Schablone. Halte Y erneut, um sie direkt auszublenden. Zeichnungen bleiben zusammenhängende Bleistiftstriche für Radierer, Rückgängig, Datei und PDF.</p>"},
     {
       "title": "Geodreieck und dünne Bleistiftlinien",
       "keywords": "geometrie winkel messen dreieck drehen rotation nullpunkt drehachse spitze transparent bleistift maßstab maßstäblich",
@@ -4555,6 +4589,8 @@ LOCALE_DE.dynamicPatterns = [];
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.": "The function template offers three sine guides with half, standard and double amplitude. Two grid squares on the scale equal π/4.",
+    "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.": "Number line labels turn Greek names such as pi into symbols and display pi/2 as a small stacked fraction.",
     "Symbolsuche": "Symbol search",
     "Symbolsuche (F2)": "Symbol search (F2)",
     "Symbolsuche schließen": "Close symbol search",
@@ -4716,7 +4752,7 @@ const LOCALE_EN = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "A4 · 5 mm grid · 1 character per cell",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "A4 · Millimetre paper · Drawing: 1 mm · Writing: 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Help",
-    "Alle Werkzeuge und Tastenkürzel · v 0.8.1": "All tools and keyboard shortcuts · v 0.8.1",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.5": "All tools and keyboard shortcuts · v 0.8.5",
     "Hilfe schließen (Esc)": "Close help (Esc)",
     "Hilfe schließen": "Close help",
     "Hilfe durchsuchen": "Search help",
@@ -5561,8 +5597,9 @@ const LOCALE_EN = {
     }
   ],
   "helpAdditions": [
+    {"title": "Number lines: Greek symbols and fractions", "keywords": "pi theta phi Zahl Zahlenstrahl number line fraction graduations Bruch", "html": "<p>Type pi, theta, phi, omega, alpha, beta, lambda, tau or sigma. An uppercase initial gives the uppercase symbol. Labels like pi/2, -3pi/4 or 1/2 appear as fractions with a numerator, bar and denominator.</p>"},
     {"title": "Symbol search", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Use the magnifying glass in the symbol toolbar or press F2. Search by name or by symbol. Use Up/Down and Enter to select a result, or click it. With one result, Enter inserts it immediately. Escape closes the search. F2 can be reassigned in settings.</p><p>Greek names use the case of the first letter. pi finds π, and Pi or PI finds Π. You can also search for pi lowercase or Pi uppercase. Other symbols are matched without regard to case.</p>"},
-    {"title": "Function template", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>One unit is 10 mm (two writing squares). Drag one of the four pivots to a grid intersection. Rotate around the vertex of the parabola or the origin of sine, cosine or tangent. The top handle snaps near multiples of 45 degrees. Hold Shift for free rotation. Right-drag along the outer parabola or one of the three inner curves.</p><p>Hold Y for keyboard operation. Use arrows to move the pivot, Tab to select a curve and pivot, and Enter or the tool key to confirm. While rotating, Space switches between 45-degree snapping and 1-degree steps. Then choose the start and end with Left/Right and confirm each. Escape cancels the pending segment or closes the template. Hold Y again to hide it directly. The result is a continuous pencil stroke that can be erased, undone, saved and exported to PDF.</p>"},
+    {"title": "Function template", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Parabola and tangent guides are available alongside the three lengthwise sine curves. The tangent extends from −75° to +75°. When you select a pivot for the first time, its guide aligns horizontally. Each pivot then remembers its last angle until you close the app. On the angle scale, π/4 takes 10 mm, and one amplitude unit also takes 10 mm. Drag one of the five pivots to a grid intersection. The template rotates around the parabola vertex or the origin of the selected trigonometric guide. The top handle snaps near multiples of 45 degrees. Hold Shift for free rotation. Right-drag along the outer parabola or one of the four inner curves.</p><p>Hold Y for keyboard operation. Use arrows to move the pivot, Tab to select a curve and pivot, and Enter or the tool key to confirm. While rotating, Space switches between 45-degree snapping and 1-degree steps. Then choose the start and end with Left/Right and confirm each. Escape cancels the pending segment or closes the template. Hold Y again to hide it directly. The result is a continuous pencil stroke that can be erased, undone, saved and exported to PDF.</p>"},
     {
       "title": "Fullscreen",
       "keywords": "fullscreen full screen plein écran vollbild bildschirm",
@@ -5822,6 +5859,8 @@ LOCALE_EN.dynamicPatterns = [
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.": "Le gabarit propose trois courbes de sinus, avec une amplitude de moitié, normale ou double. Deux carreaux correspondent à π/4 sur l’échelle.",
+    "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.": "Les graduations convertissent les noms grecs comme pi en symboles et affichent pi/2 sous forme de petite fraction.",
     "Symbolsuche": "Recherche de symboles",
     "Symbolsuche (F2)": "Recherche de symboles (F2)",
     "Symbolsuche schließen": "Fermer la recherche de symboles",
@@ -5983,7 +6022,7 @@ const LOCALE_FR = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "A4 · Quadrillage 5 mm · 1 caractère par case",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "A4 · Papier millimétré · Dessin : 1 mm · Écriture : 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Aide",
-    "Alle Werkzeuge und Tastenkürzel · v 0.8.1": "Tous les outils et raccourcis · v 0.8.1",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.5": "Tous les outils et raccourcis · v 0.8.5",
     "Hilfe schließen (Esc)": "Fermer l’aide (Échap)",
     "Hilfe schließen": "Fermer l’aide",
     "Hilfe durchsuchen": "Rechercher dans l’aide",
@@ -6828,8 +6867,9 @@ const LOCALE_FR = {
     }
   ],
   "helpAdditions": [
+    {"title": "Axes gradués : symboles grecs et fractions", "keywords": "pi theta phi Zahl Zahlenstrahl number line fraction graduations Bruch", "html": "<p>Saisissez pi, thêta, phi, oméga, alpha, bêta, lambda, tau ou sigma. Une initiale majuscule donne le symbole majuscule. Les graduations pi/2, -3pi/4 ou 1/2 s’affichent avec un numérateur, une barre et un dénominateur.</p>"},
     {"title": "Recherche de symboles", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Ouvrez la recherche avec la loupe ou F2. Saisissez un nom ou un symbole. Choisissez avec Haut/Bas puis Entrée, ou cliquez sur un résultat. Lorsqu’il n’y a qu’un résultat, Entrée l’insère directement. Échap ferme la recherche. F2 est configurable dans les réglages.</p><p>Pour les noms grecs, la première lettre détermine la casse. pi trouve π, Pi et PI trouvent Π. Les recherches pi minuscule et Pi majuscule fonctionnent aussi. La casse est ignorée pour les autres symboles.</p>"},
-    {"title": "Gabarit de fonctions", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Une unité correspond à 10 mm (deux carreaux). Faites glisser un des quatre pivots sur une intersection. Tournez autour du sommet de la parabole ou de l’origine du sinus, du cosinus ou de la tangente. La poignée supérieure s’enclenche près des multiples de 45 degrés. Maintenez Maj pour tourner librement. Tracez la parabole extérieure ou une courbe intérieure avec le bouton droit enfoncé.</p><p>Maintenez Y pour utiliser le clavier. Les flèches déplacent le pivot et Tab change de courbe et de pivot. Entrée ou la touche de l’outil confirme. Pendant la rotation, Espace alterne entre les crans de 45 degrés et les pas de 1 degré. Choisissez ensuite le début et la fin avec Gauche/Droite et confirmez chaque point. Échap annule le segment en cours ou ferme le gabarit. Maintenez Y à nouveau pour le masquer directement. Le trait continu peut être gommé, annulé, enregistré et exporté en PDF.</p>"},
+    {"title": "Gabarit de fonctions", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>La parabole et la tangente côtoient les trois courbes de sinus orientées dans la longueur. La tangente va de −75° à +75°. La première fois que vous choisissez un pivot, sa courbe s’aligne horizontalement. Chaque pivot mémorise ensuite son dernier angle jusqu’à la fermeture de l’application. Sur l’échelle angulaire, π/4 correspond à 10 mm, tout comme une unité d’amplitude. Faites glisser un des cinq pivots sur une intersection. Le gabarit tourne autour du sommet de la parabole ou de l’origine de la courbe trigonométrique choisie. La poignée supérieure s’enclenche près des multiples de 45 degrés. Maintenez Maj pour tourner librement. Tracez la parabole extérieure ou une courbe intérieure avec le bouton droit enfoncé.</p><p>Maintenez Y pour utiliser le clavier. Les flèches déplacent le pivot et Tab change de courbe et de pivot. Entrée ou la touche de l’outil confirme. Pendant la rotation, Espace alterne entre les crans de 45 degrés et les pas de 1 degré. Choisissez ensuite le début et la fin avec Gauche/Droite et confirmez chaque point. Échap annule le segment en cours ou ferme le gabarit. Maintenez Y à nouveau pour le masquer directement. Le trait continu peut être gommé, annulé, enregistré et exporté en PDF.</p>"},
     {
       "title": "Plein écran",
       "keywords": "fullscreen full screen plein écran vollbild bildschirm",
@@ -7616,20 +7656,62 @@ window.addEventListener('close',event=>{
 },true);
 
 // Source: src/js/function-template.js [part-01]
-// All coordinates are millimetres. One graph unit is 10 mm on both axes.
+// A writing cell is 5 mm. The trigonometric scales advance by π/4 every 10 mm.
+const templateRadianScale = 40 / Math.PI;
 const templateGuides = [
   { label: 'y = x²', origin: [0, 0], from: -4, to: 4, fn: x => x * x },
-  { label: 'y = sin x', origin: [-10 * Math.PI, -113], from: 0, to: 2 * Math.PI, fn: Math.sin },
-  { label: 'y = cos x', origin: [-10 * Math.PI, -141], from: 0, to: 2 * Math.PI, fn: Math.cos },
-  { label: 'y = tan x', origin: [-12, -65], from: -Math.PI / 4, to: Math.PI / 4, fn: Math.tan }
+  ...[[.5, -23, '½'], [1, -9, '1'], [2, 7, '2']].map(([amplitude, x, label]) => ({
+    label: 'A = ' + label, origin: [x, -150], from: 0, to: 2 * Math.PI,
+    fn: angle => amplitude * Math.sin(angle), longitudinal: true, argumentScale: templateRadianScale
+  })),
+  { label: 'y = tan x', origin: [3.5, -58], from: -5 * Math.PI / 12, to: 5 * Math.PI / 12,
+    fn: Math.tan, argumentScale: templateRadianScale }
 ].map(guide => {
-  const count = Math.ceil((guide.to - guide.from) * 55);
+  const count = 8 * Math.ceil((guide.to - guide.from) * 55 / 8);
   const points = Array.from({ length: count + 1 }, (_, index) => {
-    const x = guide.from + index / count * (guide.to - guide.from);
-    return [guide.origin[0] + x * 10, guide.origin[1] - guide.fn(x) * 10];
+    const argument = guide.from + index / count * (guide.to - guide.from);
+    return templateGuidePoint(guide, argument, guide.fn(argument) * 10);
   });
   return { ...guide, points };
 });
+const templatePivotAngles = templateGuides.map(guide => guide.longitudinal ? -90 : 0);
+const templateAngleLabels = ['0', 'π/4', 'π/2', '3π/4', 'π', '5π/4', '3π/2', '7π/4', '2π'];
+
+function templateGuidePoint(guide, argument, amplitude = 0) {
+  const [x, y] = guide.origin;
+  const offset = argument * (guide.argumentScale ?? 10);
+  return guide.longitudinal ? [x + amplitude, y + offset] : [x + offset, y - amplitude];
+}
+
+function templateScaleLabel(layer, label, x, y, angle = 0) {
+  const [numerator, denominator] = label.split('/');
+  const attrs = { x, 'text-anchor': 'middle', 'dominant-baseline': 'central' };
+  const group = geoSvg('g', { class: 'function-template-scale-label', 'aria-label': label,
+    transform: `rotate(${angle} ${x} ${y})` }, layer);
+  if (!denominator) {
+    geoSvg('text', { ...attrs, y }, group).textContent = numerator;
+    return;
+  }
+  geoSvg('text', { ...attrs, y: y - 1.4 }, group).textContent = numerator;
+  const width = numerator.length === 1 ? 2.8 : 4;
+  geoSvg('path', { d: `M${x - width / 2} ${y}h${width}`, class: 'function-template-axis' }, group);
+  geoSvg('text', { ...attrs, y: y + 1.4 }, group).textContent = denominator;
+}
+
+function drawTemplateScale(layer, guide) {
+  const points = [guide.from, guide.to].map(value => templateGuidePoint(guide, value));
+  geoSvg('path', { d: templatePath(points), class: 'function-template-axis' }, layer);
+  const ticks = guide.longitudinal
+    ? templateAngleLabels.map((_, i) => i * Math.PI / 4)
+    : [-Math.PI / 4, 0, Math.PI / 4];
+  for (const [i, angle] of ticks.entries()) {
+    const [x, y] = templateGuidePoint(guide, angle);
+    const tick = guide.longitudinal ? `M${x - 1} ${y}h2` : `M${x} ${y - 1}v2`;
+    geoSvg('path', { d: tick, class: 'function-template-axis' }, layer);
+    if (!guide.longitudinal) templateScaleLabel(layer, ['−π/4', '0', 'π/4'][i], x, y + 6);
+  }
+}
+
 let functionTemplate = null;
 
 function templatePoint(point, inverse = false) {
@@ -7652,6 +7734,7 @@ function templateRange(guide, start, end) {
 }
 
 function stopFunctionTemplate() {
+  if (functionTemplate) templatePivotAngles[functionTemplate.guide] = functionTemplate.angle;
   functionTemplate = null;
   $('functionTemplateOverlay')?.remove();
   $('functionTemplateToggle').setAttribute('aria-pressed', 'false');
@@ -7687,12 +7770,29 @@ function toggleFunctionTemplate(keyboard = false) {
   const pivot = keyboard
     ? [Math.max(45, Math.min(165, (pos % COLS + 1) * 5)), Math.max(165, (Math.floor(pos / COLS) + 1) * 5)]
     : [105, 195];
-  functionTemplate = { page, document: doc, pivot, angle: 0, snap: true, guide: 0, cursor: 220,
+  functionTemplate = { page, document: doc, pivot, angle: templatePivotAngles[0], snap: true, guide: 0, cursor: 220,
     phase: keyboard ? 'move' : 'mouse', gesture: null, start: null };
   $('functionTemplateToggle').setAttribute('aria-pressed', 'true');
   select(pos);
   renderFunctionTemplate();
   templateStatus();
+}
+
+function drawTemplateHandle(layer, x, y, { pivot, active = false } = {}) {
+  const rotationHandle = pivot === undefined;
+  const radius = rotationHandle ? 2.45 : active ? 1.8 : 1.2;
+  const attrs = {
+    transform: `translate(${x} ${y})`,
+    class: rotationHandle ? 'function-template-rotate' : 'function-template-pivot' + (active ? ' active' : '')
+  };
+  if (!rotationHandle) attrs['data-pivot'] = pivot;
+  const handle = geoSvg('g', attrs, layer);
+  geoSvg('circle', { r: 3.2, class: 'function-template-handle-hit' }, handle);
+  geoSvg('circle', { r: radius, class: 'function-template-handle-face' }, handle);
+  if (rotationHandle || active) {
+    geoSvg('path', { d: 'M 2.5 -4.5 A 5 5 0 1 0 5 0 M 2.5 -7 V -4.5 H 0',
+      transform: `scale(${radius / 7})`, class: 'function-template-rotate-icon' }, handle);
+  }
 }
 
 function renderFunctionTemplate() {
@@ -7705,29 +7805,36 @@ function renderFunctionTemplate() {
   const [x, y] = state.pivot;
   const [ox, oy] = templateGuides[state.guide].origin;
   const body = geoSvg('g', { transform: `translate(${x} ${y}) rotate(${state.angle}) translate(${-ox} ${-oy})` }, root);
-  geoSvg('path', { d: templatePath(templateGuides[0].points) + ' Z', class: 'function-template-body' }, body);
+  const outline = templatePath(templateGuides[0].points) + ' Z';
+  geoSvg('path', { d: outline, class: 'function-template-reflection' }, body);
+  geoSvg('path', { d: outline, class: 'function-template-body' }, body);
+  const sineScale = templateAngleLabels.map((_, index) => {
+    const [, y] = templateGuidePoint(templateGuides[1], index * Math.PI / 4);
+    return [Math.sqrt(-y * 10) - 4.1, y];
+  });
+  geoSvg('path', { d: templatePath(sineScale), class: 'function-template-scale-band' }, body);
   for (const [index, guide] of templateGuides.entries()) {
     const [gx, gy] = guide.origin;
-    if (index) {
-      const first = guide.points[0][0], last = guide.points.at(-1)[0];
-      geoSvg('path', { d: `M${first} ${gy}H${last}`, class: 'function-template-axis' }, body);
-      const ticks = index === 3 ? [-Math.PI / 4, 0, Math.PI / 4] : [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 2 * Math.PI];
-      const labels = index === 3 ? ['−π/4', '0', 'π/4'] : ['0', 'π/2', 'π', '3π/2', '2π'];
-      ticks.forEach((value, i) => {
-        const tx = gx + value * 10;
-        geoSvg('path', { d: `M${tx} ${gy - 1}v2`, class: 'function-template-axis' }, body);
-        geoSvg('text', { x: tx, y: gy + 4.8, 'text-anchor': 'middle' }, body).textContent = labels[i];
-      });
-    }
+    if (index) drawTemplateScale(body, guide);
     geoSvg('path', { d: templatePath(guide.points), class: 'function-template-guide',
       'data-guide': index }, body);
-    geoSvg('text', { x: gx + (index ? 5 : -5), y: gy - (index ? 5 : 8) }, body).textContent = guide.label;
-    geoSvg('circle', { cx: gx, cy: gy, r: 2.2, 'data-pivot': index,
-      class: 'function-template-pivot' + (state.guide === index ? ' active' : '') }, body);
+    const tangent = index && !guide.longitudinal;
+    const labelX = gx;
+    const labelY = gy + (tangent ? 13 : index ? -5 : -8);
+    const labelAttrs = { x: labelX, y: labelY, 'text-anchor': 'middle' };
+    if (guide.longitudinal) {
+      labelAttrs.transform = `rotate(90 ${labelX} ${labelY})`;
+      labelAttrs['dominant-baseline'] = 'central';
+    }
+    geoSvg('text', labelAttrs, body).textContent = guide.label;
+    drawTemplateHandle(body, gx, gy, { pivot: index, active: state.guide === index });
   }
+  sineScale.forEach(([x, y], index) => templateScaleLabel(body, templateAngleLabels[index], x, y, 90));
+  geoSvg('text', { x: 26, y: -151, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+    transform: 'rotate(90 26 -151)' }, body).textContent = 'y = A sin x';
   geoSvg('text', { x: 0, y: -16, 'text-anchor': 'middle' }, body).textContent = '1 = 10 mm';
   geoSvg('path', { d: 'M0 -160v-5', class: 'function-template-axis' }, body);
-  geoSvg('circle', { cx: 0, cy: -166, r: 3, class: 'function-template-rotate' }, body);
+  drawTemplateHandle(body, 0, -166);
   const pending = state.gesture?.kind === 'draw' ? state.gesture : state.phase === 'end'
     ? { guide: state.guide, start: state.start, end: state.cursor } : null;
   if (pending) geoSvg('path', { d: templatePath(templateRange(pending.guide, pending.start, pending.end)),
@@ -7740,8 +7847,10 @@ function renderFunctionTemplate() {
 
 function templateChoosePivot(guide) {
   const state = functionTemplate;
+  templatePivotAngles[state.guide] = state.angle;
   state.pivot = templatePoint(templateGuides[guide].origin);
   state.guide = guide;
+  state.angle = templatePivotAngles[guide];
   state.cursor = Math.floor(templateGuides[guide].points.length / 2);
 }
 
@@ -7776,6 +7885,7 @@ function templatePointer(event, penTrace = false) {
   if (!state || state.page !== page || tutorial) return;
   const point = event.type === 'pointercancel' ? null : templatePaperPoint(event);
   const target = event.target;
+  const pivotHandle = target.closest?.('[data-pivot]');
   const onBody = target.closest?.('#functionTemplateOverlay');
   if (event.type === 'pointerdown') {
     if ((!onBody && !penTrace) || state.gesture || ![0, 2].includes(event.button)) return;
@@ -7784,10 +7894,10 @@ function templatePointer(event, penTrace = false) {
       const { guide, index, distance } = samples.reduce((best, sample) => sample.distance < best.distance ? sample : best);
       if (distance > 16) return;
       state.gesture = { kind: 'draw', guide, start: index, end: index, id: event.pointerId };
-    } else if (target.hasAttribute('data-pivot')) {
-      templateChoosePivot(Number(target.dataset.pivot));
+    } else if (pivotHandle) {
+      templateChoosePivot(Number(pivotHandle.dataset.pivot));
       state.gesture = { kind: 'move', offset: [state.pivot[0] - point[0], state.pivot[1] - point[1]], id: event.pointerId };
-    } else if (target.classList.contains('function-template-rotate')) {
+    } else if (target.closest?.('.function-template-rotate')) {
       state.gesture = { kind: 'rotate', angle: state.angle - templatePointerAngle(point), id: event.pointerId };
     }
     if (state.gesture) {
@@ -7867,7 +7977,7 @@ function handleFunctionTemplateKey(event) {
     if (state.phase === 'end') { state.phase = 'start'; state.start = null; }
     else { stopFunctionTemplate(); return; }
   } else if (key === 'Tab' && state.phase !== 'end' && !event.repeat) {
-    templateChoosePivot((state.guide + (event.shiftKey ? 3 : 1)) % templateGuides.length);
+    templateChoosePivot((state.guide + (event.shiftKey ? templateGuides.length - 1 : 1)) % templateGuides.length);
   } else if (confirm && !event.repeat) {
     confirmFunctionTemplate();
     return;
@@ -9710,8 +9820,9 @@ function status(s) {
 }
 
 // Source: src/js/release-notes.js [part-01]
-const APP_VERSION = '0.8.1';
+const APP_VERSION = '0.8.5';
 const RELEASE_NOTES = [
+  { version: '0.8.5', items: ["Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.", "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch."] },
   { version: '0.8.1', items: ["Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen."] },
   { version: '0.8.0', items: ["Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.", "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung."] },
   { version: '0.7.5', items: ["Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt."] },
@@ -11259,11 +11370,22 @@ async function pdfExport() {
           c.fill()
         }
         c.save();
-        c.font = `${3.6*scale}px ${writingFont()}`;
         c.textBaseline = 'middle';
         for (const label of shape.labels) {
-          c.textAlign = label.anchor === 'end' ? 'right' : label.anchor === 'start' ? 'left' : 'center';
-          c.fillText(label.text, label.x * scale, label.y * scale, 10 * scale)
+          const parts = numberLabelParts(label);
+          if (parts.bar) {
+            const { x, y, width } = parts.bar;
+            c.lineWidth = .22 * scale;
+            c.beginPath();
+            c.moveTo((x - width / 2) * scale, y * scale);
+            c.lineTo((x + width / 2) * scale, y * scale);
+            c.stroke();
+          }
+          for (const part of parts.text) {
+            c.font = `${part.size * scale}px ${writingFont()}`;
+            c.textAlign = part.anchor === 'end' ? 'right' : part.anchor === 'start' ? 'left' : 'center';
+            c.fillText(part.text, part.x * scale, part.y * scale, part.maxWidth * scale);
+          }
         }
         c.restore()
       }
@@ -12022,7 +12144,7 @@ function numberLineShape(axis, axes = doc.numberLines[page], straight = doc.line
       const layout = numberLabelLayout(axis, tick);
       labels.push({
         ...layout,
-        text,
+        text: normaliseNumberLabel(text),
         distance: tick.distance
       })
     }
@@ -12048,6 +12170,44 @@ function numberLabelLayout(axis, tick) {
     x: Math.max(3, Math.min(207, tick.x + (left ? -3.2 : 3.2))),
     y: Math.max(3, Math.min(294, tick.y)),
     anchor: left ? 'end' : 'start'
+  };
+}
+
+const axisGreekNames = {
+  pi: 'π', alpha: 'α', beta: 'β', theta: 'θ', phi: 'φ',
+  omega: 'ω', lambda: 'λ', tau: 'τ', sigma: 'σ'
+};
+
+function normaliseNumberLabel(value) {
+  return value.replace(/[\p{L}\p{M}]+/gu, name => {
+    const key = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    if (!Object.hasOwn(axisGreekNames, key)) return name;
+    const letter = axisGreekNames[key];
+    return /^\p{Lu}/u.test(name) ? letter.toUpperCase() : letter;
+  });
+}
+
+// Use the same positions and dimensions for SVG, print and the canvas PDF.
+const numberFractionMeasure = document.createElement('canvas').getContext('2d');
+const numberFractionTerm = /^[+−-]?(?:\d+(?:[.,]\d+)?\p{Script=Greek}?|\p{Script=Greek})$/u;
+
+function numberLabelParts(label) {
+  const values = label.text.split('/').map(part => part.trim());
+  if (values.length !== 2 || !values.every(term => numberFractionTerm.test(term))) {
+    return { text: [{ ...label, size: 3.6, maxWidth: 10 }] };
+  }
+  const size = 2.5;
+  numberFractionMeasure.font = `${size}px ${writingFont()}`;
+  const width = Math.max(3, ...values.map(value =>
+    Math.min(9, numberFractionMeasure.measureText(value).width) + 1));
+  const half = width / 2;
+  const offset = label.anchor === 'end' ? -half : label.anchor === 'start' ? half : 0;
+  const x = Math.max(half, Math.min(210 - half, label.x + offset));
+  const y = Math.max(3.2, Math.min(293.8, label.y + (label.anchor === 'middle' ? .7 : 0)));
+  return {
+    text: values.map((value, i) => ({ text: value, x, y: y + (i ? 1.65 : -1.65),
+      anchor: 'middle', size, maxWidth: width - 1 })),
+    bar: { x, y, width }
   };
 }
 
@@ -12078,22 +12238,29 @@ function drawNumberLineSvg(layer, axis, preview = false) {
   }, group);
   if (!preview)
     for (const label of shape.labels) {
-      const text = geoSvg('text', {
-        x: label.x,
-        y: label.y,
-        fill: axis[4],
-        'font-size': 3.6,
-        'font-family': writingFont(),
-        'text-anchor': label.anchor,
-        'dominant-baseline': 'central',
+      const labelGroup = geoSvg('g', {
         class: 'numberline-label',
+        'aria-label': label.text,
         'data-axis-index': doc.numberLines[page].indexOf(axis),
         'data-distance': label.distance
       }, group);
-      text.textContent = label.text;
-      if (Array.from(label.text).length > 4) {
-        text.setAttribute('textLength', '10');
-        text.setAttribute('lengthAdjust', 'spacingAndGlyphs')
+      const parts = numberLabelParts(label);
+      if (parts.bar) {
+        const { x, y, width } = parts.bar;
+        geoSvg('rect', { x: x - width / 2, y: y - 3.2, width, height: 6.4, fill: 'transparent' }, labelGroup);
+        geoSvg('line', { x1: x - width / 2, y1: y, x2: x + width / 2, y2: y,
+          stroke: axis[4], 'stroke-width': '.22' }, labelGroup);
+      }
+      for (const part of parts.text) {
+        const text = geoSvg('text', { x: part.x, y: part.y, fill: axis[4],
+          'font-size': part.size, 'font-family': writingFont(), 'text-anchor': part.anchor,
+          'dominant-baseline': 'central' }, labelGroup);
+        text.textContent = part.text;
+        if (parts.bar ? numberFractionMeasure.measureText(part.text).width > part.maxWidth
+                      : Array.from(part.text).length > 4) {
+          text.setAttribute('textLength', part.maxWidth);
+          text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
       }
     }
 }
@@ -12307,7 +12474,7 @@ function saveNumberLabel(distance, value) {
   if (!session || session.page !== page) return;
   const axis = doc.numberLines[page][session.index];
   if (!axis) return;
-  const text = Array.from(value.replace(/[\u0000-\u001f\u007f]/g, '')).slice(0, 12).join('');
+  const text = Array.from(normaliseNumberLabel(value.replace(/[\u0000-\u001f\u007f]/g, ''))).slice(0, 12).join('');
   axis[5] ??= {};
   if ((axis[5][distance] || '') === text) return;
   if (!session.edited.has(distance)) {
@@ -12361,7 +12528,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
     input.placeholder = '…';
     input.autocomplete = 'off';
     input.spellcheck = false;
-    input.value = axis[5]?.[tick.distance] || '';
+    input.value = normaliseNumberLabel(axis[5]?.[tick.distance] || '');
     input.dataset.side = tick.value > 0 ? 'positive' : 'negative';
     input.setAttribute('aria-label',
       `${tick.value>0?'Positive':'Negative'} Marke ${i+1} von ${ticks.length}, Zahlenstrahl ${index+1}`);
@@ -12376,6 +12543,7 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
       textAlign: layout.anchor === 'end' ? 'right' : layout.anchor === 'start' ? 'left' : 'center'
     });
     input.addEventListener('input', () => saveNumberLabel(tick.distance, input.value));
+    input.addEventListener('blur', () => { input.value = normaliseNumberLabel(input.value); });
     input.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.key === 'Escape') {

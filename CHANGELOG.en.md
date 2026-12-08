@@ -2,6 +2,11 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.5
+
+- The function template offers three sine guides with half, standard and double amplitude. Two grid squares on the scale equal π/4.
+- Number line labels turn Greek names such as pi into symbols and display pi/2 as a small stacked fraction.
+
 ## v0.8.1
 
 - Search for mathematical symbols with the button or F2 and insert them into the active cell.

@@ -1,18 +1,60 @@
 // @part part-01
-// All coordinates are millimetres. One graph unit is 10 mm on both axes.
+// A writing cell is 5 mm. The trigonometric scales advance by π/4 every 10 mm.
+const templateRadianScale = 40 / Math.PI;
 const templateGuides = [
   { label: 'y = x²', origin: [0, 0], from: -4, to: 4, fn: x => x * x },
-  { label: 'y = sin x', origin: [-10 * Math.PI, -113], from: 0, to: 2 * Math.PI, fn: Math.sin },
-  { label: 'y = cos x', origin: [-10 * Math.PI, -141], from: 0, to: 2 * Math.PI, fn: Math.cos },
-  { label: 'y = tan x', origin: [-12, -65], from: -Math.PI / 4, to: Math.PI / 4, fn: Math.tan }
+  ...[[.5, -23, '½'], [1, -9, '1'], [2, 7, '2']].map(([amplitude, x, label]) => ({
+    label: 'A = ' + label, origin: [x, -150], from: 0, to: 2 * Math.PI,
+    fn: angle => amplitude * Math.sin(angle), longitudinal: true, argumentScale: templateRadianScale
+  })),
+  { label: 'y = tan x', origin: [3.5, -58], from: -5 * Math.PI / 12, to: 5 * Math.PI / 12,
+    fn: Math.tan, argumentScale: templateRadianScale }
 ].map(guide => {
-  const count = Math.ceil((guide.to - guide.from) * 55);
+  const count = 8 * Math.ceil((guide.to - guide.from) * 55 / 8);
   const points = Array.from({ length: count + 1 }, (_, index) => {
-    const x = guide.from + index / count * (guide.to - guide.from);
-    return [guide.origin[0] + x * 10, guide.origin[1] - guide.fn(x) * 10];
+    const argument = guide.from + index / count * (guide.to - guide.from);
+    return templateGuidePoint(guide, argument, guide.fn(argument) * 10);
   });
   return { ...guide, points };
 });
+const templatePivotAngles = templateGuides.map(guide => guide.longitudinal ? -90 : 0);
+const templateAngleLabels = ['0', 'π/4', 'π/2', '3π/4', 'π', '5π/4', '3π/2', '7π/4', '2π'];
+
+function templateGuidePoint(guide, argument, amplitude = 0) {
+  const [x, y] = guide.origin;
+  const offset = argument * (guide.argumentScale ?? 10);
+  return guide.longitudinal ? [x + amplitude, y + offset] : [x + offset, y - amplitude];
+}
+
+function templateScaleLabel(layer, label, x, y, angle = 0) {
+  const [numerator, denominator] = label.split('/');
+  const attrs = { x, 'text-anchor': 'middle', 'dominant-baseline': 'central' };
+  const group = geoSvg('g', { class: 'function-template-scale-label', 'aria-label': label,
+    transform: `rotate(${angle} ${x} ${y})` }, layer);
+  if (!denominator) {
+    geoSvg('text', { ...attrs, y }, group).textContent = numerator;
+    return;
+  }
+  geoSvg('text', { ...attrs, y: y - 1.4 }, group).textContent = numerator;
+  const width = numerator.length === 1 ? 2.8 : 4;
+  geoSvg('path', { d: `M${x - width / 2} ${y}h${width}`, class: 'function-template-axis' }, group);
+  geoSvg('text', { ...attrs, y: y + 1.4 }, group).textContent = denominator;
+}
+
+function drawTemplateScale(layer, guide) {
+  const points = [guide.from, guide.to].map(value => templateGuidePoint(guide, value));
+  geoSvg('path', { d: templatePath(points), class: 'function-template-axis' }, layer);
+  const ticks = guide.longitudinal
+    ? templateAngleLabels.map((_, i) => i * Math.PI / 4)
+    : [-Math.PI / 4, 0, Math.PI / 4];
+  for (const [i, angle] of ticks.entries()) {
+    const [x, y] = templateGuidePoint(guide, angle);
+    const tick = guide.longitudinal ? `M${x - 1} ${y}h2` : `M${x} ${y - 1}v2`;
+    geoSvg('path', { d: tick, class: 'function-template-axis' }, layer);
+    if (!guide.longitudinal) templateScaleLabel(layer, ['−π/4', '0', 'π/4'][i], x, y + 6);
+  }
+}
+
 let functionTemplate = null;
 
 function templatePoint(point, inverse = false) {
@@ -35,6 +77,7 @@ function templateRange(guide, start, end) {
 }
 
 function stopFunctionTemplate() {
+  if (functionTemplate) templatePivotAngles[functionTemplate.guide] = functionTemplate.angle;
   functionTemplate = null;
   $('functionTemplateOverlay')?.remove();
   $('functionTemplateToggle').setAttribute('aria-pressed', 'false');
@@ -70,12 +113,29 @@ function toggleFunctionTemplate(keyboard = false) {
   const pivot = keyboard
     ? [Math.max(45, Math.min(165, (pos % COLS + 1) * 5)), Math.max(165, (Math.floor(pos / COLS) + 1) * 5)]
     : [105, 195];
-  functionTemplate = { page, document: doc, pivot, angle: 0, snap: true, guide: 0, cursor: 220,
+  functionTemplate = { page, document: doc, pivot, angle: templatePivotAngles[0], snap: true, guide: 0, cursor: 220,
     phase: keyboard ? 'move' : 'mouse', gesture: null, start: null };
   $('functionTemplateToggle').setAttribute('aria-pressed', 'true');
   select(pos);
   renderFunctionTemplate();
   templateStatus();
+}
+
+function drawTemplateHandle(layer, x, y, { pivot, active = false } = {}) {
+  const rotationHandle = pivot === undefined;
+  const radius = rotationHandle ? 2.45 : active ? 1.8 : 1.2;
+  const attrs = {
+    transform: `translate(${x} ${y})`,
+    class: rotationHandle ? 'function-template-rotate' : 'function-template-pivot' + (active ? ' active' : '')
+  };
+  if (!rotationHandle) attrs['data-pivot'] = pivot;
+  const handle = geoSvg('g', attrs, layer);
+  geoSvg('circle', { r: 3.2, class: 'function-template-handle-hit' }, handle);
+  geoSvg('circle', { r: radius, class: 'function-template-handle-face' }, handle);
+  if (rotationHandle || active) {
+    geoSvg('path', { d: 'M 2.5 -4.5 A 5 5 0 1 0 5 0 M 2.5 -7 V -4.5 H 0',
+      transform: `scale(${radius / 7})`, class: 'function-template-rotate-icon' }, handle);
+  }
 }
 
 function renderFunctionTemplate() {
@@ -88,29 +148,36 @@ function renderFunctionTemplate() {
   const [x, y] = state.pivot;
   const [ox, oy] = templateGuides[state.guide].origin;
   const body = geoSvg('g', { transform: `translate(${x} ${y}) rotate(${state.angle}) translate(${-ox} ${-oy})` }, root);
-  geoSvg('path', { d: templatePath(templateGuides[0].points) + ' Z', class: 'function-template-body' }, body);
+  const outline = templatePath(templateGuides[0].points) + ' Z';
+  geoSvg('path', { d: outline, class: 'function-template-reflection' }, body);
+  geoSvg('path', { d: outline, class: 'function-template-body' }, body);
+  const sineScale = templateAngleLabels.map((_, index) => {
+    const [, y] = templateGuidePoint(templateGuides[1], index * Math.PI / 4);
+    return [Math.sqrt(-y * 10) - 4.1, y];
+  });
+  geoSvg('path', { d: templatePath(sineScale), class: 'function-template-scale-band' }, body);
   for (const [index, guide] of templateGuides.entries()) {
     const [gx, gy] = guide.origin;
-    if (index) {
-      const first = guide.points[0][0], last = guide.points.at(-1)[0];
-      geoSvg('path', { d: `M${first} ${gy}H${last}`, class: 'function-template-axis' }, body);
-      const ticks = index === 3 ? [-Math.PI / 4, 0, Math.PI / 4] : [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 2 * Math.PI];
-      const labels = index === 3 ? ['−π/4', '0', 'π/4'] : ['0', 'π/2', 'π', '3π/2', '2π'];
-      ticks.forEach((value, i) => {
-        const tx = gx + value * 10;
-        geoSvg('path', { d: `M${tx} ${gy - 1}v2`, class: 'function-template-axis' }, body);
-        geoSvg('text', { x: tx, y: gy + 4.8, 'text-anchor': 'middle' }, body).textContent = labels[i];
-      });
-    }
+    if (index) drawTemplateScale(body, guide);
     geoSvg('path', { d: templatePath(guide.points), class: 'function-template-guide',
       'data-guide': index }, body);
-    geoSvg('text', { x: gx + (index ? 5 : -5), y: gy - (index ? 5 : 8) }, body).textContent = guide.label;
-    geoSvg('circle', { cx: gx, cy: gy, r: 2.2, 'data-pivot': index,
-      class: 'function-template-pivot' + (state.guide === index ? ' active' : '') }, body);
+    const tangent = index && !guide.longitudinal;
+    const labelX = gx;
+    const labelY = gy + (tangent ? 13 : index ? -5 : -8);
+    const labelAttrs = { x: labelX, y: labelY, 'text-anchor': 'middle' };
+    if (guide.longitudinal) {
+      labelAttrs.transform = `rotate(90 ${labelX} ${labelY})`;
+      labelAttrs['dominant-baseline'] = 'central';
+    }
+    geoSvg('text', labelAttrs, body).textContent = guide.label;
+    drawTemplateHandle(body, gx, gy, { pivot: index, active: state.guide === index });
   }
+  sineScale.forEach(([x, y], index) => templateScaleLabel(body, templateAngleLabels[index], x, y, 90));
+  geoSvg('text', { x: 26, y: -151, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+    transform: 'rotate(90 26 -151)' }, body).textContent = 'y = A sin x';
   geoSvg('text', { x: 0, y: -16, 'text-anchor': 'middle' }, body).textContent = '1 = 10 mm';
   geoSvg('path', { d: 'M0 -160v-5', class: 'function-template-axis' }, body);
-  geoSvg('circle', { cx: 0, cy: -166, r: 3, class: 'function-template-rotate' }, body);
+  drawTemplateHandle(body, 0, -166);
   const pending = state.gesture?.kind === 'draw' ? state.gesture : state.phase === 'end'
     ? { guide: state.guide, start: state.start, end: state.cursor } : null;
   if (pending) geoSvg('path', { d: templatePath(templateRange(pending.guide, pending.start, pending.end)),
@@ -123,8 +190,10 @@ function renderFunctionTemplate() {
 
 function templateChoosePivot(guide) {
   const state = functionTemplate;
+  templatePivotAngles[state.guide] = state.angle;
   state.pivot = templatePoint(templateGuides[guide].origin);
   state.guide = guide;
+  state.angle = templatePivotAngles[guide];
   state.cursor = Math.floor(templateGuides[guide].points.length / 2);
 }
 
@@ -159,6 +228,7 @@ function templatePointer(event, penTrace = false) {
   if (!state || state.page !== page || tutorial) return;
   const point = event.type === 'pointercancel' ? null : templatePaperPoint(event);
   const target = event.target;
+  const pivotHandle = target.closest?.('[data-pivot]');
   const onBody = target.closest?.('#functionTemplateOverlay');
   if (event.type === 'pointerdown') {
     if ((!onBody && !penTrace) || state.gesture || ![0, 2].includes(event.button)) return;
@@ -167,10 +237,10 @@ function templatePointer(event, penTrace = false) {
       const { guide, index, distance } = samples.reduce((best, sample) => sample.distance < best.distance ? sample : best);
       if (distance > 16) return;
       state.gesture = { kind: 'draw', guide, start: index, end: index, id: event.pointerId };
-    } else if (target.hasAttribute('data-pivot')) {
-      templateChoosePivot(Number(target.dataset.pivot));
+    } else if (pivotHandle) {
+      templateChoosePivot(Number(pivotHandle.dataset.pivot));
       state.gesture = { kind: 'move', offset: [state.pivot[0] - point[0], state.pivot[1] - point[1]], id: event.pointerId };
-    } else if (target.classList.contains('function-template-rotate')) {
+    } else if (target.closest?.('.function-template-rotate')) {
       state.gesture = { kind: 'rotate', angle: state.angle - templatePointerAngle(point), id: event.pointerId };
     }
     if (state.gesture) {
@@ -250,7 +320,7 @@ function handleFunctionTemplateKey(event) {
     if (state.phase === 'end') { state.phase = 'start'; state.start = null; }
     else { stopFunctionTemplate(); return; }
   } else if (key === 'Tab' && state.phase !== 'end' && !event.repeat) {
-    templateChoosePivot((state.guide + (event.shiftKey ? 3 : 1)) % templateGuides.length);
+    templateChoosePivot((state.guide + (event.shiftKey ? templateGuides.length - 1 : 1)) % templateGuides.length);
   } else if (confirm && !event.repeat) {
     confirmFunctionTemplate();
     return;
