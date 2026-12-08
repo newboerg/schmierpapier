@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.8
+
+- The function template moves, rotates and traces more smoothly. Grid corners for regular lines are inactive while the template is open.
+
 ## v0.8.7
 
 - The A4 cheat sheet places the shortcuts sideways on one half and the reversed Schmierpapier logo on the other.

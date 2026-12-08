@@ -1429,6 +1429,7 @@
       fill: #f3b64928;
       stroke: #ba4934;
     }
+    .function-template-pivot:not(.active) .function-template-rotate-icon { display: none; }
     .function-template-pivot.active .function-template-rotate-icon { stroke: #ba4934; }
     .function-template-pivot:hover .function-template-handle-face,
     .function-template-rotate:hover .function-template-handle-face { fill: #ffda4c80; }

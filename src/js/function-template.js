@@ -77,9 +77,12 @@ function templateRange(guide, start, end) {
 }
 
 function stopFunctionTemplate() {
-  if (functionTemplate) templatePivotAngles[functionTemplate.guide] = functionTemplate.angle;
+  if (functionTemplate) {
+    templatePivotAngles[functionTemplate.guide] = functionTemplate.angle;
+    if (functionTemplate.frame) cancelAnimationFrame(functionTemplate.frame);
+    functionTemplate.overlay?.root.remove();
+  }
   functionTemplate = null;
-  $('functionTemplateOverlay')?.remove();
   $('functionTemplateToggle').setAttribute('aria-pressed', 'false');
 }
 
@@ -117,37 +120,32 @@ function toggleFunctionTemplate(keyboard = false) {
     phase: keyboard ? 'move' : 'mouse', gesture: null, start: null };
   $('functionTemplateToggle').setAttribute('aria-pressed', 'true');
   select(pos);
+  renderLines();
   renderFunctionTemplate();
   templateStatus();
 }
 
-function drawTemplateHandle(layer, x, y, { pivot, active = false } = {}) {
+function drawTemplateHandle(layer, x, y, pivot) {
   const rotationHandle = pivot === undefined;
-  const radius = rotationHandle ? 2.45 : active ? 1.8 : 1.2;
+  const radius = rotationHandle ? 2.45 : 1.2;
   const attrs = {
     transform: `translate(${x} ${y})`,
-    class: rotationHandle ? 'function-template-rotate' : 'function-template-pivot' + (active ? ' active' : '')
+    class: rotationHandle ? 'function-template-rotate' : 'function-template-pivot'
   };
   if (!rotationHandle) attrs['data-pivot'] = pivot;
   const handle = geoSvg('g', attrs, layer);
   geoSvg('circle', { r: 3.2, class: 'function-template-handle-hit' }, handle);
   geoSvg('circle', { r: radius, class: 'function-template-handle-face' }, handle);
-  if (rotationHandle || active) {
-    geoSvg('path', { d: 'M 2.5 -4.5 A 5 5 0 1 0 5 0 M 2.5 -7 V -4.5 H 0',
-      transform: `scale(${radius / 7})`, class: 'function-template-rotate-icon' }, handle);
-  }
+  geoSvg('path', { d: 'M 2.5 -4.5 A 5 5 0 1 0 5 0 M 2.5 -7 V -4.5 H 0',
+    transform: `scale(${(rotationHandle ? radius : 1.8) / 7})`, class: 'function-template-rotate-icon' }, handle);
+  return handle;
 }
 
-function renderFunctionTemplate() {
-  $('functionTemplateOverlay')?.remove();
-  const state = functionTemplate;
-  if (!state) return;
-  if (state.page !== page || state.document !== doc || tutorial) { stopFunctionTemplate(); return; }
+function buildFunctionTemplateOverlay() {
   const root = geoSvg('svg', { id: 'functionTemplateOverlay', class: 'function-template-overlay',
-    viewBox: '0 0 210 297', 'aria-hidden': 'true' }, $('paper'));
-  const [x, y] = state.pivot;
-  const [ox, oy] = templateGuides[state.guide].origin;
-  const body = geoSvg('g', { transform: `translate(${x} ${y}) rotate(${state.angle}) translate(${-ox} ${-oy})` }, root);
+    viewBox: '0 0 210 297', 'aria-hidden': 'true' });
+  const body = geoSvg('g', {}, root);
+  const pivots = [];
   const outline = templatePath(templateGuides[0].points) + ' Z';
   geoSvg('path', { d: outline, class: 'function-template-reflection' }, body);
   geoSvg('path', { d: outline, class: 'function-template-body' }, body);
@@ -170,7 +168,7 @@ function renderFunctionTemplate() {
       labelAttrs['dominant-baseline'] = 'central';
     }
     geoSvg('text', labelAttrs, body).textContent = guide.label;
-    drawTemplateHandle(body, gx, gy, { pivot: index, active: state.guide === index });
+    pivots.push(drawTemplateHandle(body, gx, gy, index));
   }
   sineScale.forEach(([x, y], index) => templateScaleLabel(body, templateAngleLabels[index], x, y, 90));
   geoSvg('text', { x: 26, y: -151, 'text-anchor': 'middle', 'dominant-baseline': 'central',
@@ -178,14 +176,59 @@ function renderFunctionTemplate() {
   geoSvg('text', { x: 0, y: -16, 'text-anchor': 'middle' }, body).textContent = '1 = 10 mm';
   geoSvg('path', { d: 'M0 -160v-5', class: 'function-template-axis' }, body);
   drawTemplateHandle(body, 0, -166);
+  const preview = geoSvg('path', { class: 'function-template-preview', display: 'none' }, body);
+  const pencil = geoSvg('circle', { r: 1.65, class: 'function-template-pencil', display: 'none' }, body);
+  $('paper').append(root);
+  return { root, body, pivots, preview, pencil };
+}
+
+function renderFunctionTemplate() {
+  const state = functionTemplate;
+  if (!state) return;
+  if (state.page !== page || state.document !== doc || tutorial) { stopFunctionTemplate(); return; }
+  const overlay = state.overlay ??= buildFunctionTemplateOverlay();
+  const [x, y] = state.pivot;
+  const [ox, oy] = templateGuides[state.guide].origin;
+  const transform = `translate(${x} ${y}) rotate(${state.angle}) translate(${-ox} ${-oy})`;
+  if (transform !== overlay.transform) {
+    overlay.body.setAttribute('transform', transform);
+    overlay.transform = transform;
+  }
+  if (overlay.activePivot !== state.guide) {
+    for (const [index, handle] of overlay.pivots.entries()) {
+      const active = index === state.guide;
+      handle.classList.toggle('active', active);
+      handle.querySelector('.function-template-handle-face').setAttribute('r', active ? 1.8 : 1.2);
+    }
+    overlay.activePivot = state.guide;
+  }
   const pending = state.gesture?.kind === 'draw' ? state.gesture : state.phase === 'end'
     ? { guide: state.guide, start: state.start, end: state.cursor } : null;
-  if (pending) geoSvg('path', { d: templatePath(templateRange(pending.guide, pending.start, pending.end)),
-    class: 'function-template-preview' }, body);
-  if (state.phase === 'start' || state.phase === 'end') {
-    const [cx, cy] = templateGuides[state.guide].points[state.cursor];
-    geoSvg('circle', { cx, cy, r: 1.65, class: 'function-template-pencil' }, body);
+  const previewKey = pending ? `${pending.guide}/${pending.start}/${pending.end}` : '';
+  if (previewKey !== overlay.previewKey) {
+    overlay.preview.setAttribute('display', pending ? 'inline' : 'none');
+    if (pending) overlay.preview.setAttribute('d', templatePath(templateRange(pending.guide, pending.start, pending.end)));
+    overlay.previewKey = previewKey;
   }
+  const showPencil = state.phase === 'start' || state.phase === 'end';
+  const pencilKey = showPencil ? `${state.guide}/${state.cursor}` : '';
+  if (pencilKey !== overlay.pencilKey) {
+    overlay.pencil.setAttribute('display', showPencil ? 'inline' : 'none');
+    if (showPencil) {
+      const [cx, cy] = templateGuides[state.guide].points[state.cursor];
+      overlay.pencil.setAttribute('cx', cx);
+      overlay.pencil.setAttribute('cy', cy);
+    }
+    overlay.pencilKey = pencilKey;
+  }
+}
+
+function scheduleFunctionTemplateRender(state) {
+  if (state.frame) return;
+  state.frame = requestAnimationFrame(() => {
+    state.frame = null;
+    renderFunctionTemplate();
+  });
 }
 
 function templateChoosePivot(guide) {
@@ -226,12 +269,13 @@ function templateSnappedPoint([x, y]) {
 function templatePointer(event, penTrace = false) {
   const state = functionTemplate;
   if (!state || state.page !== page || tutorial) return;
+  if (event.type !== 'pointerdown' && state.gesture?.id !== event.pointerId) return;
   const point = event.type === 'pointercancel' ? null : templatePaperPoint(event);
-  const target = event.target;
-  const pivotHandle = target.closest?.('[data-pivot]');
-  const onBody = target.closest?.('#functionTemplateOverlay');
   if (event.type === 'pointerdown') {
+    const target = event.target;
+    const onBody = target.closest?.('#functionTemplateOverlay');
     if ((!onBody && !penTrace) || state.gesture || ![0, 2].includes(event.button)) return;
+    const pivotHandle = target.closest?.('[data-pivot]');
     if (event.button === 2 || penTrace) {
       const samples = templateGuides.map((_, guide) => ({ guide, ...nearestTemplateSample(point, guide) }));
       const { guide, index, distance } = samples.reduce((best, sample) => sample.distance < best.distance ? sample : best);
@@ -249,7 +293,6 @@ function templatePointer(event, penTrace = false) {
     }
   } else {
     const gesture = state.gesture;
-    if (!gesture || gesture.id !== event.pointerId) return;
     if (event.type !== 'pointercancel') {
       if (gesture.kind === 'move') state.pivot = templateSnappedPoint(point.map((value, i) => value + gesture.offset[i]));
       if (gesture.kind === 'rotate') {
@@ -266,7 +309,8 @@ function templatePointer(event, penTrace = false) {
   }
   event.preventDefault();
   event.stopImmediatePropagation();
-  renderFunctionTemplate();
+  if (event.type === 'pointermove') scheduleFunctionTemplateRender(state);
+  else renderFunctionTemplate();
 }
 
 function templatePointerAngle([x, y]) {

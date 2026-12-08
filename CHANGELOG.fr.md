@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.8
+
+- Le gabarit se déplace, tourne et se trace plus fluidement. La sélection des coins du quadrillage est en pause tant que le gabarit est actif.
+
 ## v0.8.7
 
 - L’aide-mémoire A4 place les raccourcis à l’horizontale sur une moitié et le logo Schmierpapier retourné sur l’autre.

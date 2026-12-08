@@ -1,13 +1,16 @@
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.": "Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.",
     "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.",
     "Spickzettel": "Spickzettel",
     "Spickzettel für Tastenkürzel": "Spickzettel für Tastenkürzel",
     "Schmierpapier · Spickzettel": "Schmierpapier · Spickzettel",
     "Spickzettel drucken": "Spickzettel drucken",
     "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.": "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.",
-    "… = halten · + = gleichzeitig · / = Alternative": "… = halten · + = gleichzeitig · / = Alternative",
+    "Taste gedrückt halten": "Taste gedrückt halten",
+    "Tasten gleichzeitig drücken": "Tasten gleichzeitig drücken",
+    "Eine der gezeigten Belegungen verwenden": "Eine der gezeigten Belegungen verwenden",
     "Schreiben und Navigation": "Schreiben und Navigation",
     "Hoch- und Tiefstellen": "Hoch- und Tiefstellen",
     "Geometriewerkzeuge": "Geometriewerkzeuge",

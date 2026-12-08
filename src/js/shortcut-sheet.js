@@ -12,7 +12,13 @@ const shortcutSheetGroups = [
 const shortcutSheetCss = `
   .shortcut-sheet { font: var(--sheet-size, 8.2pt)/1.22 system-ui, sans-serif; position: relative; }
   .shortcut-sheet h3 { margin: 0 0 1.3mm; font-size: 15pt; line-height: 1.12; }
-  .shortcut-sheet .sheet-meta { margin: 0 0 3mm; font-size: 8pt; color: #384b40; }
+  .shortcut-sheet .sheet-heading { display: flex; align-items: baseline; gap: 3mm; }
+  .shortcut-sheet .sheet-version { font-size: 8pt; white-space: nowrap; }
+  .shortcut-sheet .sheet-meta {
+    display: flex; flex-wrap: wrap; column-gap: 4mm;
+    margin: 0 0 3mm; font-size: 8pt; color: #384b40;
+  }
+  .shortcut-sheet .sheet-meta strong { margin-inline-end: .8mm; }
   .shortcut-sheet .sheet-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
   .shortcut-sheet .sheet-column h4 {
     font-size: 9.3pt; margin: 2.4mm 0 .7mm; padding-bottom: .5mm;
@@ -26,6 +32,8 @@ const shortcutSheetCss = `
   }
   .shortcut-sheet dt, .shortcut-sheet dd { margin: 0; overflow-wrap: anywhere; }
   .shortcut-sheet dd { text-align: right; font-weight: 650; }
+  .shortcut-sheet .sheet-hints { color: #a02225; }
+  :root[data-theme="dark"] .shortcut-sheet .sheet-hints { color: #ffa5a1; }
   .shortcut-sheet .sheet-fold, .shortcut-sheet .sheet-cover { display: none; }
   .shortcut-sheet.sheet-print {
     width: 194mm; height: 280mm;
@@ -44,7 +52,7 @@ const shortcutSheetCss = `
   .sheet-print .sheet-cover {
     display: grid; place-items: center; left: 50%;
   }
-  .sheet-cover img { width: 135mm; height: auto; transform: rotate(180deg); }
+  .sheet-cover img { width: 270mm; height: auto; transform: rotate(180deg); }
   .sheet-print h3 { font-size: 13pt; margin-bottom: .6mm; }
   .sheet-print .sheet-meta { margin-bottom: .9mm; font-size: 7pt; }
   .sheet-print .sheet-column h4 { margin: 1mm 0 .45mm; padding-bottom: .25mm; font-size: 8.4pt; }
@@ -84,7 +92,7 @@ function shortcutSheetSections() {
       }
       const keys = display(definition);
       if (id === 'equal' && settings.combineEnter) keys.unshift(...display(shortcutById.get('newline')));
-      rows.push({ name: tr(definition.label) + (digit ? ' ' + digit[2] : ''),
+      rows.push({ id, name: tr(definition.label) + (digit ? ' ' + digit[2] : ''),
         keys: [...new Set(keys)].join(' / ').replaceAll(' + ', '+') });
     }
     rows.sort((a, b) => a.name.localeCompare(b.name, language, { numeric: true }));
@@ -120,9 +128,25 @@ function shortcutSheetElement() {
   sheet.className = 'shortcut-sheet';
   const heading = document.createElement('h3');
   heading.textContent = tr('Schmierpapier · Spickzettel');
+  const titleRow = document.createElement('div');
+  titleRow.className = 'sheet-heading';
+  const version = document.createElement('span');
+  version.className = 'sheet-version';
+  version.textContent = 'v' + APP_VERSION;
+  titleRow.append(heading, version);
   const legend = document.createElement('p');
   legend.className = 'sheet-meta';
-  legend.textContent = 'v' + APP_VERSION + ' · ' + tr('… = halten · + = gleichzeitig · / = Alternative');
+  for (const [symbol, description] of [
+    ['…', 'Taste gedrückt halten'],
+    ['+', 'Tasten gleichzeitig drücken'],
+    ['/', 'Eine der gezeigten Belegungen verwenden']
+  ]) {
+    const item = document.createElement('span');
+    const sign = document.createElement('strong');
+    sign.textContent = symbol;
+    item.append(sign, document.createTextNode(' ' + tr(description)));
+    legend.append(item);
+  }
   const columns = document.createElement('div');
   columns.className = 'sheet-columns';
   for (const sections of shortcutSheetColumns(shortcutSheetSections())) {
@@ -132,10 +156,11 @@ function shortcutSheetElement() {
       const header = document.createElement('h4');
       header.textContent = title;
       const list = document.createElement('dl');
-      for (const { name, keys } of rows) {
+      for (const { id, name, keys } of rows) {
         const row = document.createElement('div');
         row.className = 'sheet-row';
         const term = document.createElement('dt'), value = document.createElement('dd');
+        if (id === 'hints') row.classList.add('sheet-hints');
         term.textContent = name;
         value.textContent = keys;
         row.append(term, value);
@@ -150,7 +175,7 @@ function shortcutSheetElement() {
   fold.setAttribute('aria-hidden', 'true');
   const panel = document.createElement('div');
   panel.className = 'sheet-panel';
-  panel.append(heading, legend, columns);
+  panel.append(titleRow, legend, columns);
   sheet.append(fold, panel);
   return sheet;
 }

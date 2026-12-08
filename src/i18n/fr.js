@@ -1,13 +1,16 @@
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.": "Le gabarit se déplace, tourne et se trace plus fluidement. La sélection des coins du quadrillage est en pause tant que le gabarit est actif.",
     "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "L’aide-mémoire A4 place les raccourcis à l’horizontale sur une moitié et le logo Schmierpapier retourné sur l’autre.",
     "Spickzettel": "Aide-mémoire",
     "Spickzettel für Tastenkürzel": "Aide-mémoire des raccourcis clavier",
     "Schmierpapier · Spickzettel": "Schmierpapier · Aide-mémoire",
     "Spickzettel drucken": "Imprimer l’aide-mémoire",
     "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.": "Imprimez les raccourcis actuels sur un aide-mémoire pliable.",
-    "… = halten · + = gleichzeitig · / = Alternative": "… = maintenir · + = ensemble · / = alternative",
+    "Taste gedrückt halten": "Maintenir la touche enfoncée",
+    "Tasten gleichzeitig drücken": "Appuyer sur les touches en même temps",
+    "Eine der gezeigten Belegungen verwenden": "Utiliser un des raccourcis indiqués",
     "Schreiben und Navigation": "Écriture et navigation",
     "Hoch- und Tiefstellen": "Exposants et indices",
     "Geometriewerkzeuge": "Outils de géométrie",

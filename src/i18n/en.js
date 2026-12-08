@@ -1,13 +1,16 @@
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert.": "The function template moves, rotates and traces more smoothly. Grid corners for regular lines are inactive while the template is open.",
     "Der A4-Spickzettel legt die Tastenkürzel quer auf eine Blatthälfte. Auf der anderen Hälfte steht das umgedrehte Schmierpapier-Logo.": "The A4 cheat sheet places the shortcuts sideways on one half and the reversed Schmierpapier logo on the other.",
     "Spickzettel": "Cheat sheet",
     "Spickzettel für Tastenkürzel": "Keyboard shortcut cheat sheet",
     "Schmierpapier · Spickzettel": "Schmierpapier · Cheat sheet",
     "Spickzettel drucken": "Print cheat sheet",
     "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.": "Print the current keyboard shortcuts as a foldable cheat sheet.",
-    "… = halten · + = gleichzeitig · / = Alternative": "… = hold · + = together · / = alternative",
+    "Taste gedrückt halten": "Hold the key down",
+    "Tasten gleichzeitig drücken": "Press the keys at the same time",
+    "Eine der gezeigten Belegungen verwenden": "Use any one of the listed shortcuts",
     "Schreiben und Navigation": "Writing and navigation",
     "Hoch- und Tiefstellen": "Superscripts and subscripts",
     "Geometriewerkzeuge": "Geometry tools",

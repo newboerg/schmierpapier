@@ -81,7 +81,7 @@ function snappedEnd(start, point, orthogonal = false) {
   return Math.abs(x - start[0]) >= Math.abs(y - start[1]) ? [x, start[1]] : [start[0], y]
 }
 $('paper').addEventListener('pointermove', e => {
-  if (tool !== 'pen' || geo.visible) return;
+  if (tool !== 'pen' || geo.visible || functionTemplate) return;
   const point = paperPoint(e);
   if (drag) {
     drag.end = snappedEnd(drag.start, point);
@@ -111,7 +111,7 @@ $('paper').addEventListener('pointermove', e => {
   }, 62.5);
 });
 $('paper').addEventListener('pointerdown', e => {
-  if (tool !== 'pen' || geo.visible || e.button !== 2 || !armed || !corner) return;
+  if (tool !== 'pen' || geo.visible || functionTemplate || e.button !== 2 || !armed || !corner) return;
   e.preventDefault();
   drag = {
     start: [...corner],
