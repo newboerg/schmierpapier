@@ -2,6 +2,10 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.8.6
+
+- Die Hilfe bietet einen faltbaren A4-Spickzettel mit der aktuellen Tastenbelegung.
+
 ## v0.8.5
 
 - Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.

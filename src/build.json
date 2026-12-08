@@ -531,6 +531,10 @@
       "part": "part-01"
     },
     {
+      "file": "js/shortcut-sheet.js",
+      "part": "part-01"
+    },
+    {
       "file": "js/bootstrap.js",
       "part": "part-01"
     },

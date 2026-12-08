@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.6
+
+- L’aide propose un aide-mémoire A4 pliable avec les raccourcis clavier actuels.
+
 ## v0.8.5
 
 - Le gabarit propose trois courbes de sinus, avec une amplitude de moitié, normale ou double. Deux carreaux correspondent à π/4 sur l’échelle.

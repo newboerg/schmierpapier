@@ -1,6 +1,23 @@
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Spickzettel": "Cheat sheet",
+    "Spickzettel für Tastenkürzel": "Keyboard shortcut cheat sheet",
+    "Schmierpapier · Spickzettel": "Schmierpapier · Cheat sheet",
+    "Spickzettel drucken": "Print cheat sheet",
+    "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.": "Print the current keyboard shortcuts as a foldable cheat sheet.",
+    "… = halten · + = gleichzeitig · / = Alternative": "… = hold · + = together · / = alternative",
+    "Schreiben und Navigation": "Writing and navigation",
+    "Hoch- und Tiefstellen": "Superscripts and subscripts",
+    "Geometriewerkzeuge": "Geometry tools",
+    "Stifte und Bearbeiten": "Pens and editing",
+    "Seiten und Ansicht": "Pages and view",
+    "Datei und Hilfe": "Files and help",
+    "Hochgestellte Ziffern 0–9": "Superscript digits 0–9",
+    "Tiefgestellte Ziffern 0–9": "Subscript digits 0–9",
+    "Shift + (0–9 / Num 0–9)": "Shift + (0–9 / Num 0–9)",
+    "Strg + (0–9 / Num 0–9)": "Ctrl + (0–9 / Num 0–9)",
+    "Die Hilfe bietet einen faltbaren A4-Spickzettel mit der aktuellen Tastenbelegung.": "Help includes a foldable A4 cheat sheet with the current keyboard shortcuts.",
     "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.": "The function template offers three sine guides with half, standard and double amplitude. Two grid squares on the scale equal π/4.",
     "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.": "Number line labels turn Greek names such as pi into symbols and display pi/2 as a small stacked fraction.",
     "Symbolsuche": "Symbol search",

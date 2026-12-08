@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.6
+
+- Help includes a foldable A4 cheat sheet with the current keyboard shortcuts.
+
 ## v0.8.5
 
 - The function template offers three sine guides with half, standard and double amplitude. Two grid squares on the scale equal π/4.

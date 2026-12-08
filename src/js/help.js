@@ -43,7 +43,10 @@ const helpNormalize = text => text.toLocaleLowerCase('de').normalize('NFD').repl
   .replace(/ß/g, 'ss');
 
 function renderHelp() {
-  const articles = currentHelpArticles(),
+  const cheatSheet = { title: tr('Spickzettel für Tastenkürzel'),
+    keywords: 'Spickzettel cheat sheet Tastatur clavier raccourcis keyboard print PDF A4',
+    html: tr('Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.'), dynamic: true };
+  const articles = [cheatSheet, ...currentHelpArticles()],
     query = $('helpSearch').value.trim(),
     terms = helpNormalize(query).split(/\s+/).filter(Boolean),
     results = articles.map((article, index) => ({
@@ -78,7 +81,8 @@ function renderHelp() {
     title.textContent = article.title;
     section.append(title);
     const body = document.createElement('div');
-    body.innerHTML = article.html;
+    if (article.dynamic) body.append(renderShortcutSheetArticle());
+    else body.innerHTML = article.html;
     section.append(body);
     content.append(section);
     const button = document.createElement('button');
@@ -142,6 +146,11 @@ function closeHelp() {
 }
 $('helpOpen').onclick = openHelp;
 $('helpClose').onclick = closeHelp;
+$('helpShortcutSheet').onclick = () => {
+  $('helpSearch').value = '';
+  renderHelp();
+  $('shortcutSheetPrint').focus();
+};
 $('helpSearch').addEventListener('input', renderHelp);
 $('helpClear').onclick = () => {
   $('helpSearch').value = '';

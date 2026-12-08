@@ -1,6 +1,23 @@
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Spickzettel": "Spickzettel",
+    "Spickzettel für Tastenkürzel": "Spickzettel für Tastenkürzel",
+    "Schmierpapier · Spickzettel": "Schmierpapier · Spickzettel",
+    "Spickzettel drucken": "Spickzettel drucken",
+    "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.": "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.",
+    "… = halten · + = gleichzeitig · / = Alternative": "… = halten · + = gleichzeitig · / = Alternative",
+    "Schreiben und Navigation": "Schreiben und Navigation",
+    "Hoch- und Tiefstellen": "Hoch- und Tiefstellen",
+    "Geometriewerkzeuge": "Geometriewerkzeuge",
+    "Stifte und Bearbeiten": "Stifte und Bearbeiten",
+    "Seiten und Ansicht": "Seiten und Ansicht",
+    "Datei und Hilfe": "Datei und Hilfe",
+    "Hochgestellte Ziffern 0–9": "Hochgestellte Ziffern 0–9",
+    "Tiefgestellte Ziffern 0–9": "Tiefgestellte Ziffern 0–9",
+    "Shift + (0–9 / Num 0–9)": "Shift + (0–9 / Num 0–9)",
+    "Strg + (0–9 / Num 0–9)": "Strg + (0–9 / Num 0–9)",
+    "Die Hilfe bietet einen faltbaren A4-Spickzettel mit der aktuellen Tastenbelegung.": "Die Hilfe bietet einen faltbaren A4-Spickzettel mit der aktuellen Tastenbelegung.",
     "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.": "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.",
     "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.": "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.",
     "Symbolsuche": "Symbolsuche",

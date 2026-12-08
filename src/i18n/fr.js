@@ -1,6 +1,23 @@
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Spickzettel": "Aide-mémoire",
+    "Spickzettel für Tastenkürzel": "Aide-mémoire des raccourcis clavier",
+    "Schmierpapier · Spickzettel": "Schmierpapier · Aide-mémoire",
+    "Spickzettel drucken": "Imprimer l’aide-mémoire",
+    "Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.": "Imprimez les raccourcis actuels sur un aide-mémoire pliable.",
+    "… = halten · + = gleichzeitig · / = Alternative": "… = maintenir · + = ensemble · / = alternative",
+    "Schreiben und Navigation": "Écriture et navigation",
+    "Hoch- und Tiefstellen": "Exposants et indices",
+    "Geometriewerkzeuge": "Outils de géométrie",
+    "Stifte und Bearbeiten": "Stylos et édition",
+    "Seiten und Ansicht": "Pages et affichage",
+    "Datei und Hilfe": "Fichiers et aide",
+    "Hochgestellte Ziffern 0–9": "Chiffres en exposant 0–9",
+    "Tiefgestellte Ziffern 0–9": "Chiffres en indice 0–9",
+    "Shift + (0–9 / Num 0–9)": "Maj + (0–9 / Pavé 0–9)",
+    "Strg + (0–9 / Num 0–9)": "Ctrl + (0–9 / Pavé 0–9)",
+    "Die Hilfe bietet einen faltbaren A4-Spickzettel mit der aktuellen Tastenbelegung.": "L’aide propose un aide-mémoire A4 pliable avec les raccourcis clavier actuels.",
     "Die Funktionsschablone bietet drei Sinuskurven mit halber, einfacher und doppelter Amplitude. Auf der Skala entsprechen zwei Kästchen π/4.": "Le gabarit propose trois courbes de sinus, avec une amplitude de moitié, normale ou double. Deux carreaux correspondent à π/4 sur l’échelle.",
     "Beschriftungen am Zahlenstrahl wandeln griechische Namen wie pi in Symbole um und zeigen pi/2 als kleinen Bruch.": "Les graduations convertissent les noms grecs comme pi en symboles et affichent pi/2 sous forme de petite fraction.",
     "Symbolsuche": "Recherche de symboles",
