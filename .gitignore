@@ -8,3 +8,6 @@ __pycache__/
 
 # Lokale VS-Code-Workspaces
 *.code-workspace
+
+# Lokale Arbeitsanweisungen
+/AGENTS.md
