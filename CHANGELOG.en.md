@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.8.1
+
+- Search for mathematical symbols with the button or F2 and insert them into the active cell.
+
 ## v0.8.0
 
 - When labelling number lines, use arrow keys to move between fields. Enter revisits skipped fields.

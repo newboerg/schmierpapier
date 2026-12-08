@@ -29,6 +29,7 @@ Unter Windows gegebenenfalls `py -3` statt `python3` verwenden. `--watch` läuft
 | `js/brackets.js` | Klammerformen und gemeinsame freie Höhenwahl für Klammern, Wurzeln und Integrale |
 | `js/large-text.js` | Einrastender U-Modus, doppelhohe Buchstaben/Zahlen und ihre Darstellung |
 | `js/integral.js` | Unbestimmte und bestimmte Integrale, Eingabe und Zuordnung der Grenzen |
+| `js/symbol-search.js` | Lokale Symbolsuche über die vorhandenen Paletten und Symbolnamen |
 | `js/symbol-menus.js`, `js/logic.js`, `js/sets.js`, `js/percent.js` | Gemeinsame Symbolmenüs und deren Logik-, Mengen- und verschiedene Zeichen |
 | Übrige `js/*.js` | Einzelne Features wie Wurzeln, Integral, Marker, Radierer, Durchstreichen, Ansichten, Seiten, Hilfe und Tutorial |
 | `i18n/de.js`, `i18n/en.js`, `i18n/fr.js` | Je Sprache UI-Texte, Hilfe, Tutorial-Übersetzungen, Meldungsformate und Speicherhinweise |

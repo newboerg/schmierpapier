@@ -1,6 +1,29 @@
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Symbolsuche": "Symbol search",
+    "Symbolsuche (F2)": "Symbol search (F2)",
+    "Symbolsuche schließen": "Close symbol search",
+    "Symbol oder Name": "Symbol or name",
+    "z. B. pi, Pi, ungleich …": "e.g. pi, Pi, not equal …",
+    "Gefundene Symbole": "Matching symbols",
+    "Keine passenden Symbole.": "No matching symbols.",
+    "Gleich": "Equal",
+    "Ungleich": "Not equal",
+    "Kleiner als": "Less than",
+    "Größer als": "Greater than",
+    "Kleiner oder gleich": "Less than or equal to",
+    "Größer oder gleich": "Greater than or equal to",
+    "Ungefähr gleich": "Approximately equal",
+    "Identisch": "Identical",
+    "Proportional zu": "Proportional to",
+    "Plus": "Plus",
+    "Minus": "Minus",
+    "Quadratwurzel": "Square root",
+    "Integral": "Integral",
+    "Summenzeichen": "Summation sign",
+    "Produktzeichen": "Product sign",
+    "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.": "Search for mathematical symbols with the button or F2 and insert them into the active cell.",
     "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "When labelling number lines, use arrow keys to move between fields. Enter revisits skipped fields.",
     "Funktionsschablone": "Function template",
     "Funktionsschablone (Y halten)": "Function template (hold Y)",
@@ -984,6 +1007,7 @@ const LOCALE_EN = {
     }
   ],
   "helpAdditions": [
+    {"title": "Symbol search", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Use the magnifying glass in the symbol toolbar or press F2. Search by name or by symbol. Use Up/Down and Enter to select a result, or click it. With one result, Enter inserts it immediately. Escape closes the search. F2 can be reassigned in settings.</p><p>Greek names use the case of the first letter. pi finds π, and Pi or PI finds Π. You can also search for pi lowercase or Pi uppercase. Other symbols are matched without regard to case.</p>"},
     {"title": "Function template", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>One unit is 10 mm (two writing squares). Drag one of the four pivots to a grid intersection. Rotate around the vertex of the parabola or the origin of sine, cosine or tangent. The top handle snaps near multiples of 45 degrees. Hold Shift for free rotation. Right-drag along the outer parabola or one of the three inner curves.</p><p>Hold Y for keyboard operation. Use arrows to move the pivot, Tab to select a curve and pivot, and Enter or the tool key to confirm. While rotating, Space switches between 45-degree snapping and 1-degree steps. Then choose the start and end with Left/Right and confirm each. Escape cancels the pending segment or closes the template. Hold Y again to hide it directly. The result is a continuous pencil stroke that can be erased, undone, saved and exported to PDF.</p>"},
     {
       "title": "Fullscreen",

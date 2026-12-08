@@ -1,6 +1,29 @@
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Symbolsuche": "Recherche de symboles",
+    "Symbolsuche (F2)": "Recherche de symboles (F2)",
+    "Symbolsuche schließen": "Fermer la recherche de symboles",
+    "Symbol oder Name": "Symbole ou nom",
+    "z. B. pi, Pi, ungleich …": "p. ex. pi, Pi, différent …",
+    "Gefundene Symbole": "Symboles trouvés",
+    "Keine passenden Symbole.": "Aucun symbole correspondant.",
+    "Gleich": "Égal",
+    "Ungleich": "Différent",
+    "Kleiner als": "Inférieur à",
+    "Größer als": "Supérieur à",
+    "Kleiner oder gleich": "Inférieur ou égal",
+    "Größer oder gleich": "Supérieur ou égal",
+    "Ungefähr gleich": "Approximativement égal",
+    "Identisch": "Identique",
+    "Proportional zu": "Proportionnel à",
+    "Plus": "Plus",
+    "Minus": "Moins",
+    "Quadratwurzel": "Racine carrée",
+    "Integral": "Intégrale",
+    "Summenzeichen": "Symbole de sommation",
+    "Produktzeichen": "Symbole de produit",
+    "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.": "Rechercher des symboles mathématiques avec le bouton ou F2 et les insérer dans la case active.",
     "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Lors de la graduation des axes, les flèches changent de champ et Entrée revient aux champs sautés.",
     "Funktionsschablone": "Gabarit de fonctions",
     "Funktionsschablone (Y halten)": "Gabarit de fonctions (maintenir Y)",
@@ -984,6 +1007,7 @@ const LOCALE_FR = {
     }
   ],
   "helpAdditions": [
+    {"title": "Recherche de symboles", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Ouvrez la recherche avec la loupe ou F2. Saisissez un nom ou un symbole. Choisissez avec Haut/Bas puis Entrée, ou cliquez sur un résultat. Lorsqu’il n’y a qu’un résultat, Entrée l’insère directement. Échap ferme la recherche. F2 est configurable dans les réglages.</p><p>Pour les noms grecs, la première lettre détermine la casse. pi trouve π, Pi et PI trouvent Π. Les recherches pi minuscule et Pi majuscule fonctionnent aussi. La casse est ignorée pour les autres symboles.</p>"},
     {"title": "Gabarit de fonctions", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Une unité correspond à 10 mm (deux carreaux). Faites glisser un des quatre pivots sur une intersection. Tournez autour du sommet de la parabole ou de l’origine du sinus, du cosinus ou de la tangente. La poignée supérieure s’enclenche près des multiples de 45 degrés. Maintenez Maj pour tourner librement. Tracez la parabole extérieure ou une courbe intérieure avec le bouton droit enfoncé.</p><p>Maintenez Y pour utiliser le clavier. Les flèches déplacent le pivot et Tab change de courbe et de pivot. Entrée ou la touche de l’outil confirme. Pendant la rotation, Espace alterne entre les crans de 45 degrés et les pas de 1 degré. Choisissez ensuite le début et la fin avec Gauche/Droite et confirmez chaque point. Échap annule le segment en cours ou ferme le gabarit. Maintenez Y à nouveau pour le masquer directement. Le trait continu peut être gommé, annulé, enregistré et exporté en PDF.</p>"},
     {
       "title": "Plein écran",

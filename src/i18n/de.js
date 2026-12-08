@@ -1,6 +1,29 @@
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Symbolsuche": "Symbolsuche",
+    "Symbolsuche (F2)": "Symbolsuche (F2)",
+    "Symbolsuche schließen": "Symbolsuche schließen",
+    "Symbol oder Name": "Symbol oder Name",
+    "z. B. pi, Pi, ungleich …": "z. B. pi, Pi, ungleich …",
+    "Gefundene Symbole": "Gefundene Symbole",
+    "Keine passenden Symbole.": "Keine passenden Symbole.",
+    "Gleich": "Gleich",
+    "Ungleich": "Ungleich",
+    "Kleiner als": "Kleiner als",
+    "Größer als": "Größer als",
+    "Kleiner oder gleich": "Kleiner oder gleich",
+    "Größer oder gleich": "Größer oder gleich",
+    "Ungefähr gleich": "Ungefähr gleich",
+    "Identisch": "Identisch",
+    "Proportional zu": "Proportional zu",
+    "Plus": "Plus",
+    "Minus": "Minus",
+    "Quadratwurzel": "Quadratwurzel",
+    "Integral": "Integral",
+    "Summenzeichen": "Summenzeichen",
+    "Produktzeichen": "Produktzeichen",
+    "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.": "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.",
     "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.",
     "Funktionsschablone": "Funktionsschablone",
     "Funktionsschablone (Y halten)": "Funktionsschablone (Y halten)",
@@ -964,6 +987,7 @@ const LOCALE_DE = {
     }
   ],
   "helpAdditions": [
+    {"title": "Symbolsuche", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Die Lupe in der Symbolleiste oder F2 öffnet die Suche. Gib einen Namen oder das Zeichen selbst ein. Wähle aus mehreren Treffern mit Hoch/Runter und Enter oder per Klick. Bei genau einem Treffer fügt Enter ihn sofort ein. Esc schließt die Suche. F2 lässt sich in den Einstellungen neu belegen.</p><p>Griechische Namen reagieren auf den Anfangsbuchstaben: pi ergibt π, Pi und PI ergeben Π. Auch pi-klein und Pi-gross funktionieren. Bei anderen Symbolen ist die Großschreibung egal.</p>"},
     {"title": "Funktionsschablone", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Eine Einheit entspricht 10 mm (zwei Schreibkästchen). Ziehe mit der Maus einen der vier Punkte auf eine Rasterkreuzung. Die Parabelspitze oder der Nullpunkt von Sinus, Kosinus oder Tangens wird zur Drehachse. Der obere Griff dreht und rastet nahe Vielfachen von 45 Grad ein. Shift erlaubt freie Drehung. Mit gedrückter rechter Maustaste an der Außenparabel oder in einer der drei inneren Kurven entlangfahren.</p><p>Y halten startet die Tastaturbedienung. Pfeile verschieben den Drehpunkt, Tab wechselt die Kurve und ihren Drehpunkt. Enter oder die Werkzeugtaste bestätigt. In der Drehphase schaltet Leertaste zwischen 45-Grad-Rastung und 1-Grad-Schritten um. Dann Anfang und Ende mit Links/Rechts wählen und jeweils bestätigen. Esc verwirft den begonnenen Abschnitt oder schließt die Schablone. Halte Y erneut, um sie direkt auszublenden. Zeichnungen bleiben zusammenhängende Bleistiftstriche für Radierer, Rückgängig, Datei und PDF.</p>"},
     {
       "title": "Geodreieck und dünne Bleistiftlinien",

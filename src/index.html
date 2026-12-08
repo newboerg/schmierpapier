@@ -492,6 +492,11 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
               ▾
             </button>
           </span>
+          <button id="symbolSearchOpen" type="button" title="Symbolsuche (F2)" aria-label="Symbolsuche" aria-haspopup="dialog">
+            <svg width="26" height="23" viewBox="0 0 26 23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="10" cy="9" r="6.8"/><path d="m15 14 6 6M6.5 9h7M10 5.5v7"/>
+            </svg>
+          </button>
         </div>
       </div>
       <span class="palette-label" id="toolHint" hidden>
@@ -678,6 +683,16 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
     </dialog>
     <dialog id="releaseDialog" aria-labelledby="releaseTitle"><h2 id="releaseTitle">Neuerungen seit deinem gespeicherten Stand</h2><p id="releaseOrigin"></p><div id="releaseContent"></div><div class="dialog-actions"><button id="releaseClose">Weiterarbeiten</button></div></dialog>
     <dialog id="storageConsentDialog" aria-labelledby="storageConsentTitle"><h2 id="storageConsentTitle">Im Browser speichern?</h2><p>Nur mit deiner Zustimmung speichern wir Dokumente und Einstellungen (Sprache, Seitenansicht, Zoom, Schrift und Haltezeit) lokal in diesem Browser. Auch deine Zustimmung wird dort gemerkt. Es werden keine Cookies gesetzt und keine Daten von der Anwendung an einen Server gesendet.</p><p>Ohne Zustimmung bleibt alles nur bis zum Schließen der Seite im Arbeitsspeicher. Vorhandene Browserdaten dieser Anwendung werden gelöscht. Eine Ablehnung wird nicht gespeichert; beim nächsten Start fragen wir erneut.</p><p>Du kannst weiterhin selbst .schmier- oder PDF-Dateien herunterladen. Über den Speicher-Button im Kopf lässt sich die Entscheidung jederzeit ändern.</p><div class="storage-consent-actions"><button id="storageDecline">Nicht speichern</button><button id="storageAccept" class="primary">Zustimmen</button></div></dialog>
+    <dialog id="symbolSearchDialog" aria-labelledby="symbolSearchTitle">
+      <div class="symbol-search-heading">
+        <h2 id="symbolSearchTitle">Symbolsuche</h2>
+        <button id="symbolSearchClose" type="button" title="Symbolsuche schließen" aria-label="Symbolsuche schließen">✕</button>
+      </div>
+      <label for="symbolSearchInput">Symbol oder Name</label>
+      <input id="symbolSearchInput" type="search" role="combobox" aria-controls="symbolSearchResults" aria-autocomplete="list" aria-expanded="true" placeholder="z. B. pi, Pi, ungleich …" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="symbolSearchResults" role="listbox" aria-label="Gefundene Symbole"></div>
+      <p id="symbolSearchEmpty" role="status" hidden>Keine passenden Symbole.</p>
+    </dialog>
     <dialog id="helpDialog" aria-labelledby="helpTitle">
       <div class="help-shell">
         <div class="help-head">

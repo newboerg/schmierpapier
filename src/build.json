@@ -527,6 +527,10 @@
       "part": "part-01"
     },
     {
+      "file": "js/symbol-search.js",
+      "part": "part-01"
+    },
+    {
       "file": "js/bootstrap.js",
       "part": "part-01"
     },

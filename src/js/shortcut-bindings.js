@@ -54,6 +54,7 @@ for (const [id, label, key, target, mods = CTRL] of [
   ['print','Drucken','p','#print']
 ]) defineShortcut(id,label,key,{ code:'Key'+key.toUpperCase(),mods,aliases:[((mods & ~CTRL)|META)+':'+key],target,global:true });
 defineShortcut('help','Hilfe','F1',{target:'#helpOpen',global:true});
+defineShortcut('symbolSearch','Symbolsuche','F2',{target:'#symbolSearchOpen',global:true});
 defineShortcut('fullscreen','Vollbild','F11',{target:'#fullscreen',global:true});
 defineShortcut('powers','Hochstellen ein-/ausschalten','Shift',{code:'ShiftLeft',hold:true,target:'#powerMode'});
 defineShortcut('carries','Tiefstellen ein-/ausschalten','Control',{code:'ControlLeft',hold:true,target:'#carryMode'});
@@ -100,13 +101,17 @@ function normaliseShortcuts(value) {
     const candidate = value?.[definition.id];
     if (validShortcut(candidate) && candidate !== definition.binding) bindings[definition.id] = candidate;
   }
-  // Keep old custom layouts when the new template's default is already assigned.
-  if (!bindings.template && shortcutConflicts(bindings).has('template')) {
-    const used = new Set(shortcutDefinitions.filter(definition => definition.id !== 'template')
+  // Opening an older keyboard layout keeps its custom bindings when a new default collides.
+  const newerDefaults = [
+    ['template', ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']],
+    ['symbolSearch', ['0:F3', '0:F4', '0:F6', '0:F7', '0:F8', '0:F9', '0:F10']]
+  ];
+  for (const [id, alternatives] of newerDefaults) {
+    if (bindings[id] || !shortcutConflicts(bindings).has(id)) continue;
+    const used = new Set(shortcutDefinitions.filter(definition => definition.id !== id)
       .flatMap(definition => shortcutTriggers(definition, bindings)));
-    bindings.template = ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']
-      .find(trigger => !used.has(trigger));
-    if (!bindings.template) delete bindings.template;
+    const available = alternatives.find(trigger => !used.has(trigger));
+    if (available) bindings[id] = available;
   }
   return shortcutConflicts(bindings).size ? {} : bindings;
 }

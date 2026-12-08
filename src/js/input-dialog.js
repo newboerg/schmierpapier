@@ -138,7 +138,7 @@ window.addEventListener('keydown',event=>{
     }
   }
   translateShortcutEvent(event, code);
-  confirmActiveKeyboardTool(event,fresh);
+  if (!handleSymbolSearchKey(event)) confirmActiveKeyboardTool(event,fresh);
 },true);
 window.addEventListener('keyup',event=>{
   const code=inputKeyCode(event);physicalInputKeys.delete(code);

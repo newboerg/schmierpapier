@@ -2,6 +2,10 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.8.1
+
+- Rechercher des symboles mathématiques avec le bouton ou F2 et les insérer dans la case active.
+
 ## v0.8.0
 
 - Lors de la graduation des axes, les flèches changent de champ et Entrée revient aux champs sautés.

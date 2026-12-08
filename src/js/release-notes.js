@@ -3,6 +3,7 @@
 // @part part-01
 const APP_VERSION = '{{version}}';
 const RELEASE_NOTES = [
+  { version: '0.8.1', items: ["Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen."] },
   { version: '0.8.0', items: ["Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.", "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung."] },
   { version: '0.7.5', items: ["Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt."] },
   { version: '0.7.0', items: ["Beim Einfügen eines Bruchs stehen Zähler und Nenner rechtsbündig untereinander.", "Unter „Einstellungen → Tasten neu belegen“ kannst du die Tastenkürzel anpassen.", "Return und Nummernblock-Enter können beide ein Gleichzeichen schreiben. Doppelte Belegungen werden vor dem Speichern markiert."] },

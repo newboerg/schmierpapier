@@ -2124,6 +2124,36 @@
     }
     :root { --writing-font: OfflineHandschrift, OfflineSymbols, OfflineConsole, cursive; }
     .tall-character, .task-label, .decimal-mark { font-family: var(--writing-font); }
+    #symbolSearchDialog {
+      width: min(475px, 90vw);
+      box-sizing: border-box;
+      max-height: 85dvh;
+      padding: 18px;
+      border: 1px solid #aebfb5;
+      border-radius: 12px;
+      color: #23392d;
+      background: #f7fbf8;
+    }
+    #symbolSearchDialog::backdrop { background: #152b2466; }
+    .symbol-search-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .symbol-search-heading h2 { margin: 0 0 10px; }
+    #symbolSearchInput { display: block; width: 100%; margin: 5px 0 8px; padding: 8px; font-size: 1rem; }
+    #symbolSearchResults { max-height: min(380px, 52dvh); overflow: auto; }
+    .symbol-search-option {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: .55rem;
+      align-items: center;
+      padding: .35rem .5rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .symbol-search-glyph { font: 1.4rem OfflineSymbols, system-ui, sans-serif; text-align: center; }
+    .symbol-search-option:hover, .symbol-search-option[aria-selected="true"] { background: #dceee3; }
+    :root[data-theme="dark"] #symbolSearchDialog { color: #edf3ef; background: #25352d; border-color: #708579; }
+    :root[data-theme="dark"] .symbol-search-option:is(:hover, [aria-selected="true"]) { background: #405c4c; }
+    @media print { #symbolSearchDialog { display: none !important; } }
+
     #settingsDialog, #releaseDialog { width: min(560px, 94vw); max-height: 85vh; overflow: auto;
       border: 1px solid #b6c8bf; border-radius: 14px; padding: 24px; color: #25342f; }
     #settingsDialog::backdrop, #releaseDialog::backdrop { background: #152b244d; }

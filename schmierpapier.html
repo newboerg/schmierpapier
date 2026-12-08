@@ -2161,6 +2161,36 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
     }
     :root { --writing-font: OfflineHandschrift, OfflineSymbols, OfflineConsole, cursive; }
     .tall-character, .task-label, .decimal-mark { font-family: var(--writing-font); }
+    #symbolSearchDialog {
+      width: min(475px, 90vw);
+      box-sizing: border-box;
+      max-height: 85dvh;
+      padding: 18px;
+      border: 1px solid #aebfb5;
+      border-radius: 12px;
+      color: #23392d;
+      background: #f7fbf8;
+    }
+    #symbolSearchDialog::backdrop { background: #152b2466; }
+    .symbol-search-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .symbol-search-heading h2 { margin: 0 0 10px; }
+    #symbolSearchInput { display: block; width: 100%; margin: 5px 0 8px; padding: 8px; font-size: 1rem; }
+    #symbolSearchResults { max-height: min(380px, 52dvh); overflow: auto; }
+    .symbol-search-option {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: .55rem;
+      align-items: center;
+      padding: .35rem .5rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .symbol-search-glyph { font: 1.4rem OfflineSymbols, system-ui, sans-serif; text-align: center; }
+    .symbol-search-option:hover, .symbol-search-option[aria-selected="true"] { background: #dceee3; }
+    :root[data-theme="dark"] #symbolSearchDialog { color: #edf3ef; background: #25352d; border-color: #708579; }
+    :root[data-theme="dark"] .symbol-search-option:is(:hover, [aria-selected="true"]) { background: #405c4c; }
+    @media print { #symbolSearchDialog { display: none !important; } }
+
     #settingsDialog, #releaseDialog { width: min(560px, 94vw); max-height: 85vh; overflow: auto;
       border: 1px solid #b6c8bf; border-radius: 14px; padding: 24px; color: #25342f; }
     #settingsDialog::backdrop, #releaseDialog::backdrop { background: #152b244d; }
@@ -2590,7 +2620,7 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
           <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMTM2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+PHRpdGxlIGlkPSJ0aXRsZSI+U2NobWllcnBhcGllciAtIEhlbGwgLyBTdGFuZGFyZDwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPlNjaG1pZXJwYXBpZXI6IGhhbmRzY2hyaWZ0bGljaGVzIHggbWl0IHRpZWZnZXN0ZWxsdGVyIDEgaW0gbWl0dGxlcmVuIEZlbGQgZWluZXMgM3gzLVJhc3RlcnMuPC9kZXNjPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiPjxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZWFmM2U3IiAvPjxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2NDRlIiBzdHJva2Utd2lkdGg9IjIuMCIgLz48cGF0aCBkPSJNNDggMTZWMTEyIE04MCAxNlYxMTIgTTE2IDQ4SDExMiBNMTYgODBIMTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDY0NGUiIHN0cm9rZS13aWR0aD0iMS40NSIgLz48cmVjdCB4PSI0OCIgeT0iNDgiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ2NDRlIiBzdHJva2Utd2lkdGg9IjIuOSIgLz48Zz48cGF0aCBkPSJNNzAuNDAwNiA3My4xUTcwLjE2NDMgNzMuMSA2OS43ODAzIDczLjA0MDlRNjkuMzk2MyA3Mi45ODE5IDY5LjE2IDcyLjc0NTZRNjguOTIzNyA3Mi43NDU2IDY4LjMzMyA3Mi41NjgzUTY3Ljc0MjIgNzIuMzkxMSA2Ny4yNjk2IDcyLjE1NDhRNjYuNjc4OSA3MS45MTg1IDY1LjY3NDYgNzEuMTgwMVE2NC42NzAzIDcwLjQ0MTYgNjMuNjY2IDY5LjU1NTVRNjIuNjYxOCA2OC42Njk0IDYxLjk4MjQgNjcuOTAxNFE2MS4zMDMxIDY3LjEzMzQgNjEuMzAzMSA2Ni43NzlRNjEuMzAzMSA2Ni40ODM2IDYxLjAwNzcgNjYuNDgzNlE2MS4wMDc3IDY2LjQ4MzYgNjAuODMwNSA2Ni4yNzY4UTYwLjY1MzIgNjYuMDcwMSA2MC42NTMyIDY1LjgzMzhRNjAuNjUzMiA2NS4yNDMgNjAuMDYyNSA2NS4yNDNRNjAuMDYyNSA2NS4yNDMgNTkuMDU4MiA2Ni4wNzAxUTU4LjA1MzkgNjYuODk3MSA1Ni44NzI0IDY4LjA3ODZRNTUuMjE4MyA2OS43MzI3IDU0LjQyMDggNzAuNDcxMlE1My42MjMzIDcxLjIwOTYgNTMuMTUwNyA3MS4yMDk2UTUyLjY3ODEgNzEuMjA5NiA1Mi4wODc0IDcwLjg1NTJRNTEuNDk2NiA3MC41MDA3IDUxLjA1MzYgNjkuOTk4NlE1MC42MTA1IDY5LjQ5NjQgNTAuNjEwNSA2OS4wMjM4UTUwLjYxMDUgNjkuMDIzOCA1MS44MjE1IDY3LjY2NTFRNTMuMDMyNiA2Ni4zMDY0IDU0LjY4NjcgNjQuODg4Nkw1OC40Njc1IDYxLjE2NjlMNTcuODE3NiA1OC45MjJRNTcuNDA0MSA1Ny45NzY4IDU2Ljk2MSA1Ni45NDNRNTYuNTE4IDU1LjkwOTIgNTYuMjgxNyA1NS4yMDAzUTU1LjU3MjggNTQuMTk2IDU1LjU0MzIgNTMuOTMwMlE1NS41MTM3IDUzLjY2NDMgNTUuOTg2MyA1Mi45NTU1UTU2LjQ1ODkgNTIuNDgyOSA1Ni43ODM4IDUyLjMzNTJRNTcuMTA4NyA1Mi4xODc1IDU3LjgxNzYgNTIuNjYwMVE1OC4xNzIxIDUyLjY2MDEgNTguNzYyOCA1My42MzQ4UTU5LjM1MzYgNTQuNjA5NSA1OS44NTU3IDU1Ljc2MTVRNjAuMzU3OSA1Ni45MTM1IDYwLjM1NzkgNTcuMzg2MVE2MC4zNTc5IDU4LjMzMTMgNjEuMDY2OCA1OC4xNTRRNjEuNzc1NyA1Ny45NzY4IDYzLjE5MzUgNTcuMDMxNlE2My45MDIzIDU2LjM4MTggNjQuMzE1OSA1NS45Mzg3UTY0LjcyOTQgNTUuNDk1NyA2NC43Mjk0IDU1LjQ5NTdRNjQuOTA2NiA1NS4zMTg0IDY1Ljc5MjcgNTQuNjk4MlE2Ni42Nzg5IDU0LjA3NzkgNjcuNjI0MSA1My40MjhRNjguNTY5MyA1Mi43NzgyIDY4Ljg2NDYgNTIuNjYwMVE2OS4zMzcyIDUyLjMwNTYgNjkuOTI4IDUyLjYzMDVRNzAuNTE4NyA1Mi45NTU1IDcwLjkzMjMgNTMuNTc1N1E3MS4zNDU4IDU0LjE5NiA3MS4zNDU4IDU0Ljg0NThRNzEuMzQ1OCA1NS41NTQ3IDcwLjk5MTMgNTUuOTY4M1E3MC42MzY5IDU2LjM4MTggNjkuNDU1NCA1Ny4wMzE2UTY4LjM5MiA1Ny43OTk2IDY3LjU5NDUgNTguMzkwM1E2Ni43OTcgNTguOTgxMSA2NS45NDA0IDU5LjY2MDVRNjUuMDgzOCA2MC4zMzk4IDYzLjc4NDIgNjEuNDYyMkw2Mi4yNDgzIDYyLjcwMjhMNjMuMTkzNSA2NC4yOTc4UTYzLjQyOTcgNjQuNzExNCA2My44NzI4IDY1LjQ3OTNRNjQuMzE1OSA2Ni4yNDczIDY0LjcyOTQgNjYuNDgzNlE2NS4wODM4IDY2Ljk1NjIgNjYuMDg4MSA2Ny43ODMzUTY3LjA5MjQgNjguNjEwMyA2OC4wNjcxIDY5LjI4OTdRNjkuMDQxOSA2OS45NjkgNjkuMTYgNjkuOTY5UTY5LjM5NjMgNjkuOTY5IDY5LjY5MTcgNzAuMTQ2M1E2OS45ODcxIDcwLjMyMzUgNzAuNDAwNiA3MC41NTk4UTcwLjg3MzIgNzEuMDMyNCA3MS4wMjA5IDcxLjYyMzFRNzEuMTY4NiA3Mi4yMTM5IDcxLjAyMDkgNzIuNjU2OVE3MC44NzMyIDczLjEgNzAuNDAwNiA3My4xWiIgZmlsbD0iIzI0NjQ0ZSIgLz48L2c+PGc+PHBhdGggZD0iTTc0LjUxNTEgNzcuMzgxMlE3NC40NjU5IDc3LjQxNDEgNzQuMzgzNyA3Ny4zODk0UTc0LjMwMTYgNzcuMzY0OCA3NC4yMDMxIDc3LjI5MDlRNzQuMTA0NSA3Ny4yMTcgNzMuOTg5NSA3Ny4xMTg0UTczLjkyMzggNzcuMDUyNyA3My45MDc0IDc2Ljk2MjRRNzMuODkxIDc2Ljg3MjEgNzMuOTQwMyA3Ni42NDIxUTczLjk4OTUgNzYuNDEyMiA3NC4wODgxIDc1LjkwM1E3NC4xNTM4IDc1LjU3NDUgNzQuMjM1OSA3NS4yNDZRNzQuMzE4IDc0LjkxNzUgNzQuMzgzNyA3NC42OTU3UTc0LjQ0OTQgNzQuNDc0IDc0LjQ0OTQgNzQuNDc0UTc0LjUzMTYgNzQuNDQxMiA3NC42ODc2IDczLjk4MTNRNzQuODQzNiA3My41MjEzIDc1LjA0MDcgNzIuODY0M1E3NS4xMDY0IDcyLjYzNDQgNzUuMjcwNyA3Mi4wOTI0UTc1LjQzNDkgNzEuNTUwMyA3NS41OTkyIDcxLjA0MTJRNzUuNzQ3IDcwLjU2NDggNzUuODQ1NiA3MC4xNzg5UTc1Ljk0NDEgNjkuNzkyOSA3NS45NDQxIDY5Ljc5MjlRNzUuOTQ0MSA2OS43OTI5IDc1LjcwNTkgNjkuOTMyNVE3NS40Njc4IDcwLjA3MjEgNzUuMTA2NCA3MC4yOTM4UTc0Ljc0NTEgNzAuNTE1NiA3NC40MDAyIDcwLjc3ODRRNzQuMTIwOSA3MC45NDI2IDczLjczNDkgNzEuMjM4M1E3My4zNDkgNzEuNTMzOSA3My4wNTMzIDcxLjcxNDZRNzIuNjA5OCA3Mi4wNTk1IDcyLjUxMTMgNzIuMTAwNlE3Mi40MTI3IDcyLjE0MTYgNzIuMjY0OSA3Mi4wNTk1UTcyLjA1MTQgNzEuODc4OCA3MS45Nzc1IDcxLjY4MTdRNzEuOTAzNiA3MS40ODQ2IDcyLjAwMjEgNzEuMzIwNFE3Mi4wMzUgNzEuMzA0IDcyLjIwNzQgNzEuMTg5UTcyLjM3OTkgNzEuMDc0IDcyLjU5MzQgNzAuOTI2MlE3Mi44MDY5IDcwLjc3ODQgNzIuOTk1OCA3MC42NDdRNzMuMTg0NyA3MC41MTU2IDczLjI2NjggNzAuNDY2M1E3My4zMTYxIDcwLjQ2NjMgNzMuNDQ3NSA3MC4zNTEzUTczLjU3ODkgNzAuMjM2MyA3My43MjY3IDcwLjEzNzhRNzMuODA4OSA3MC4wMzkyIDc0LjMwMTYgNjkuNjk0M1E3NC43OTQ0IDY5LjM0OTQgNzUuMzY5MiA2OC45MjIzUTc1Ljk3NyA2OC41NDQ2IDc2LjM5NTggNjguMzE0NlE3Ni44MTQ2IDY4LjA4NDcgNzYuODgwMyA2OC4xMDExUTc2LjkyOTYgNjguMTAxMSA3Ny4wMzY0IDY4LjE2NjhRNzcuMTQzMSA2OC4yMzI1IDc3LjI0MTcgNjguMzMxUTc3LjM0MDIgNjguNDI5NiA3Ny4zNTY3IDY4LjUyODFRNzcuNDU1MiA2OC42NDMxIDc3LjI1ODEgNjkuMDUzN1E3Ny4xOTI0IDY5LjIwMTYgNzcuMDQ0NiA2OS41ODc2UTc2Ljg5NjggNjkuOTczNSA3Ni43MjQzIDcwLjQ3NDVRNzYuNTUxOCA3MC45NzU1IDc2LjM5NTggNzEuNDZRNzYuMjM5OCA3MS45NDQ1IDc2LjE0MTIgNzIuMjg5NVE3Ni4wMDk4IDcyLjc5ODYgNzUuOTAzIDczLjA3NzlRNzUuNzk2MyA3My4zNTcxIDc1LjcwNTkgNzMuNjExN1E3NS42MTU2IDczLjg2NjMgNzUuNTAwNiA3NC4zMDk4UTc1LjM4NTcgNzQuNTcyNiA3NS4yNjI1IDc0Ljk3NVE3NS4xMzkzIDc1LjM3NzQgNzUuMDQwNyA3NS43NjM0UTc0Ljk0MjIgNzYuMTQ5NCA3NC44OTI5IDc2LjM5NTdRNzQuNzYxNSA3Ni43NTcxIDc0LjY3OTQgNzcuMDM2M1E3NC41OTczIDc3LjMxNTUgNzQuNTE1MSA3Ny4zODEyWiIgZmlsbD0iIzI0NjQ0ZSIgLz48L2c+PC9nPjxnPjxwYXRoIGQ9Ik0xODIuMzU2OSA1MC40MDMzVjU3Ljk2MzlRMTc5LjQxNDEgNTYuNjQ3OSAxNzYuNjE0NyA1NS45NzhRMTczLjgxNTQgNTUuMzA4MSAxNzEuMzI3MSA1NS4zMDgxUTE2OC4wMjU0IDU1LjMwODEgMTY2LjQ0NjMgNTYuMjE3M1ExNjQuODY3MiA1Ny4xMjY1IDE2NC44NjcyIDU5LjA0MDVRMTY0Ljg2NzIgNjAuNDc2MSAxNjUuOTMxOSA2MS4yNzc2UTE2Ni45OTY2IDYyLjA3OTEgMTY5Ljc5NTkgNjIuNjUzM0wxNzMuNzE5NyA2My40NDI5UTE3OS42NzcyIDY0LjYzOTIgMTgyLjE4OTUgNjcuMDc5NlExODQuNzAxNyA2OS41MiAxODQuNzAxNyA3NC4wMTgxUTE4NC43MDE3IDc5LjkyNzcgMTgxLjE5NjUgODIuODEwOFExNzcuNjkxNCA4NS42OTM4IDE3MC40ODk3IDg1LjY5MzhRMTY3LjA5MjMgODUuNjkzOCAxNjMuNjcwOSA4NS4wNDc5UTE2MC4yNDk1IDg0LjQwMTkgMTU2LjgyODEgODMuMTMzOFY3NS4zNTc5UTE2MC4yNDk1IDc3LjE3NjMgMTYzLjQ0MzYgNzguMDk3NFExNjYuNjM3NyA3OS4wMTg2IDE2OS42MDQ1IDc5LjAxODZRMTcyLjYxOTEgNzkuMDE4NiAxNzQuMjIyMiA3OC4wMTM3UTE3NS44MjUyIDc3LjAwODggMTc1LjgyNTIgNzUuMTQyNlExNzUuODI1MiA3My40Njc4IDE3NC43MzY2IDcyLjU1ODZRMTczLjY0NzkgNzEuNjQ5NCAxNzAuMzk0IDcwLjkzMTZMMTY2LjgyOTEgNzAuMTQyMVExNjEuNDY5NyA2OC45OTM3IDE1OC45OTM0IDY2LjQ4MTRRMTU2LjUxNzEgNjMuOTY5MiAxNTYuNTE3MSA1OS43MTA0UTE1Ni41MTcxIDU0LjM3NSAxNTkuOTYyNCA1MS41MDM5UTE2My40MDc3IDQ4LjYzMjggMTY5Ljg2NzcgNDguNjMyOFExNzIuODEwNSA0OC42MzI4IDE3NS45MjA5IDQ5LjA3NTRRMTc5LjAzMTIgNDkuNTE4MSAxODIuMzU2OSA1MC40MDMzWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMjEyLjcwODYgNTkuMDQwNVY2Ni4wMjY5UTIxMC45NjIgNjQuODMwNiAyMDkuMjAzNSA2NC4yNTYzUTIwNy40NDQ5IDYzLjY4MjEgMjA1LjU1NDggNjMuNjgyMVEyMDEuOTY1OSA2My42ODIxIDE5OS45NjgxIDY1Ljc3NTZRMTk3Ljk3MDMgNjcuODY5MSAxOTcuOTcwMyA3MS42MjU1UTE5Ny45NzAzIDc1LjM4MTggMTk5Ljk2ODEgNzcuNDc1M1EyMDEuOTY1OSA3OS41Njg4IDIwNS41NTQ4IDc5LjU2ODhRMjA3LjU2NDYgNzkuNTY4OCAyMDkuMzcwOSA3OC45NzA3UTIxMS4xNzczIDc4LjM3MjYgMjEyLjcwODYgNzcuMjAwMlY4NC4yMTA0UTIxMC42OTg4IDg0Ljk1MjEgMjA4LjYyOTIgODUuMzIzUTIwNi41NTk3IDg1LjY5MzggMjA0LjQ3ODEgODUuNjkzOFExOTcuMjI4NiA4NS42OTM4IDE5My4xMzczIDgxLjk3MzRRMTg5LjA0NiA3OC4yNTI5IDE4OS4wNDYgNzEuNjI1NVExODkuMDQ2IDY0Ljk5OCAxOTMuMTM3MyA2MS4yNzc2UTE5Ny4yMjg2IDU3LjU1NzEgMjA0LjQ3ODEgNTcuNTU3MVEyMDYuNTgzNiA1Ny41NTcxIDIwOC42MjkyIDU3LjkyOFEyMTAuNjc0OSA1OC4yOTg4IDIxMi43MDg2IDU5LjA0MDVaIiBmaWxsPSIjMjQ2NDRlIiAvPjxwYXRoIGQ9Ik0yNDUuNjkyMSA2OC42ODI2Vjg1SDIzNy4wNzg4VjgyLjM0NDJWNzIuNTU4NlEyMzcuMDc4OCA2OS4wNDE1IDIzNi45MjMzIDY3LjcyNTZRMjM2Ljc2NzggNjYuNDA5NyAyMzYuMzg1IDY1Ljc4NzZRMjM1Ljg4MjUgNjQuOTUwMiAyMzUuMDIxMiA2NC40ODM2UTIzNC4xNTk5IDY0LjAxNzEgMjMzLjA1OTMgNjQuMDE3MVEyMzAuMzc5NiA2NC4wMTcxIDIyOC44NDgzIDY2LjA4NjdRMjI3LjMxNzEgNjguMTU2MiAyMjcuMzE3MSA3MS44MTY5Vjg1SDIxOC43NTE3VjQ3Ljc3MTVIMjI3LjMxNzFWNjIuMTI3UTIyOS4yNTUxIDU5Ljc4MjIgMjMxLjQzMjMgNTguNjY5N1EyMzMuNjA5NiA1Ny41NTcxIDIzNi4yNDE0IDU3LjU1NzFRMjQwLjg4MyA1Ny41NTcxIDI0My4yODc1IDYwLjQwNDNRMjQ1LjY5MjEgNjMuMjUxNSAyNDUuNjkyMSA2OC42ODI2WiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMjc3LjEyMDQgNjIuNjUzM1EyNzguNzQ3NCA2MC4xNjUgMjgwLjk4NDQgNTguODYxMVEyODMuMjIxNSA1Ny41NTcxIDI4NS45MDEyIDU3LjU1NzFRMjkwLjUxODggNTcuNTU3MSAyOTIuOTM1NCA2MC40MDQzUTI5NS4zNTE5IDYzLjI1MTUgMjk1LjM1MTkgNjguNjgyNlY4NUgyODYuNzM4NlY3MS4wMjczUTI4Ni43NjI1IDcwLjcxNjMgMjg2Ljc3NDUgNzAuMzgxM1EyODYuNzg2NCA3MC4wNDY0IDI4Ni43ODY0IDY5LjQyNDNRMjg2Ljc4NjQgNjYuNTc3MSAyODUuOTQ5IDY1LjI5NzFRMjg1LjExMTYgNjQuMDE3MSAyODMuMjQ1NCA2NC4wMTcxUTI4MC44MDUgNjQuMDE3MSAyNzkuNDc3MSA2Ni4wMjY5UTI3OC4xNDkyIDY4LjAzNjYgMjc4LjEwMTQgNzEuODQwOFY4NUgyNjkuNDg4MVY3MS4wMjczUTI2OS40ODgxIDY2LjU3NzEgMjY4LjcyMjUgNjUuMjk3MVEyNjcuOTU2OCA2NC4wMTcxIDI2NS45OTQ5IDY0LjAxNzFRMjYzLjUzMDYgNjQuMDE3MSAyNjIuMTkwNyA2Ni4wMzg4UTI2MC44NTA5IDY4LjA2MDUgMjYwLjg1MDkgNzEuODE2OVY4NUgyNTIuMjM3NlY1OC4yMDMxSDI2MC44NTA5VjYyLjEyN1EyNjIuNDMgNTkuODU0IDI2NC40NzU2IDU4LjcwNTZRMjY2LjUyMTMgNTcuNTU3MSAyNjguOTg1NiA1Ny41NTcxUTI3MS43NjEgNTcuNTU3MSAyNzMuODkwNCA1OC44OTdRMjc2LjAxOTggNjAuMjM2OCAyNzcuMTIwNCA2Mi42NTMzWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMzAxLjk5MzEgNTguMjAzMUgzMTAuNTU4NVY4NUgzMDEuOTkzMVpNMzAxLjk5MzEgNDcuNzcxNUgzMTAuNTU4NVY1NC43NTc4SDMwMS45OTMxWiIgZmlsbD0iIzI0NjQ0ZSIgLz48cGF0aCBkPSJNMzQ0LjE4OCA3MS41Mjk4VjczLjk3MDJIMzI0LjE2MjFRMzI0LjQ3MzEgNzYuOTg0OSAzMjYuMzM5NCA3OC40OTIyUTMyOC4yMDU2IDc5Ljk5OTUgMzMxLjU1NTIgNzkuOTk5NVEzMzQuMjU4OCA3OS45OTk1IDMzNy4wOTQgNzkuMTk4UTMzOS45MjkyIDc4LjM5NjUgMzQyLjkxOTkgNzYuNzY5NVY4My4zNzNRMzM5Ljg4MTMgODQuNTIxNSAzMzYuODQyOCA4NS4xMDc3UTMzMy44MDQyIDg1LjY5MzggMzMwLjc2NTYgODUuNjkzOFEzMjMuNDkyMiA4NS42OTM4IDMxOS40NjA3IDgxLjk5NzNRMzE1LjQyOTIgNzguMzAwOCAzMTUuNDI5MiA3MS42MjU1UTMxNS40MjkyIDY1LjA2OTggMzE5LjM4ODkgNjEuMzEzNVEzMjMuMzQ4NiA1Ny41NTcxIDMzMC4yODcxIDU3LjU1NzFRMzM2LjYwMzUgNTcuNTU3MSAzNDAuMzk1OCA2MS4zNjEzUTM0NC4xODggNjUuMTY1NSAzNDQuMTg4IDcxLjUyOThaTTMzNS4zODMzIDY4LjY4MjZRMzM1LjM4MzMgNjYuMjQyMiAzMzMuOTU5NyA2NC43NDY4UTMzMi41MzYxIDYzLjI1MTUgMzMwLjIzOTMgNjMuMjUxNVEzMjcuNzUxIDYzLjI1MTUgMzI2LjE5NTggNjQuNjUxMVEzMjQuNjQwNiA2Ni4wNTA4IDMyNC4yNTc4IDY4LjY4MjZaIiBmaWxsPSIjMjQ2NDRlIiAvPjxwYXRoIGQ9Ik0zNjkuMjI4MSA2NS41MDA1UTM2OC4xMDM2IDY0Ljk3NDEgMzY2Ljk5MTEgNjQuNzIyOVEzNjUuODc4NSA2NC40NzE3IDM2NC43NTQgNjQuNDcxN1EzNjEuNDUyMiA2NC40NzE3IDM1OS42Njk4IDY2LjU4OTFRMzU3Ljg4NzMgNjguNzA2NSAzNTcuODg3MyA3Mi42NTQzVjg1SDM0OS4zMjE5VjU4LjIwMzFIMzU3Ljg4NzNWNjIuNjA1NVEzNTkuNTM4MiA1OS45NzM2IDM2MS42Nzk1IDU4Ljc2NTRRMzYzLjgyMDkgNTcuNTU3MSAzNjYuODExNiA1Ny41NTcxUTM2Ny4yNDIzIDU3LjU1NzEgMzY3Ljc0NDcgNTcuNTkzUTM2OC4yNDcyIDU3LjYyODkgMzY5LjIwNDIgNTcuNzQ4NVoiIGZpbGw9IiMyNDY0NGUiIC8+PHBhdGggZD0iTTM4MC43MDIzIDgxLjEyNFY5NS4xOTI0SDM3Mi4xMzY5VjU4LjIwMzFIMzgwLjcwMjNWNjIuMTI3UTM4Mi40NzI5IDU5Ljc4MjIgMzg0LjYyNjIgNTguNjY5N1EzODYuNzc5NSA1Ny41NTcxIDM4OS41Nzg4IDU3LjU1NzFRMzk0LjUzMTQgNTcuNTU3MSAzOTcuNzEzNiA2MS40OTI5UTQwMC44OTU3IDY1LjQyODcgNDAwLjg5NTcgNzEuNjI1NVE0MDAuODk1NyA3Ny44MjIzIDM5Ny43MTM2IDgxLjc1ODFRMzk0LjUzMTQgODUuNjkzOCAzODkuNTc4OCA4NS42OTM4UTM4Ni43Nzk1IDg1LjY5MzggMzg0LjYyNjIgODQuNTgxM1EzODIuNDcyOSA4My40Njg4IDM4MC43MDIzIDgxLjEyNFpNMzg2LjM5NjcgNjMuNzc3OFEzODMuNjQ1MiA2My43Nzc4IDM4Mi4xNzM4IDY1Ljc5OTZRMzgwLjcwMjMgNjcuODIxMyAzODAuNzAyMyA3MS42MjU1UTM4MC43MDIzIDc1LjQyOTcgMzgyLjE3MzggNzcuNDUxNFEzODMuNjQ1MiA3OS40NzMxIDM4Ni4zOTY3IDc5LjQ3MzFRMzg5LjE0ODEgNzkuNDczMSAzOTAuNTk1NyA3Ny40NjM0UTM5Mi4wNDMyIDc1LjQ1MzYgMzkyLjA0MzIgNzEuNjI1NVEzOTIuMDQzMiA2Ny43OTc0IDM5MC41OTU3IDY1Ljc4NzZRMzg5LjE0ODEgNjMuNzc3OCAzODYuMzk2NyA2My43Nzc4WiIgZmlsbD0iIzIzMzUyYyIgLz48cGF0aCBkPSJNNDE3Ljg3MjkgNzIuOTQxNFE0MTUuMTkzMiA3Mi45NDE0IDQxMy44NDE0IDczLjg1MDZRNDEyLjQ4OTYgNzQuNzU5OCA0MTIuNDg5NiA3Ni41MzAzUTQxMi40ODk2IDc4LjE1NzIgNDEzLjU3ODIgNzkuMDc4NFE0MTQuNjY2OCA3OS45OTk1IDQxNi42MDQ4IDc5Ljk5OTVRNDE5LjAyMTMgNzkuOTk5NSA0MjAuNjcyMiA3OC4yNjQ5UTQyMi4zMjMgNzYuNTMwMyA0MjIuMzIzIDczLjkyMjRWNzIuOTQxNFpNNDMwLjk2MDMgNjkuNzExNFY4NUg0MjIuMzIzVjgxLjAyODNRNDIwLjYwMDQgODMuNDY4OCA0MTguNDQ3MSA4NC41ODEzUTQxNi4yOTM3IDg1LjY5MzggNDEzLjIwNzMgODUuNjkzOFE0MDkuMDQ0MiA4NS42OTM4IDQwNi40NDgzIDgzLjI2NTRRNDAzLjg1MjMgODAuODM2OSA0MDMuODUyMyA3Ni45NjA5UTQwMy44NTIzIDcyLjI0NzYgNDA3LjA5NDMgNzAuMDQ2NFE0MTAuMzM2MiA2Ny44NDUyIDQxNy4yNzQ3IDY3Ljg0NTJINDIyLjMyM1Y2Ny4xNzUzUTQyMi4zMjMgNjUuMTQxNiA0MjAuNzIgNjQuMTk2NVE0MTkuMTE3IDYzLjI1MTUgNDE1LjcxOTUgNjMuMjUxNVE0MTIuOTY4MSA2My4yNTE1IDQxMC41OTk0IDYzLjgwMThRNDA4LjIzMDggNjQuMzUyMSA0MDYuMTk3MSA2NS40NTI2VjU4LjkyMDlRNDA4Ljk0ODUgNTguMjUxIDQxMS43MjM5IDU3LjkwNDFRNDE0LjQ5OTMgNTcuNTU3MSA0MTcuMjc0NyA1Ny41NTcxUTQyNC41MjQyIDU3LjU1NzEgNDI3Ljc0MjIgNjAuNDE2M1E0MzAuOTYwMyA2My4yNzU0IDQzMC45NjAzIDY5LjcxMTRaIiBmaWxsPSIjMjMzNTJjIiAvPjxwYXRoIGQ9Ik00NDYuMTQzIDgxLjEyNFY5NS4xOTI0SDQzNy41Nzc1VjU4LjIwMzFINDQ2LjE0M1Y2Mi4xMjdRNDQ3LjkxMzUgNTkuNzgyMiA0NTAuMDY2OCA1OC42Njk3UTQ1Mi4yMjAxIDU3LjU1NzEgNDU1LjAxOTQgNTcuNTU3MVE0NTkuOTcyMSA1Ny41NTcxIDQ2My4xNTQyIDYxLjQ5MjlRNDY2LjMzNjMgNjUuNDI4NyA0NjYuMzM2MyA3MS42MjU1UTQ2Ni4zMzYzIDc3LjgyMjMgNDYzLjE1NDIgODEuNzU4MVE0NTkuOTcyMSA4NS42OTM4IDQ1NS4wMTk0IDg1LjY5MzhRNDUyLjIyMDEgODUuNjkzOCA0NTAuMDY2OCA4NC41ODEzUTQ0Ny45MTM1IDgzLjQ2ODggNDQ2LjE0MyA4MS4xMjRaTTQ1MS44MzczIDYzLjc3NzhRNDQ5LjA4NTggNjMuNzc3OCA0NDcuNjE0NCA2NS43OTk2UTQ0Ni4xNDMgNjcuODIxMyA0NDYuMTQzIDcxLjYyNTVRNDQ2LjE0MyA3NS40Mjk3IDQ0Ny42MTQ0IDc3LjQ1MTRRNDQ5LjA4NTggNzkuNDczMSA0NTEuODM3MyA3OS40NzMxUTQ1NC41ODg4IDc5LjQ3MzEgNDU2LjAzNjMgNzcuNDYzNFE0NTcuNDgzOCA3NS40NTM2IDQ1Ny40ODM4IDcxLjYyNTVRNDU3LjQ4MzggNjcuNzk3NCA0NTYuMDM2MyA2NS43ODc2UTQ1NC41ODg4IDYzLjc3NzggNDUxLjgzNzMgNjMuNzc3OFoiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTQ3MS4zMDI3IDU4LjIwMzFINDc5Ljg2ODJWODVINDcxLjMwMjdaTTQ3MS4zMDI3IDQ3Ljc3MTVINDc5Ljg2ODJWNTQuNzU3OEg0NzEuMzAyN1oiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTUxMy40OTc3IDcxLjUyOThWNzMuOTcwMkg0OTMuNDcxOFE0OTMuNzgyOCA3Ni45ODQ5IDQ5NS42NDkgNzguNDkyMlE0OTcuNTE1MiA3OS45OTk1IDUwMC44NjQ4IDc5Ljk5OTVRNTAzLjU2ODUgNzkuOTk5NSA1MDYuNDAzNyA3OS4xOThRNTA5LjIzODkgNzguMzk2NSA1MTIuMjI5NiA3Ni43Njk1VjgzLjM3M1E1MDkuMTkxIDg0LjUyMTUgNTA2LjE1MjQgODUuMTA3N1E1MDMuMTEzOSA4NS42OTM4IDUwMC4wNzUzIDg1LjY5MzhRNDkyLjgwMTkgODUuNjkzOCA0ODguNzcwNCA4MS45OTczUTQ4NC43Mzg5IDc4LjMwMDggNDg0LjczODkgNzEuNjI1NVE0ODQuNzM4OSA2NS4wNjk4IDQ4OC42OTg2IDYxLjMxMzVRNDkyLjY1ODMgNTcuNTU3MSA0OTkuNTk2OCA1Ny41NTcxUTUwNS45MTMyIDU3LjU1NzEgNTA5LjcwNTQgNjEuMzYxM1E1MTMuNDk3NyA2NS4xNjU1IDUxMy40OTc3IDcxLjUyOThaTTUwNC42OTMgNjguNjgyNlE1MDQuNjkzIDY2LjI0MjIgNTAzLjI2OTQgNjQuNzQ2OFE1MDEuODQ1OCA2My4yNTE1IDQ5OS41NDg5IDYzLjI1MTVRNDk3LjA2MDYgNjMuMjUxNSA0OTUuNTA1NSA2NC42NTExUTQ5My45NTAzIDY2LjA1MDggNDkzLjU2NzUgNjguNjgyNloiIGZpbGw9IiMyMzM1MmMiIC8+PHBhdGggZD0iTTUzOC41Mzc4IDY1LjUwMDVRNTM3LjQxMzMgNjQuOTc0MSA1MzYuMzAwNyA2NC43MjI5UTUzNS4xODgyIDY0LjQ3MTcgNTM0LjA2MzcgNjQuNDcxN1E1MzAuNzYxOSA2NC40NzE3IDUyOC45Nzk0IDY2LjU4OTFRNTI3LjE5NyA2OC43MDY1IDUyNy4xOTcgNzIuNjU0M1Y4NUg1MTguNjMxNVY1OC4yMDMxSDUyNy4xOTdWNjIuNjA1NVE1MjguODQ3OSA1OS45NzM2IDUzMC45ODkyIDU4Ljc2NTRRNTMzLjEzMDYgNTcuNTU3MSA1MzYuMTIxMyA1Ny41NTcxUTUzNi41NTIgNTcuNTU3MSA1MzcuMDU0NCA1Ny41OTNRNTM3LjU1NjggNTcuNjI4OSA1MzguNTEzOSA1Ny43NDg1WiIgZmlsbD0iIzIzMzUyYyIgLz48L2c+PC9zdmc+Cg==" alt="Schmierpapier" width="600" height="136">
         </a>
         <span class="version">
-          v 0.8.0
+          v 0.8.1
         </span>
       </div>
       <div class="toolbar-groups" id="toolbarGroups">
@@ -3037,6 +3067,11 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
               ▾
             </button>
           </span>
+          <button id="symbolSearchOpen" type="button" title="Symbolsuche (F2)" aria-label="Symbolsuche" aria-haspopup="dialog">
+            <svg width="26" height="23" viewBox="0 0 26 23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="10" cy="9" r="6.8"/><path d="m15 14 6 6M6.5 9h7M10 5.5v7"/>
+            </svg>
+          </button>
         </div>
       </div>
       <span class="palette-label" id="toolHint" hidden>
@@ -3223,12 +3258,22 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
     </dialog>
     <dialog id="releaseDialog" aria-labelledby="releaseTitle"><h2 id="releaseTitle">Neuerungen seit deinem gespeicherten Stand</h2><p id="releaseOrigin"></p><div id="releaseContent"></div><div class="dialog-actions"><button id="releaseClose">Weiterarbeiten</button></div></dialog>
     <dialog id="storageConsentDialog" aria-labelledby="storageConsentTitle"><h2 id="storageConsentTitle">Im Browser speichern?</h2><p>Nur mit deiner Zustimmung speichern wir Dokumente und Einstellungen (Sprache, Seitenansicht, Zoom, Schrift und Haltezeit) lokal in diesem Browser. Auch deine Zustimmung wird dort gemerkt. Es werden keine Cookies gesetzt und keine Daten von der Anwendung an einen Server gesendet.</p><p>Ohne Zustimmung bleibt alles nur bis zum Schließen der Seite im Arbeitsspeicher. Vorhandene Browserdaten dieser Anwendung werden gelöscht. Eine Ablehnung wird nicht gespeichert; beim nächsten Start fragen wir erneut.</p><p>Du kannst weiterhin selbst .schmier- oder PDF-Dateien herunterladen. Über den Speicher-Button im Kopf lässt sich die Entscheidung jederzeit ändern.</p><div class="storage-consent-actions"><button id="storageDecline">Nicht speichern</button><button id="storageAccept" class="primary">Zustimmen</button></div></dialog>
+    <dialog id="symbolSearchDialog" aria-labelledby="symbolSearchTitle">
+      <div class="symbol-search-heading">
+        <h2 id="symbolSearchTitle">Symbolsuche</h2>
+        <button id="symbolSearchClose" type="button" title="Symbolsuche schließen" aria-label="Symbolsuche schließen">✕</button>
+      </div>
+      <label for="symbolSearchInput">Symbol oder Name</label>
+      <input id="symbolSearchInput" type="search" role="combobox" aria-controls="symbolSearchResults" aria-autocomplete="list" aria-expanded="true" placeholder="z. B. pi, Pi, ungleich …" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="symbolSearchResults" role="listbox" aria-label="Gefundene Symbole"></div>
+      <p id="symbolSearchEmpty" role="status" hidden>Keine passenden Symbole.</p>
+    </dialog>
     <dialog id="helpDialog" aria-labelledby="helpTitle">
       <div class="help-shell">
         <div class="help-head">
           <div>
             <h2 id="helpTitle">Schmierpapier · Hilfe</h2>
-            <p>Alle Werkzeuge und Tastenkürzel · v 0.8.0</p>
+            <p>Alle Werkzeuge und Tastenkürzel · v 0.8.1</p>
           </div>
           <button id="helpClose" title="Hilfe schließen (Esc)" aria-label="Hilfe schließen">✕</button>
         </div>
@@ -3264,6 +3309,29 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
 // Deutsch: interface, help, tutorial and storage-consent texts.
 const LOCALE_DE = {
   "ui": {
+    "Symbolsuche": "Symbolsuche",
+    "Symbolsuche (F2)": "Symbolsuche (F2)",
+    "Symbolsuche schließen": "Symbolsuche schließen",
+    "Symbol oder Name": "Symbol oder Name",
+    "z. B. pi, Pi, ungleich …": "z. B. pi, Pi, ungleich …",
+    "Gefundene Symbole": "Gefundene Symbole",
+    "Keine passenden Symbole.": "Keine passenden Symbole.",
+    "Gleich": "Gleich",
+    "Ungleich": "Ungleich",
+    "Kleiner als": "Kleiner als",
+    "Größer als": "Größer als",
+    "Kleiner oder gleich": "Kleiner oder gleich",
+    "Größer oder gleich": "Größer oder gleich",
+    "Ungefähr gleich": "Ungefähr gleich",
+    "Identisch": "Identisch",
+    "Proportional zu": "Proportional zu",
+    "Plus": "Plus",
+    "Minus": "Minus",
+    "Quadratwurzel": "Quadratwurzel",
+    "Integral": "Integral",
+    "Summenzeichen": "Summenzeichen",
+    "Produktzeichen": "Produktzeichen",
+    "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.": "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.",
     "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.",
     "Funktionsschablone": "Funktionsschablone",
     "Funktionsschablone (Y halten)": "Funktionsschablone (Y halten)",
@@ -3402,7 +3470,7 @@ const LOCALE_DE = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Hilfe",
-    "Alle Werkzeuge und Tastenkürzel · v 0.8.0": "Alle Werkzeuge und Tastenkürzel · v 0.8.0",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.1": "Alle Werkzeuge und Tastenkürzel · v 0.8.1",
     "Hilfe schließen (Esc)": "Hilfe schließen (Esc)",
     "Hilfe schließen": "Hilfe schließen",
     "Hilfe durchsuchen": "Hilfe durchsuchen",
@@ -4227,6 +4295,7 @@ const LOCALE_DE = {
     }
   ],
   "helpAdditions": [
+    {"title": "Symbolsuche", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Die Lupe in der Symbolleiste oder F2 öffnet die Suche. Gib einen Namen oder das Zeichen selbst ein. Wähle aus mehreren Treffern mit Hoch/Runter und Enter oder per Klick. Bei genau einem Treffer fügt Enter ihn sofort ein. Esc schließt die Suche. F2 lässt sich in den Einstellungen neu belegen.</p><p>Griechische Namen reagieren auf den Anfangsbuchstaben: pi ergibt π, Pi und PI ergeben Π. Auch pi-klein und Pi-gross funktionieren. Bei anderen Symbolen ist die Großschreibung egal.</p>"},
     {"title": "Funktionsschablone", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Eine Einheit entspricht 10 mm (zwei Schreibkästchen). Ziehe mit der Maus einen der vier Punkte auf eine Rasterkreuzung. Die Parabelspitze oder der Nullpunkt von Sinus, Kosinus oder Tangens wird zur Drehachse. Der obere Griff dreht und rastet nahe Vielfachen von 45 Grad ein. Shift erlaubt freie Drehung. Mit gedrückter rechter Maustaste an der Außenparabel oder in einer der drei inneren Kurven entlangfahren.</p><p>Y halten startet die Tastaturbedienung. Pfeile verschieben den Drehpunkt, Tab wechselt die Kurve und ihren Drehpunkt. Enter oder die Werkzeugtaste bestätigt. In der Drehphase schaltet Leertaste zwischen 45-Grad-Rastung und 1-Grad-Schritten um. Dann Anfang und Ende mit Links/Rechts wählen und jeweils bestätigen. Esc verwirft den begonnenen Abschnitt oder schließt die Schablone. Halte Y erneut, um sie direkt auszublenden. Zeichnungen bleiben zusammenhängende Bleistiftstriche für Radierer, Rückgängig, Datei und PDF.</p>"},
     {
       "title": "Geodreieck und dünne Bleistiftlinien",
@@ -4486,6 +4555,29 @@ LOCALE_DE.dynamicPatterns = [];
 // English: interface, help, tutorial and storage-consent texts.
 const LOCALE_EN = {
   "ui": {
+    "Symbolsuche": "Symbol search",
+    "Symbolsuche (F2)": "Symbol search (F2)",
+    "Symbolsuche schließen": "Close symbol search",
+    "Symbol oder Name": "Symbol or name",
+    "z. B. pi, Pi, ungleich …": "e.g. pi, Pi, not equal …",
+    "Gefundene Symbole": "Matching symbols",
+    "Keine passenden Symbole.": "No matching symbols.",
+    "Gleich": "Equal",
+    "Ungleich": "Not equal",
+    "Kleiner als": "Less than",
+    "Größer als": "Greater than",
+    "Kleiner oder gleich": "Less than or equal to",
+    "Größer oder gleich": "Greater than or equal to",
+    "Ungefähr gleich": "Approximately equal",
+    "Identisch": "Identical",
+    "Proportional zu": "Proportional to",
+    "Plus": "Plus",
+    "Minus": "Minus",
+    "Quadratwurzel": "Square root",
+    "Integral": "Integral",
+    "Summenzeichen": "Summation sign",
+    "Produktzeichen": "Product sign",
+    "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.": "Search for mathematical symbols with the button or F2 and insert them into the active cell.",
     "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "When labelling number lines, use arrow keys to move between fields. Enter revisits skipped fields.",
     "Funktionsschablone": "Function template",
     "Funktionsschablone (Y halten)": "Function template (hold Y)",
@@ -4624,7 +4716,7 @@ const LOCALE_EN = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "A4 · 5 mm grid · 1 character per cell",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "A4 · Millimetre paper · Drawing: 1 mm · Writing: 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Help",
-    "Alle Werkzeuge und Tastenkürzel · v 0.8.0": "All tools and keyboard shortcuts · v 0.8.0",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.1": "All tools and keyboard shortcuts · v 0.8.1",
     "Hilfe schließen (Esc)": "Close help (Esc)",
     "Hilfe schließen": "Close help",
     "Hilfe durchsuchen": "Search help",
@@ -5469,6 +5561,7 @@ const LOCALE_EN = {
     }
   ],
   "helpAdditions": [
+    {"title": "Symbol search", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Use the magnifying glass in the symbol toolbar or press F2. Search by name or by symbol. Use Up/Down and Enter to select a result, or click it. With one result, Enter inserts it immediately. Escape closes the search. F2 can be reassigned in settings.</p><p>Greek names use the case of the first letter. pi finds π, and Pi or PI finds Π. You can also search for pi lowercase or Pi uppercase. Other symbols are matched without regard to case.</p>"},
     {"title": "Function template", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>One unit is 10 mm (two writing squares). Drag one of the four pivots to a grid intersection. Rotate around the vertex of the parabola or the origin of sine, cosine or tangent. The top handle snaps near multiples of 45 degrees. Hold Shift for free rotation. Right-drag along the outer parabola or one of the three inner curves.</p><p>Hold Y for keyboard operation. Use arrows to move the pivot, Tab to select a curve and pivot, and Enter or the tool key to confirm. While rotating, Space switches between 45-degree snapping and 1-degree steps. Then choose the start and end with Left/Right and confirm each. Escape cancels the pending segment or closes the template. Hold Y again to hide it directly. The result is a continuous pencil stroke that can be erased, undone, saved and exported to PDF.</p>"},
     {
       "title": "Fullscreen",
@@ -5729,6 +5822,29 @@ LOCALE_EN.dynamicPatterns = [
 // Français: interface, help, tutorial and storage-consent texts.
 const LOCALE_FR = {
   "ui": {
+    "Symbolsuche": "Recherche de symboles",
+    "Symbolsuche (F2)": "Recherche de symboles (F2)",
+    "Symbolsuche schließen": "Fermer la recherche de symboles",
+    "Symbol oder Name": "Symbole ou nom",
+    "z. B. pi, Pi, ungleich …": "p. ex. pi, Pi, différent …",
+    "Gefundene Symbole": "Symboles trouvés",
+    "Keine passenden Symbole.": "Aucun symbole correspondant.",
+    "Gleich": "Égal",
+    "Ungleich": "Différent",
+    "Kleiner als": "Inférieur à",
+    "Größer als": "Supérieur à",
+    "Kleiner oder gleich": "Inférieur ou égal",
+    "Größer oder gleich": "Supérieur ou égal",
+    "Ungefähr gleich": "Approximativement égal",
+    "Identisch": "Identique",
+    "Proportional zu": "Proportionnel à",
+    "Plus": "Plus",
+    "Minus": "Moins",
+    "Quadratwurzel": "Racine carrée",
+    "Integral": "Intégrale",
+    "Summenzeichen": "Symbole de sommation",
+    "Produktzeichen": "Symbole de produit",
+    "Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.": "Rechercher des symboles mathématiques avec le bouton ou F2 et les insérer dans la case active.",
     "Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.": "Lors de la graduation des axes, les flèches changent de champ et Entrée revient aux champs sautés.",
     "Funktionsschablone": "Gabarit de fonctions",
     "Funktionsschablone (Y halten)": "Gabarit de fonctions (maintenir Y)",
@@ -5867,7 +5983,7 @@ const LOCALE_FR = {
     "DIN A4 · 5 mm kariert · 1 Zeichen pro Kästchen": "A4 · Quadrillage 5 mm · 1 caractère par case",
     "DIN A4 · Millimeterpapier · Zeichnen: 1 mm · Schrift: 5 mm": "A4 · Papier millimétré · Dessin : 1 mm · Écriture : 5 mm",
     "Schmierpapier · Hilfe": "Schmierpapier · Aide",
-    "Alle Werkzeuge und Tastenkürzel · v 0.8.0": "Tous les outils et raccourcis · v 0.8.0",
+    "Alle Werkzeuge und Tastenkürzel · v 0.8.1": "Tous les outils et raccourcis · v 0.8.1",
     "Hilfe schließen (Esc)": "Fermer l’aide (Échap)",
     "Hilfe schließen": "Fermer l’aide",
     "Hilfe durchsuchen": "Rechercher dans l’aide",
@@ -6712,6 +6828,7 @@ const LOCALE_FR = {
     }
   ],
   "helpAdditions": [
+    {"title": "Recherche de symboles", "keywords": "F2 pi Pi griechisch Greek grec search symbole Symbolsuche", "html": "<p>Ouvrez la recherche avec la loupe ou F2. Saisissez un nom ou un symbole. Choisissez avec Haut/Bas puis Entrée, ou cliquez sur un résultat. Lorsqu’il n’y a qu’un résultat, Entrée l’insère directement. Échap ferme la recherche. F2 est configurable dans les réglages.</p><p>Pour les noms grecs, la première lettre détermine la casse. pi trouve π, Pi et PI trouvent Π. Les recherches pi minuscule et Pi majuscule fonctionnent aussi. La casse est ignorée pour les autres symboles.</p>"},
     {"title": "Gabarit de fonctions", "keywords": "Y parabola parabel parabole sin cos tan template schablone gabarit", "html": "<p>Une unité correspond à 10 mm (deux carreaux). Faites glisser un des quatre pivots sur une intersection. Tournez autour du sommet de la parabole ou de l’origine du sinus, du cosinus ou de la tangente. La poignée supérieure s’enclenche près des multiples de 45 degrés. Maintenez Maj pour tourner librement. Tracez la parabole extérieure ou une courbe intérieure avec le bouton droit enfoncé.</p><p>Maintenez Y pour utiliser le clavier. Les flèches déplacent le pivot et Tab change de courbe et de pivot. Entrée ou la touche de l’outil confirme. Pendant la rotation, Espace alterne entre les crans de 45 degrés et les pas de 1 degré. Choisissez ensuite le début et la fin avec Gauche/Droite et confirmez chaque point. Échap annule le segment en cours ou ferme le gabarit. Maintenez Y à nouveau pour le masquer directement. Le trait continu peut être gommé, annulé, enregistré et exporté en PDF.</p>"},
     {
       "title": "Plein écran",
@@ -7203,6 +7320,7 @@ for (const [id, label, key, target, mods = CTRL] of [
   ['print','Drucken','p','#print']
 ]) defineShortcut(id,label,key,{ code:'Key'+key.toUpperCase(),mods,aliases:[((mods & ~CTRL)|META)+':'+key],target,global:true });
 defineShortcut('help','Hilfe','F1',{target:'#helpOpen',global:true});
+defineShortcut('symbolSearch','Symbolsuche','F2',{target:'#symbolSearchOpen',global:true});
 defineShortcut('fullscreen','Vollbild','F11',{target:'#fullscreen',global:true});
 defineShortcut('powers','Hochstellen ein-/ausschalten','Shift',{code:'ShiftLeft',hold:true,target:'#powerMode'});
 defineShortcut('carries','Tiefstellen ein-/ausschalten','Control',{code:'ControlLeft',hold:true,target:'#carryMode'});
@@ -7249,13 +7367,17 @@ function normaliseShortcuts(value) {
     const candidate = value?.[definition.id];
     if (validShortcut(candidate) && candidate !== definition.binding) bindings[definition.id] = candidate;
   }
-  // Keep old custom layouts when the new template's default is already assigned.
-  if (!bindings.template && shortcutConflicts(bindings).has('template')) {
-    const used = new Set(shortcutDefinitions.filter(definition => definition.id !== 'template')
+  // Opening an older keyboard layout keeps its custom bindings when a new default collides.
+  const newerDefaults = [
+    ['template', ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']],
+    ['symbolSearch', ['0:F3', '0:F4', '0:F6', '0:F7', '0:F8', '0:F9', '0:F10']]
+  ];
+  for (const [id, alternatives] of newerDefaults) {
+    if (bindings[id] || !shortcutConflicts(bindings).has(id)) continue;
+    const used = new Set(shortcutDefinitions.filter(definition => definition.id !== id)
       .flatMap(definition => shortcutTriggers(definition, bindings)));
-    bindings.template = ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']
-      .find(trigger => !used.has(trigger));
-    if (!bindings.template) delete bindings.template;
+    const available = alternatives.find(trigger => !used.has(trigger));
+    if (available) bindings[id] = available;
   }
   return shortcutConflicts(bindings).size ? {} : bindings;
 }
@@ -7465,7 +7587,7 @@ window.addEventListener('keydown',event=>{
     }
   }
   translateShortcutEvent(event, code);
-  confirmActiveKeyboardTool(event,fresh);
+  if (!handleSymbolSearchKey(event)) confirmActiveKeyboardTool(event,fresh);
 },true);
 window.addEventListener('keyup',event=>{
   const code=inputKeyCode(event);physicalInputKeys.delete(code);
@@ -9588,8 +9710,9 @@ function status(s) {
 }
 
 // Source: src/js/release-notes.js [part-01]
-const APP_VERSION = '0.8.0';
+const APP_VERSION = '0.8.1';
 const RELEASE_NOTES = [
+  { version: '0.8.1', items: ["Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen."] },
   { version: '0.8.0', items: ["Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.", "Funktionsschablone für Parabel, Sinus, Kosinus und Tangens mit Maus- und Tastaturbedienung."] },
   { version: '0.7.5', items: ["Komma und Punkt werden an doppelhohen Zeichen größer und unten rechts angezeigt."] },
   { version: '0.7.0', items: ["Beim Einfügen eines Bruchs stehen Zähler und Nenner rechtsbündig untereinander.", "Unter „Einstellungen → Tasten neu belegen“ kannst du die Tastenkürzel anpassen.", "Return und Nummernblock-Enter können beide ein Gleichzeichen schreiben. Doppelte Belegungen werden vor dem Speichern markiert."] },
@@ -16330,6 +16453,170 @@ function initialiseToolbarLayout() {
     attributeFilter: ['aria-label', 'hidden']
   });
 }
+
+// Source: src/js/symbol-search.js [part-01]
+const searchOperators = [
+  ['=', 'Gleich'], ['≠', 'Ungleich'], ['<', 'Kleiner als'], ['>', 'Größer als'],
+  ['≤', 'Kleiner oder gleich'], ['≥', 'Größer oder gleich'], ['≈', 'Ungefähr gleich'],
+  ['≡', 'Identisch'], ['∝', 'Proportional zu'],
+  ['+', 'Plus'], ['−', 'Minus', '-'], ['·', 'Malpunkt', '* × multiplikation multiplication'],
+  ['√', 'Quadratwurzel', 'wurzel root racine'], ['∫', 'Integral'],
+  ['∑', 'Summenzeichen', 'summe sum sigma somme'], ['∏', 'Produktzeichen', 'produkt product produit']
+];
+let symbolSearchMatches = [];
+let symbolSearchIndex = -1;
+
+function symbolSearchFold(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ß', 'ss');
+}
+
+function symbolSearchCatalog() {
+  const greek = greekChoices.map(([symbol, name]) => ({
+    symbol, label: tr(name).split(' · ')[1], key: name.split(' · ')[1].split(' ')[0],
+    suffix: name.endsWith('am Wortende'), greek: true
+  }));
+  const operators = searchOperators.map(([symbol, name, aliases]) => ({
+    symbol, label: tr(name), name, aliases
+  }));
+  const buttons = [...document.querySelectorAll('#miscMenu [data-symbol], #setsMenu [data-symbol], #logicMenu [data-symbol], #bracketOpenMenu [data-symbol]:not([data-size]), #bracketCloseMenu [data-symbol]:not([data-size])')];
+  const existing = new Set(operators.map(entry => entry.symbol));
+  const palette = buttons.filter(button => {
+    if (existing.has(button.dataset.symbol)) return false;
+    existing.add(button.dataset.symbol);
+    return true;
+  }).map(button => ({
+    symbol: button.dataset.symbol, label: button.title,
+    name: localeSources.get(button)?.title?.source
+  }));
+  return [...greek, ...operators, ...palette];
+}
+
+function findSymbols(catalog, input) {
+  const raw = input.trim();
+  if (!raw) return catalog;
+  const exactSymbol = catalog.filter(entry => entry.symbol === raw);
+  if (exactSymbol.length) return exactSymbol;
+  const query = symbolSearchFold(raw);
+  const greekQuery = raw.match(/^(\p{L}+)(?:[\s-]+(\p{L}+))?$/u);
+  if (greekQuery) {
+    const [, name, suffix] = greekQuery;
+    const variant = symbolSearchFold(suffix || '');
+    const lower = ['klein', 'lowercase', 'minuscule', 'small'].includes(variant);
+    const upper = ['gross', 'uppercase', 'majuscule', 'capital'].includes(variant);
+    const wantUpper = upper || !lower && /^\p{Lu}/u.test(name);
+    if (!suffix || lower || upper) {
+      const greek = catalog.filter(entry => entry.greek && !entry.suffix &&
+        [entry.key, entry.label.split(' ')[0]].some(key => symbolSearchFold(key) === symbolSearchFold(name)) &&
+        wantUpper === (entry.symbol === entry.symbol.toUpperCase()));
+      if (greek.length) return greek;
+    }
+  }
+  const terms = query.split(/\s+/);
+  return catalog.filter(entry => {
+    const searchable = symbolSearchFold([entry.symbol, entry.label, entry.name, entry.key, entry.aliases].join(' '));
+    return terms.every(term => searchable.includes(term));
+  });
+}
+
+function updateSymbolSearch() {
+  const list = $('symbolSearchResults');
+  symbolSearchMatches = findSymbols(symbolSearchCatalog(), $('symbolSearchInput').value);
+  symbolSearchIndex = -1;
+  $('symbolSearchInput').removeAttribute('aria-activedescendant');
+  $('symbolSearchEmpty').hidden = symbolSearchMatches.length > 0;
+  list.replaceChildren(...symbolSearchMatches.map((entry, index) => {
+    const option = document.createElement('div');
+    option.className = 'symbol-search-option';
+    option.id = 'symbol-search-option-' + index;
+    option.dataset.index = index;
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
+    const glyph = document.createElement('span');
+    glyph.className = 'symbol-search-glyph';
+    glyph.textContent = entry.symbol;
+    option.append(glyph, document.createTextNode(entry.label));
+    return option;
+  }));
+  list.scrollTop = 0;
+}
+
+function moveSymbolSearch(step) {
+  if (!symbolSearchMatches.length) return;
+  const options = $('symbolSearchResults').children;
+  options[symbolSearchIndex]?.setAttribute('aria-selected', 'false');
+  if (symbolSearchIndex < 0) symbolSearchIndex = step > 0 ? 0 : options.length - 1;
+  else symbolSearchIndex = (symbolSearchIndex + step + options.length) % options.length;
+  const option = options[symbolSearchIndex];
+  option.setAttribute('aria-selected', 'true');
+  $('symbolSearchInput').setAttribute('aria-activedescendant', option.id);
+  option.scrollIntoView({ block: 'nearest' });
+}
+
+function closeSymbolSearch() {
+  $('symbolSearchDialog').close();
+  select(pos);
+}
+
+function chooseSearchSymbol(index) {
+  const entry = symbolSearchMatches[index];
+  if (!entry || !$('symbolSearchDialog').open) return;
+  closeSymbolSearch();
+  if (entry.greek) insertGreek(entry.symbol);
+  else if (relationSymbols.includes(entry.symbol)) insertRelation(entry.symbol);
+  else insertMathSymbol(entry.symbol);
+}
+
+function openSymbolSearch() {
+  if (tutorial || document.querySelector('dialog[open]')) return;
+  closeExtraMenu();
+  closeRelationMenu();
+  closeGreekMenu();
+  clearPendingInputShortcuts();
+  const field = $('symbolSearchInput');
+  field.value = '';
+  updateSymbolSearch();
+  $('symbolSearchDialog').showModal();
+  field.focus();
+}
+
+function handleSymbolSearchKey(event) {
+  if (event.isComposing) return false;
+  const dialog = $('symbolSearchDialog');
+  if (dialog.open) {
+    const fromInput = event.target === $('symbolSearchInput');
+    if (event.key !== 'Escape' && (!fromInput || !['ArrowUp', 'ArrowDown', 'Enter'].includes(event.key))) return false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (event.key === 'Escape') {
+      swallowedInputKeys.add(inputKeyCode(event));
+      closeSymbolSearch();
+    } else if (event.key !== 'Enter') {
+      moveSymbolSearch(event.key === 'ArrowDown' ? 1 : -1);
+    } else if (!event.repeat) {
+      swallowedInputKeys.add(inputKeyCode(event));
+      chooseSearchSymbol(symbolSearchMatches.length === 1 ? 0 : symbolSearchIndex);
+    }
+    return true;
+  }
+  if (event.key !== 'F2' || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey ||
+      editableDialogField(event.target) || tutorial || document.querySelector('dialog[open]')) return false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (!event.repeat) openSymbolSearch();
+  return true;
+}
+
+$('symbolSearchOpen').onclick = openSymbolSearch;
+$('symbolSearchClose').onclick = closeSymbolSearch;
+$('symbolSearchDialog').addEventListener('cancel', event => {
+  event.preventDefault();
+  closeSymbolSearch();
+});
+$('symbolSearchInput').addEventListener('input', updateSymbolSearch);
+$('symbolSearchResults').addEventListener('click', event => {
+  const option = event.target.closest('[role="option"]');
+  if (option) chooseSearchSymbol(Number(option.dataset.index));
+});
 
 // Source: src/js/bootstrap.js [part-01]
 /*

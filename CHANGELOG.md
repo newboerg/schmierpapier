@@ -2,6 +2,10 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.8.1
+
+- Mathematische Symbole per Button oder F2 suchen und direkt ins Kästchen einfügen.
+
 ## v0.8.0
 
 - Beim Beschriften von Zahlenstrahlen wechseln Pfeiltasten zwischen den Feldern. Enter holt übersprungene Felder nach.
