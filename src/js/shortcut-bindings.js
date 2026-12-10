@@ -55,6 +55,7 @@ for (const [id, label, key, target, mods = CTRL] of [
 ]) defineShortcut(id,label,key,{ code:'Key'+key.toUpperCase(),mods,aliases:[((mods & ~CTRL)|META)+':'+key],target,global:true });
 defineShortcut('help','Hilfe','F1',{target:'#helpOpen',global:true});
 defineShortcut('symbolSearch','Symbolsuche','F2',{target:'#symbolSearchOpen',global:true});
+defineShortcut('copyImage','Bereich als Bild kopieren','F4',{target:'#copyImage'});
 defineShortcut('fullscreen','Vollbild','F11',{target:'#fullscreen',global:true});
 defineShortcut('powers','Hochstellen ein-/ausschalten','Shift',{code:'ShiftLeft',hold:true,target:'#powerMode'});
 defineShortcut('carries','Tiefstellen ein-/ausschalten','Control',{code:'ControlLeft',hold:true,target:'#carryMode'});
@@ -104,7 +105,8 @@ function normaliseShortcuts(value) {
   // Opening an older keyboard layout keeps its custom bindings when a new default collides.
   const newerDefaults = [
     ['template', ['0:ü', '0:ö', '0:ä', '0:F8', '0:F9', '0:F10']],
-    ['symbolSearch', ['0:F3', '0:F4', '0:F6', '0:F7', '0:F8', '0:F9', '0:F10']]
+    ['symbolSearch', ['0:F3', '0:F6', '0:F7', '0:F8', '0:F9', '0:F10']],
+    ['copyImage', ['0:F6', '0:F7', '0:F8', '0:F9', '0:F10']]
   ];
   for (const [id, alternatives] of newerDefaults) {
     if (bindings[id] || !shortcutConflicts(bindings).has(id)) continue;

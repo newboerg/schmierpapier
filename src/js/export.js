@@ -8,33 +8,7 @@
  * PDF zeichnet die Dokumentinhalte unabhängig vom Bildschirmzoom auf A4-Canvasflächen.
  * Für Browserdruck werden separate Seitenkopien ohne Werkzeuge und Eingabefelder aufgebaut.
  */
-async function pdfExport() {
-  const button = $('pdf');
-  button.disabled = true;
-  button.textContent = 'PDF wird erstellt …';
-  try {
-    await document.fonts.load('16px ' + (settings.font === 'console' ? 'OfflineConsole' : 'OfflineHandschrift'));
-    await document.fonts.load('16px OfflineSymbols');
-    await document.fonts.load('16px OfflineConsole');
-    await document.fonts.ready;
-    const encoder = new TextEncoder(),
-      parts = [],
-      offsets = [0];
-    let length = 0;
-    const append = x => {
-      const bytes = typeof x === 'string' ? encoder.encode(x) : x;
-      parts.push(bytes);
-      length += bytes.length
-    };
-    const object = (id, body) => {
-      offsets[id] = length;
-      append(`${id} 0 obj\n${body}\nendobj\n`)
-    };
-    append('%PDF-1.4\n');
-    const n = doc.pages.length;
-    object(1, '<< /Type /Catalog /Pages 2 0 R >>');
-    object(2, `<< /Type /Pages /Count ${n} /Kids [${doc.pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`);
-    for (let p = 0; p < n; p++) {
+async function renderExportPage(p) {
       const scale = 8,
         canvas = document.createElement('canvas');
       canvas.width = 210 * scale;
@@ -202,6 +176,37 @@ async function pdfExport() {
       c.restore();
       paintFreehand(c, scale, doc.freehand[p]);
       paintConstructionPoints(c, scale, p);
+      return canvas;
+}
+
+async function pdfExport() {
+  const button = $('pdf');
+  button.disabled = true;
+  button.textContent = 'PDF wird erstellt …';
+  try {
+    await document.fonts.load('16px ' + (settings.font === 'console' ? 'OfflineConsole' : 'OfflineHandschrift'));
+    await document.fonts.load('16px OfflineSymbols');
+    await document.fonts.load('16px OfflineConsole');
+    await document.fonts.ready;
+    const encoder = new TextEncoder(),
+      parts = [],
+      offsets = [0];
+    let length = 0;
+    const append = x => {
+      const bytes = typeof x === 'string' ? encoder.encode(x) : x;
+      parts.push(bytes);
+      length += bytes.length
+    };
+    const object = (id, body) => {
+      offsets[id] = length;
+      append(`${id} 0 obj\n${body}\nendobj\n`)
+    };
+    append('%PDF-1.4\n');
+    const n = doc.pages.length;
+    object(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    object(2, `<< /Type /Pages /Count ${n} /Kids [${doc.pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`);
+    for (let p = 0; p < n; p++) {
+      const canvas = await renderExportPage(p);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .95));
       if (!blob) throw Error('Bild konnte nicht erzeugt werden.');
       const bytes = new Uint8Array(await blob.arrayBuffer()),

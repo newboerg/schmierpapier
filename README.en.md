@@ -16,9 +16,16 @@ Schmierpapier provides a place to calculate, experiment and draw directly in the
 
 The application supports independent work in maths lessons: use the keyboard and mouse to write calculations in cells, arrange fractions clearly and draw geometric constructions with digital tools. Many features are available through buttons, so a keyboard shortcut is not required for every action.
 
-Version **0.8.9**
+Version **0.9**
 
 Project website: [schmierpapier.org](https://schmierpapier.org). The logo in the app header opens it in a new tab.
+
+## New in v0.9
+
+- With consent, browser storage remembers the active page. .schmier files always open on page 1.
+
+- Areas beside the page turn to the previous or next page or spread.
+- Selected cells can be copied to the clipboard as an image.
 
 ## New in v0.8.9
 

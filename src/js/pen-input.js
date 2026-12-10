@@ -68,6 +68,7 @@ function startPenGesture(event) {
   if (!target) return false;
   if (target.classList.contains('companion')) {
     page = page % 2 === 0 ? page + 1 : page - 1;
+    persist();
     render();
   }
   resetCorner();

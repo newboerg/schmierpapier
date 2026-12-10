@@ -19,6 +19,12 @@ function renderSpread() {
   scaleSpread();
   const spread = $('spread');
   spread.dataset.view = pageView;
+  const first = pageView === '2' ? page - page % 2 : page;
+  const last = pageView === '2' ? Math.min(first + 1, doc.pages.length - 1) : page;
+  $('pageEdgePrevious').disabled = !!tutorial || first === 0;
+  $('pageEdgeNext').disabled = !!tutorial || last >= doc.pages.length - 1;
+  $('pageEdgePrevious').onclick = () => { if (!tutorial && first > 0) travel(first - 1 - page); };
+  $('pageEdgeNext').onclick = () => { if (!tutorial && last < doc.pages.length - 1) travel(last + 1 - page); };
   spread.querySelector('.companion')?.remove();
   spread.querySelectorAll('.paper-badge').forEach(el => el.remove());
   const badge = document.createElement('span');
@@ -85,6 +91,7 @@ function renderSpread() {
       row = Math.floor((y - 5) / 5);
     if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
     page = other;
+    persist();
     pos = row * COLS + col;
     if (region?.phase === 'place') {
       pasteRegion([col, row]);

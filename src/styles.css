@@ -619,6 +619,32 @@
       margin: 0 auto
     }
 
+    .spread { position: relative; }
+    .page-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #638172;
+      font: 32px system-ui, sans-serif;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .page-edge-previous { right: calc(100% + 2px); }
+    .page-edge-next { left: calc(100% + 2px); }
+    .page-edge:hover, .page-edge:focus-visible { background: #69988233; color: #245c43; }
+    .page-edge:disabled { visibility: hidden; }
+    :root[data-theme="dark"] .page-edge { color: #9dc5ae; }
+    :root[data-theme="dark"] .page-edge:hover, :root[data-theme="dark"] .page-edge:focus-visible {
+      color: #e2f5e8; background: #88c09c33;
+    }
+    @media print { .page-edge { display: none !important; } }
+
     .spread>.paper {
       margin: 0
     }

@@ -9,6 +9,7 @@ try {
   const saved = readAppStorage(KEY);
   if (saved) {
     doc = validate(JSON.parse(saved));
+    page = doc.activePage;
     status('Letzten Stand wiederhergestellt')
   } else status(storageAllowed ? 'Automatische Browsersicherung bereit' : 'Keine Browserspeicherung · nur diese Sitzung')
 } catch {

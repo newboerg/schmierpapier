@@ -133,6 +133,11 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
             ✂
           </button>
           <button id="insertImage" title="Bild einfügen (B halten): Bereich markieren, Bild auswählen" aria-label="Bild einfügen" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-6 4 4 4-7 5 9"/></svg></button>
+          <button id="copyImage" title="Bereich als Bild kopieren (F4)" aria-label="Bereich als Bild kopieren" aria-pressed="false">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="5" y="4" width="15" height="17" rx="2"/><path d="M9 4V2h7v2M7 17l4-4 3 3 2-2 2 3"/><circle cx="10" cy="9" r="1"/>
+            </svg>
+          </button>
           <button id="copyRegion" title="Kopieren: Bereich aufziehen, dann Ziel anklicken. Esc bricht ab." aria-label="Bereich kopieren" aria-pressed="false">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <rect x="8" y="8" width="12" height="13" rx="1">
@@ -515,6 +520,8 @@ Copyright und vollständige Lizenzhinweise stehen in den eingebetteten Schrift-M
     </header>
     <main class="workspace">
       <div id="spread" class="spread">
+        <button id="pageEdgePrevious" class="page-edge page-edge-previous" type="button" aria-label="Vorherige Seite" title="Vorherige Seite">‹</button>
+        <button id="pageEdgeNext" class="page-edge page-edge-next" type="button" aria-label="Nächste Seite" title="Nächste Seite">›</button>
         <div class="paper" id="paper">
           <div class="cells" id="cells" role="grid" aria-label="Kariertes Rechenblatt"></div>
           <svg id="lineLayer" class="line-layer" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true"></svg>

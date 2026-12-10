@@ -448,6 +448,7 @@ function transferGeoToCompanion(e) {
   const point = [(e.clientX - r.left) * 210 / r.width, (e.clientY - r.top) * 297 / r.height],
     offset = geo.gesture.offset;
   page = page % 2 === 0 ? page + 1 : page - 1;
+  persist();
   [geo.x, geo.y] = snapPaperPoint([point[0] - offset[0], point[1] - offset[1]]);
   geoClickUntil = Date.now() + 400;
   render();

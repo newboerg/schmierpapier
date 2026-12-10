@@ -35,7 +35,7 @@ function download(blob, name) {
 
 function saveFile() {
   doc.name = $('name').value.trim() || 'Mein Rechenblatt';
-  download(new Blob([JSON.stringify(documentForSave(), null, 2)], {
+  download(new Blob([JSON.stringify({ ...documentForSave(), activePage: 0 }, null, 2)], {
     type: 'application/json'
   }), filename() + '.schmier');
   persist();
@@ -232,6 +232,7 @@ function validateDocument(data) {
     images: validateImages(data),
     constructionPoints: validateConstructionPoints(data),
     version: 1,
+    activePage: Number.isInteger(data.activePage) ? Math.max(0, Math.min(data.activePage, data.pages.length - 1)) : 0,
     grid: 'inset-a4',
     paperTypes: data.pages.map((_, i) => {
       const type = data.paperTypes?.[i] ?? data.paperType ?? 'squared';
@@ -292,7 +293,7 @@ $('openFile').onchange = async e => {
     applySettings(loaded.settings, true);
     page = 0;
     pos = 0;
-  returnColumn = 0;
+    returnColumn = 0;
     changed();
     showSavedReleaseNotes(loaded);
   } catch (err) {

@@ -94,7 +94,7 @@ function confirmActiveKeyboardTool(event,fresh) {
     if(key==='Enter'||key===activation)action=()=>{if(!stretchBracket.pendingInput)commitStretchBracket();};
   } else if(keyboardArea) {
     const mode=keyboardArea.mode;
-    const activation={erase:'r',cut:'x',copy:'c',strike:'s'}[mode] || (mode.startsWith('marker')?mode.slice(-1):'');
+    const activation={erase:'r',cut:'x',copy:'c',clipboard:'F4',strike:'s'}[mode] || (mode.startsWith('marker')?mode.slice(-1):'');
     if(key==='Enter'||key===activation)action=confirmKeyboardArea;
   } else if(keyboardLine && (key==='Enter'||keyboardLine.numberAxis && key==='n')) {
     action=()=>{if(!keyboardLine.awaitingDirection)keyboardChord(keyboardLine.horizontal);};
@@ -138,6 +138,15 @@ window.addEventListener('keydown',event=>{
     }
   }
   translateShortcutEvent(event, code);
+  if (event.key === 'F4' && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey &&
+      event.target === $('editor') && !document.querySelector('dialog[open]') && !tutorial) {
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (fresh) {
+      if (keyboardArea?.mode === 'clipboard') confirmKeyboardArea();
+      else beginKeyboardArea('clipboard');
+    }
+    return;
+  }
   if (!handleSymbolSearchKey(event)) confirmActiveKeyboardTool(event,fresh);
 },true);
 window.addEventListener('keyup',event=>{

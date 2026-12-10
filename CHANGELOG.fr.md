@@ -2,6 +2,13 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.9
+
+- Avec consentement, le navigateur mémorise la page active. Les fichiers .schmier s’ouvrent toujours à la page 1.
+
+- Des zones à gauche et à droite permettent de passer à la page ou double page précédente ou suivante.
+- Les cases sélectionnées peuvent être copiées comme image dans le presse-papiers.
+
 ## v0.8.9
 
 - La barre d’outils est plus compacte. La langue est indiquée par un drapeau, l’équerre par son icône seule, et le bouton de sauvegarde s’appelle « Enregistrer ». La recherche de symboles utilise une loupe avec π.

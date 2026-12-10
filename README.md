@@ -16,9 +16,16 @@ Schmierpapier bietet einen Platz zum Rechnen, Ausprobieren und Zeichnen direkt i
 
 Die Anwendung soll das eigenständige Arbeiten im Mathematikunterricht unterstützen: Rechnungen lassen sich mit Tastatur und Maus in Kästchen schreiben, Brüche übersichtlich anordnen und geometrische Konstruktionen mit digitalen Werkzeugen zeichnen. Viele Funktionen sind über Buttons erreichbar, sodass nicht für jede Eingabe eine Tastenkombination nötig ist.
 
-Version **0.8.9**
+Version **0.9**
 
 Projektwebseite: [schmierpapier.org](https://schmierpapier.org). Das Logo im App-Header öffnet sie in einem neuen Tab.
+
+## Neu in v0.9
+
+- Bei Zustimmung merkt sich die Browsersicherung die aktive Seite. .schmier-Dateien öffnen immer auf Seite 1.
+
+- Am linken und rechten Blattrand blättern Flächen zur vorherigen oder nächsten Seite beziehungsweise Doppelseite.
+- Ausgewählte Kästchen lassen sich als Bild in die Zwischenablage kopieren.
 
 ## Neu in v0.8.9
 

@@ -56,6 +56,7 @@ function cancelRegion() {
   $('paper').classList.remove('region-mode');
   $('cutRegion').setAttribute('aria-pressed', 'false');
   $('copyRegion').setAttribute('aria-pressed', 'false');
+  $('copyImage').setAttribute('aria-pressed', 'false');
   renderRegion()
 }
 
@@ -76,12 +77,13 @@ function startRegion(mode) {
     sourcePage: page
   };
   $('paper').classList.add('region-mode');
-  $(mode === 'cut' ? 'cutRegion' : 'copyRegion').setAttribute('aria-pressed', 'true');
+  $(mode === 'cut' ? 'cutRegion' : mode === 'clipboard' ? 'copyImage' : 'copyRegion').setAttribute('aria-pressed', 'true');
   $('editor').blur();
   status('Bereich mit gedrückter linker Maustaste aufziehen · Esc bricht ab')
 }
 $('cutRegion').onclick = () => startRegion('cut');
 $('copyRegion').onclick = () => startRegion('copy');
+$('copyImage').onclick = () => startRegion('clipboard');
 
 function splitRegionLines(lines, r) {
   const split = splitPencilRegion(lines.map(line => [...line.slice(0, 4).map(n => n * 5), line[4] || '#172e65', ...line.slice(5)]), r),
@@ -236,6 +238,13 @@ $('paper').addEventListener('pointerup', e => {
   const point = markerPoint(e);
   if (point) region.rect = regionRect(region.start, point);
   region.dragging = false;
+  if (region.mode === 'clipboard') {
+    const rect = region.rect;
+    const sourcePage = region.sourcePage;
+    cancelRegion();
+    copyRegionImage(sourcePage, rect);
+    return;
+  }
   region.phase = 'place';
   region.data = snapshotRegion(region.sourcePage, region.rect);
   if ($('paper').hasPointerCapture(e.pointerId)) $('paper').releasePointerCapture(e.pointerId);
@@ -280,7 +289,7 @@ function renderKeyboardArea() {
 }
 
 function cancelKeyboardArea() {
-  const copying = keyboardArea && ['copy', 'cut'].includes(keyboardArea.mode);
+  const copying = keyboardArea && ['copy', 'cut', 'clipboard'].includes(keyboardArea.mode);
   if (keyboardArea?.mode === 'strike') cancelStrike();
   keyboardArea = null;
   document.querySelector('.keyboard-area')?.remove();
@@ -343,6 +352,12 @@ function confirmKeyboardArea() {
       doc.highlights[page][y * COLS + x] = area.color;
     }
     cancelKeyboardArea(); changed(); select(pos); return;
+  }
+  if (area.mode === 'clipboard') {
+    cancelKeyboardArea();
+    select(pos);
+    copyRegionImage(page, r);
+    return;
   }
   region.rect = r;
   region.sourcePage = page;

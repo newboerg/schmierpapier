@@ -4,7 +4,7 @@ const shortcutSheetGroups = [
   ['Mathematische Zeichen', 'fraction fractionDown fractionUp squareOpen squareClose digit8 digit9 multiply divide integral greek greekUp root rootDirect rootUp logic sets misc symbolSearch label large'],
   ['Hoch- und Tiefstellen', 'powers carries'],
   ['Geometriewerkzeuge', 'point compass ruler template axis style'],
-  ['Stifte und Bearbeiten', 'digit1 digit2 digit3 digit4 digit5 digit6 digit7 strike cut copy erase image undo redo redoAlt'],
+  ['Stifte und Bearbeiten', 'digit1 digit2 digit3 digit4 digit5 digit6 digit7 strike cut copy copyImage erase image undo redo redoAlt'],
   ['Seiten und Ansicht', 'previous next add delete spread fullscreen'],
   ['Datei und Hilfe', 'new load loadHold save pdf print help hints settings']
 ];

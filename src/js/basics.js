@@ -263,6 +263,7 @@ function changed() {
  */
 function travel(delta) {
   page += delta;
+  persist();
   render();
   select(pos, true, true)
 }

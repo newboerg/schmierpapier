@@ -2,6 +2,13 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.9
+
+- With consent, browser storage remembers the active page. .schmier files always open on page 1.
+
+- Areas beside the page turn to the previous or next page or spread.
+- Selected cells can be copied to the clipboard as an image.
+
 ## v0.8.9
 
 - The toolbar is more compact. The language picker shows a flag, the set square uses only its icon, and the file button reads “Save”. Symbol search uses a magnifying glass with π.
