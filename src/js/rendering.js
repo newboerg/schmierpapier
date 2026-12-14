@@ -6,25 +6,33 @@ function renderLines() {
   const layer = $('lineLayer');
   layer.replaceChildren();
   renderFreehand();
-  drawDecimalMarks(layer);
-  drawTaskLabels(layer);
-
-  function line(coords, preview = false) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    ['x1', 'y1', 'x2', 'y2'].forEach((key, i) => el.setAttribute(key, coords[i] * 5));
-    el.setAttribute('class', 'drawn-line' + (preview ? ' line-preview' : ''));
-    el.style.stroke = preview ? ink : (coords[4] || '#172e65');
-    if (preview ? dashedLines() : coords[5] === true) el.setAttribute('stroke-dasharray', '1.5 1');
-    layer.append(el)
-  }
-  for (const coords of doc.lines[page]) line(coords);
-  for (const axis of doc.numberLines[page]) drawNumberLineSvg(layer, axis);
+  drawDocumentLines(layer, page);
   if (numberLineTool.active && numberLineTool.page === page && numberLineTool.start) {
     const end = numberLineTool.end || numberLineTool.start;
     drawNumberLineSvg(layer, [...numberLineTool.start, ...end, ink], true)
   }
-  drawPencilStrokes(layer, doc.pencilLines[page]);
-  for (const [index, color] of Object.entries(doc.fractionEquals[page])) {
+  drawKeyboardLine();
+  drawStretchBracketPreview();
+  drawPenPreview();
+}
+
+function drawGridLine(layer, coords, preview = false) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  ['x1', 'y1', 'x2', 'y2'].forEach((key, i) => el.setAttribute(key, coords[i] * 5));
+  el.setAttribute('class', 'drawn-line' + (preview ? ' line-preview' : ''));
+  el.style.stroke = preview ? ink : (coords[4] || '#172e65');
+  if (preview ? dashedLines() : coords[5] === true) el.setAttribute('stroke-dasharray', '1.5 1');
+  layer.append(el)
+}
+
+function drawDocumentLines(layer, p) {
+  drawDecimalMarks(layer, p);
+  drawTaskLabels(layer, p);
+
+  for (const coords of doc.lines[p]) drawGridLine(layer, coords);
+  for (const axis of doc.numberLines[p]) drawNumberLineSvg(layer, axis, false, p);
+  drawPencilStrokes(layer, doc.pencilLines[p]);
+  for (const [index, color] of Object.entries(doc.fractionEquals[p])) {
     const x = 7.5 + (+index % COLS) * 5,
       y = 10 + Math.floor(+index / COLS) * 5;
     for (const offset of [-.65, .65]) {
@@ -39,17 +47,17 @@ function renderLines() {
       layer.append(bar)
     }
   }
-  for (const [index, symbol] of Object.entries(doc.pages[page])) {
+  for (const [index, symbol] of Object.entries(doc.pages[p])) {
     if (symbol !== '√') continue;
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', rootPath(+index));
     path.setAttribute('fill', 'none');
     path.setAttribute('class', 'drawn-line');
-    path.style.stroke = doc.inks[page][index] || '#172e65';
+    path.style.stroke = doc.inks[p][index] || '#172e65';
     path.style.strokeWidth = '.35';
     layer.append(path);
   }
-  for (const bracket of doc.tallBrackets[page]) {
+  for (const bracket of doc.tallBrackets[p]) {
     if (bracket.text) { drawTallCharacter(layer, bracket); continue; }
     if (isGreek(bracket.side)) {
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
@@ -74,10 +82,13 @@ function renderLines() {
     path.style.strokeWidth = '.35';
     layer.append(path);
   }
-  if (drag) line([...drag.start, ...drag.end], true);
-  drawConstructionPoints(layer);
-  drawKeyboardLine();
-  drawStretchBracketPreview();
+  drawConstructionPoints(layer, p);
+}
+
+function drawPenPreview() {
+  const layer = $('lineLayer');
+  layer.querySelectorAll('.line-preview,.corner-dot').forEach(el => el.remove());
+  if (drag) drawGridLine(layer, [...drag.start, ...drag.end], true);
   if (armed && corner) {
     const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     dot.setAttribute('cx', corner[0] * 5);

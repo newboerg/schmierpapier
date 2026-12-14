@@ -17,7 +17,8 @@ function updateShortcutHints() {
   const layer = $('shortcutHintsLayer');
   if (!layer) return;
   layer.replaceChildren();
-  const bindings = shortcutDefinitions.filter(definition => definition.target && definition.id !== 'load')
+  const bindings = shortcutDefinitions.filter(definition => definition.target && definition.id !== 'load' &&
+    (shortcutHintsVisible || definition.id === 'hints'))
     .map(definition => {
       const matches = document.querySelectorAll(definition.target);
       const digit = Number(definition.id.slice(5));

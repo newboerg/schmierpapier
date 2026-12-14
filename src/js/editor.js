@@ -158,8 +158,8 @@ $('editor').addEventListener('keydown', e => {
   let target;
   if (e.key === 'ArrowLeft') target = pos - 1;
   if (e.key === 'ArrowRight') target = pos + 1;
-  if (e.key === 'ArrowUp') target = pos - COLS;
-  if (e.key === 'ArrowDown') target = pos + COLS;
+  if (e.key === 'ArrowUp') target = row === 0 ? pos : pos - COLS;
+  if (e.key === 'ArrowDown') target = row === ROWS - 1 ? pos : pos + COLS;
   if (e.key === 'Enter') target = Math.min(row + (largeMode ? 2 : 1), ROWS - 1) * COLS + returnColumn;
   if (e.key === 'Home') target = row * COLS;
   if (e.key === 'End') target = row * COLS + COLS - 1;

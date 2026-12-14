@@ -47,15 +47,15 @@ function loadEmbeddedImage(src) {
   }
   return imageCache.get(src);
 }
-function renderImages(includeOriginal = false) {
-  let layer = $('paper').querySelector('.image-layer');
+function renderImages(includeOriginal = false, sheet = $('paper'), p = page) {
+  let layer = sheet.querySelector('.image-layer');
   if (!layer) {
     layer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     layer.setAttribute('class', 'image-layer'); layer.setAttribute('viewBox', '0 0 210 297');
-    layer.setAttribute('aria-hidden', 'true'); $('paper').insertBefore(layer, $('cells'));
+    layer.setAttribute('aria-hidden', 'true'); sheet.insertBefore(layer, sheet.querySelector('.cells'));
   }
   layer.replaceChildren();
-  for (const image of doc.images?.[page] || []) {
+  for (const image of doc.images?.[p] || []) {
     if (!includeOriginal && imageSession?.page === page && imageSession.document === doc && imageSession.original === image) continue;
     const r = imageRectMM(image);
     const el = document.createElementNS(layer.namespaceURI, 'image');
@@ -63,8 +63,8 @@ function renderImages(includeOriginal = false) {
     el.setAttribute('href', image.src); el.setAttribute('preserveAspectRatio', 'none'); layer.append(el);
   }
 }
-async function paintImages(context, p, scale) {
-  for (const image of doc.images?.[p] || []) {
+async function paintImages(context, p, scale, source) {
+  for (const image of source.images?.[p] || []) {
     const decoded = await loadEmbeddedImage(image.src), r = imageRectMM(image);
     context.drawImage(decoded, r.x * scale, r.y * scale, r.w * scale, r.h * scale);
   }
@@ -214,7 +214,7 @@ function initialiseImages() {
   };
 }
 window.addEventListener('keydown', event => {
-  if (!imageSession || document.querySelector('dialog[open]')) return;
+  if (editableDialogField(event.target) || !imageSession || document.querySelector('dialog[open]')) return;
   if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); cancelImageSession(); return; }
   // Leave Tab and focused panel buttons available for assistive technology.
   if (event.key === 'Tab' || event.target.closest?.('#imageControls') && ['Enter', ' '].includes(event.key)) return;

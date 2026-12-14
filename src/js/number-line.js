@@ -34,26 +34,28 @@ function numberLineShape(axis, axes = doc.numberLines[page], straight = doc.line
       [...a, ...b]
     ],
     marks = new Map(),
-    crossings = [];
+    crossings = new Set();
   const round = value => Math.round(value * 1000) / 1000;
   // Existing perpendicular axes and drawn straight lines can establish the origin.
-  for (const other of [...axes, ...straight, ...pencil.map(line => line.slice(0, 4).map(value => value /
-    5))]) {
-    if (other === axis) continue;
-    const horizontal = y1 === y2,
-      otherHorizontal = Math.abs(other[1] - other[3]) < 1e-7,
-      otherVertical = Math.abs(other[0] - other[2]) < 1e-7;
-    if (horizontal ? !otherVertical : !otherHorizontal) continue;
-    const cx = horizontal ? other[0] : x1,
-      cy = horizontal ? y1 : other[1],
-      eps = 1e-7;
-    if (cx < Math.min(x1, x2) - eps || cx > Math.max(x1, x2) + eps || cy < Math.min(y1, y2) - eps || cy > Math
-      .max(y1, y2) + eps || cx < Math.min(other[0], other[2]) - eps || cx > Math.max(other[0], other[2]) +
-      eps || cy < Math.min(other[1], other[3]) - eps || cy > Math.max(other[1], other[3]) + eps) continue;
-    const distance = round((cx * 5 - a[0]) * ux + (cy * 5 - a[1]) * uy);
-    if (!crossings.includes(distance)) crossings.push(distance);
+  const horizontal = y1 === y2;
+  for (const lines of [axes, straight, pencil]) {
+    const unit = lines === pencil ? 5 : 1;
+    const eps = 1e-7 * unit;
+    for (const other of lines) {
+      if (other === axis) continue;
+      const [x, y, endX, endY] = other;
+      if (horizontal ? Math.abs(x - endX) >= eps : Math.abs(y - endY) >= eps) continue;
+      const cx = horizontal ? x : x1 * unit;
+      const cy = horizontal ? y1 * unit : y;
+      if (cx < Math.min(x1, x2) * unit - eps || cx > Math.max(x1, x2) * unit + eps ||
+          cy < Math.min(y1, y2) * unit - eps || cy > Math.max(y1, y2) * unit + eps ||
+          cx < Math.min(x, endX) - eps || cx > Math.max(x, endX) + eps ||
+          cy < Math.min(y, endY) - eps || cy > Math.max(y, endY) + eps) continue;
+      const distance = round((cx * 5 / unit - a[0]) * ux + (cy * 5 / unit - a[1]) * uy);
+      crossings.add(distance);
+    }
   }
-  const origin = crossings[0] ?? 0;
+  const origin = crossings.values().next().value ?? 0;
   // Tick phase is anchored at the intersection, not at the stroke's starting point.
   for (let step = Math.ceil(-origin / 5); origin + step * 5 < length - 1.8; step++) {
     const distance = round(origin + step * 5);
@@ -134,13 +136,13 @@ function normaliseNumberLabel(value) {
 const numberFractionMeasure = document.createElement('canvas').getContext('2d');
 const numberFractionTerm = /^[+−-]?(?:\d+(?:[.,]\d+)?\p{Script=Greek}?|\p{Script=Greek})$/u;
 
-function numberLabelParts(label) {
+function numberLabelParts(label, font = writingFont()) {
   const values = label.text.split('/').map(part => part.trim());
   if (values.length !== 2 || !values.every(term => numberFractionTerm.test(term))) {
     return { text: [{ ...label, size: 3.6, maxWidth: 10 }] };
   }
   const size = 2.5;
-  numberFractionMeasure.font = `${size}px ${writingFont()}`;
+  numberFractionMeasure.font = `${size}px ${font}`;
   const width = Math.max(3, ...values.map(value =>
     Math.min(9, numberFractionMeasure.measureText(value).width) + 1));
   const half = width / 2;
@@ -154,8 +156,8 @@ function numberLabelParts(label) {
   };
 }
 
-function drawNumberLineSvg(layer, axis, preview = false) {
-  const shape = numberLineShape(axis),
+function drawNumberLineSvg(layer, axis, preview = false, p = page) {
+  const shape = numberLineShape(axis, doc.numberLines[p], doc.lines[p], doc.pencilLines[p]),
     group = geoSvg('g', {
       class: preview ? 'numberline-preview' : 'numberline'
     }, layer);
@@ -184,7 +186,7 @@ function drawNumberLineSvg(layer, axis, preview = false) {
       const labelGroup = geoSvg('g', {
         class: 'numberline-label',
         'aria-label': label.text,
-        'data-axis-index': doc.numberLines[page].indexOf(axis),
+        'data-axis-index': doc.numberLines[p].indexOf(axis),
         'data-distance': label.distance
       }, group);
       const parts = numberLabelParts(label);
@@ -325,7 +327,7 @@ $('numberLineToggle').onclick = toggleNumberLine;
 let numberLineClickUntil = 0;
 
 function numberLineCapture(e) {
-  if (!numberLineTool.active || e.target.closest?.('.axis-label-editor')) return;
+  if (!numberLineTool.active || editableDialogField(e.target) || document.querySelector('dialog[open]')) return;
   e.stopImmediatePropagation();
   const point = paperPoint(e);
   if (e.type === 'pointermove') {
@@ -422,6 +424,8 @@ function saveNumberLabel(distance, value) {
   if ((axis[5][distance] || '') === text) return;
   if (!session.edited.has(distance)) {
     checkpoint();
+    $('undo').disabled = false;
+    $('redo').disabled = true;
     session.edited.add(distance)
   }
   if (text) axis[5][distance] = text;
@@ -491,7 +495,6 @@ function beginNumberLabels(index, firstDistance = null, remaining = []) {
       e.stopPropagation();
       if (e.key === 'Escape') {
         e.preventDefault();
-        saveNumberLabel(tick.distance, '');
         nextNumberLabelAxis();
         return
       }

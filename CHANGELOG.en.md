@@ -2,6 +2,14 @@
 
 [Deutsch](CHANGELOG.md) · **English** · [Français](CHANGELOG.fr.md)
 
+## v0.9.1
+
+- Typing and turning pages feel faster in long documents. The print view also loads more quickly.
+- Fast keystrokes stay in order. Changing languages preserves your labels, as does pressing Esc on a number line.
+- With browser storage enabled, the app saves pending changes when you leave the tab and before starting the tutorial.
+- Opening a file clears any pending selection. Undo also restores the previous document settings.
+- PDFs and copied images capture the document as it was when the export started. Printouts exclude drawing previews.
+
 ## v0.9
 
 - With consent, browser storage remembers the active page. .schmier files always open on page 1.

@@ -395,7 +395,7 @@ function updateKeyboardCompassArc() {
 
 // Registered before the other writing shortcuts: only a long K enables this workflow.
 window.addEventListener('keydown', event => {
-  if (!compass.active || !compass.keyboard || tutorial) return;
+  if (!compass.active || !compass.keyboard || tutorial || editableDialogField(event.target) || document.querySelector('dialog[open]')) return;
   if (event.key.toLowerCase() === 'g') return;
   event.preventDefault();
   event.stopImmediatePropagation();

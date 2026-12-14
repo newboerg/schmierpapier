@@ -8,16 +8,26 @@ function persist() {
     status('Keine Browserspeicherung · nur diese Sitzung');
     return;
   }
-  saveTimer = setTimeout(() => {
-    if (!storageAllowed) return;
-    try {
-      writeAppStorage(KEY, JSON.stringify(documentForSave()));
-      status('Im Browser gespeichert')
-    } catch {
-      status('Browserspeicher nicht verfügbar – bitte als .schmier speichern')
-    }
-  }, 250)
+  saveTimer = setTimeout(flushPendingSave, 250);
 }
+
+// A tab may be suspended before the normal debounce timer fires.
+function flushPendingSave() {
+  if (saveTimer == null) return;
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  if (tutorial || !storageAllowed) return;
+  try {
+    writeAppStorage(KEY, JSON.stringify(documentForSave()));
+    status('Im Browser gespeichert');
+  } catch {
+    status('Browserspeicher nicht verfügbar – bitte als .schmier speichern');
+  }
+}
+window.addEventListener('pagehide', flushPendingSave);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) flushPendingSave();
+});
 
 // @part part-02
 function filename() {
@@ -288,7 +298,7 @@ $('openFile').onchange = async e => {
         doc.powers.some(c => Object.keys(c).length) || doc.fractionEquals.some(c => Object.keys(c)
         .length) || doc.tallBrackets.some(b => b.length)) && !await requestConfirmation(
         'Aktuelles Dokument ersetzen? Vorher bei Bedarf als .schmier speichern.')) return;
-    checkpoint();
+    prepareDocumentReplacement(true);
     doc = loaded;
     applySettings(loaded.settings, true);
     page = 0;

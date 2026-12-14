@@ -60,6 +60,7 @@ function drawTallCharacter(layer, character) {
 
 $('largeMode').onclick = toggleLargeMode;
 function refreshTallTextFonts() {
+  companionCache = null;
   if (doc.tallBrackets.some(list => list.some(character => character.text))) render();
 }
 document.fonts.ready.then(refreshTallTextFonts);

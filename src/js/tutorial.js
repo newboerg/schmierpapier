@@ -414,7 +414,7 @@ function startTutorial() {
   finishMark();
   cancelRegion();
   resetCorner();
-  clearTimeout(saveTimer);
+  flushPendingSave();
   const backup = {
     compass: {
       ...compass,

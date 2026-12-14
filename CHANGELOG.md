@@ -2,6 +2,14 @@
 
 **Deutsch** · [English](CHANGELOG.en.md) · [Français](CHANGELOG.fr.md)
 
+## v0.9.1
+
+- Bei langen Dokumenten reagiert die App beim Schreiben und Blättern schneller. Auch die Druckansicht ist schneller bereit.
+- Schnelle Tastenfolgen behalten ihre Reihenfolge. Eigene Beschriftungen bleiben beim Sprachwechsel und mit Esc am Zahlenstrahl erhalten.
+- Bei aktivierter Browsersicherung speichert die App ausstehende Änderungen auch beim Verlassen des Tabs und vor dem Tutorial.
+- Beim Laden endet eine offene Bereichsauswahl. Rückgängig stellt auch die vorherigen Dokumenteinstellungen wieder her.
+- PDF und kopierte Bildausschnitte zeigen den Stand zu Beginn des Exports. Die Druckansicht enthält keine Zeichenvorschau.
+
 ## v0.9
 
 - Bei Zustimmung merkt sich die Browsersicherung die aktive Seite. .schmier-Dateien öffnen immer auf Seite 1.

@@ -10,9 +10,9 @@ function removeLabelsAt(index) {
     if (labelOccupies(+key, label, index)) delete doc.taskLabels[page][key];
   }
 }
-function taskLabelFontSize(label) {
+function taskLabelFontSize(label, font = writingFont()) {
   const base = label.height === 2 ? 11 : 5.5;
-  tallTextMeasure.font = base + 'px ' + writingFont();
+  tallTextMeasure.font = base + 'px ' + font;
   return base * Math.min(1, 9.2 / Math.max(.01, tallTextMeasure.measureText(label.text).width));
 }
 async function insertTaskLabel(height = 1) {
@@ -40,8 +40,8 @@ async function insertTaskLabel(height = 1) {
   doc.taskLabels[page][index] = { text, color: ink, height };
   changed(); select(Math.min(COUNT - 1, index + 2));
 }
-function drawTaskLabels(layer) {
-  for (const [index, label] of Object.entries(doc.taskLabels[page])) {
+function drawTaskLabels(layer, p) {
+  for (const [index, label] of Object.entries(doc.taskLabels[p])) {
     geoSvg('text', { x: 10 + (+index % COLS) * 5,
       y: 5 + Math.floor(+index / COLS) * 5 + label.height * 2.5,
       'text-anchor': 'middle', 'dominant-baseline': 'central',
@@ -56,6 +56,7 @@ function initialiseTaskLabels() {
   }
   for (const button of [$('taskLabel'), $('taskLabelMore')]) button.addEventListener('pointerdown', event => event.preventDefault());
   document.fonts.addEventListener('loadingdone', () => {
+    companionCache = null;
     if (doc.taskLabels.some(labels => Object.keys(labels).length)) render();
   });
 }

@@ -178,6 +178,62 @@ function status(s) {
 }
 
 // @part part-06
+const paintedCells = new Map();
+let selectedCell;
+
+// Compare values, since editing an exponent can mutate an existing record.
+function refreshCells() {
+  const occupied = occupiedCells(page);
+  for (const i of paintedCells.keys()) {
+    if (!occupied.has(i)) {
+      paintCell(nodes[i], i, page);
+      paintedCells.delete(i);
+    }
+  }
+  for (const i of occupied) {
+    const carry = doc.carries[page][i], power = doc.powers[page][i];
+    const text = doc.pages[page][i], color = doc.inks[page][i], highlight = doc.highlights[page][i];
+    const old = paintedCells.get(i);
+    if (old && old.text === text && old.color === color && old.highlight === highlight &&
+        old.carry === carry?.text && old.carryColor === carry?.color && old.lower === carry?.integralLimit &&
+        old.power === power?.text && old.powerColor === power?.color && old.upper === power?.integralLimit &&
+        old.degree === power?.rootDegree) continue;
+    paintCell(nodes[i], i, page);
+    paintedCells.set(i, { text, color, highlight, carry: carry?.text, carryColor: carry?.color,
+      lower: carry?.integralLimit, power: power?.text, powerColor: power?.color,
+      upper: power?.integralLimit, degree: power?.rootDegree });
+  }
+}
+
+function occupiedCells(p) {
+  const indices = new Set();
+  for (const field of ['pages', 'carries', 'powers', 'highlights']) {
+    for (const index of Object.keys(doc[field][p])) indices.add(Number(index));
+  }
+  return indices;
+}
+
+function paintCell(el, i, p) {
+  el.textContent = doc.pages[p][i] === '√' ? '' : (doc.pages[p][i] || '');
+  const carry = doc.carries[p][i];
+  if (carry) {
+    const small = document.createElement('span');
+    small.className = 'carry' + (carry.integralLimit ? ' integral-limit' : '');
+    small.textContent = carry.text;
+    small.style.color = carry.color;
+    el.append(small)
+  }
+  const power = doc.powers[p][i];
+  if (power) {
+    const small = document.createElement('span');
+    small.className = 'carry power' + (power.rootDegree ? ' root-degree' : '') + (power.integralLimit ? ' integral-limit' : '');
+    small.textContent = power.text;
+    small.style.color = power.color;
+    el.append(small)
+  }
+  styleCell(i, el, p);
+}
+
 function render() {
   if (stretchBracket && (stretchBracket.page !== page || stretchBracket.document !== doc)) cancelStretchBracket(false);
   if (keyboardArea?.phase === 'select' && keyboardArea.page !== page) cancelKeyboardArea();
@@ -193,27 +249,7 @@ function render() {
   renderImageSession();
   renderRegion();
   renderKeyboardArea();
-  nodes.forEach((el, i) => {
-    el.textContent = doc.pages[page][i] === '√' ? '' : (doc.pages[page][i] || '');
-    const carry = doc.carries[page][i];
-    if (carry) {
-      const small = document.createElement('span');
-      small.className = 'carry' + (carry.integralLimit ? ' integral-limit' : '');
-      small.textContent = carry.text;
-      small.style.color = carry.color;
-      el.append(small)
-    }
-    const power = doc.powers[page][i];
-    if (power) {
-      const small = document.createElement('span');
-      small.className = 'carry power' + (power.rootDegree ? ' root-degree' : '') + (power.integralLimit ? ' integral-limit' : '');
-      small.textContent = power.text;
-      small.style.color = power.color;
-      el.append(small)
-    }
-    el.classList.toggle('selected', i === pos);
-    styleCell(i)
-  });
+  refreshCells();
   $('name').value = doc.name;
   $('pageLabel').textContent = `Seite ${page+1} von ${doc.pages.length}`;
   $('prev').disabled = page === 0;
@@ -223,17 +259,17 @@ function render() {
   $('redo').disabled = !future.length;
   select(pos, false);
   renderSpread();
-  applyPaperType();
   renderGeo();
   renderCompass();
   renderFunctionTemplate();
 }
 
 function select(i, focus = true, rememberColumn = false) {
-  nodes[pos]?.classList.remove('selected');
+  selectedCell?.classList.remove('selected');
   pos = Math.max(0, Math.min(COUNT - 1, i));
   if (rememberColumn) { returnColumn = pos % COLS; decimalInput = null; }
-  nodes[pos].classList.add('selected');
+  selectedCell = nodes[pos];
+  selectedCell.classList.add('selected');
   const ed = $('editor');
   ed.style.left = (5 + (pos % COLS) * 5) + 'mm';
   ed.style.top = (5 + Math.floor(pos / COLS) * 5) + 'mm';

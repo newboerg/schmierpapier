@@ -2,6 +2,14 @@
 
 [Deutsch](CHANGELOG.md) · [English](CHANGELOG.en.md) · **Français**
 
+## v0.9.1
+
+- Dans les longs documents, la saisie et le changement de page sont plus fluides. L’aperçu avant impression s’affiche aussi plus vite.
+- Les frappes rapides restent dans le bon ordre. Les libellés sont conservés lors du changement de langue et quand tu appuies sur Échap sur un axe gradué.
+- Si tu autorises le stockage dans le navigateur, l’application enregistre aussi les modifications en attente quand tu quittes l’onglet et avant le tutoriel.
+- L’ouverture d’un fichier met fin à toute sélection en cours. Annuler rétablit aussi les réglages du document précédent.
+- Les PDF et les images copiées reflètent le document au début de l’exportation. Les aperçus de tracés sont exclus de l’impression.
+
 ## v0.9
 
 - Avec consentement, le navigateur mémorise la page active. Les fichiers .schmier s’ouvrent toujours à la page 1.

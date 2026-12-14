@@ -84,30 +84,34 @@ $('paper').addEventListener('pointermove', e => {
   if (tool !== 'pen' || geo.visible || functionTemplate) return;
   const point = paperPoint(e);
   if (drag) {
-    drag.end = snappedEnd(drag.start, point);
-    renderLines();
+    const end = snappedEnd(drag.start, point);
+    if (drag.end[0] === end[0] && drag.end[1] === end[1]) return;
+    drag.end = end;
+    drawPenPreview();
     return
   }
   if (e.buttons) {
+    if (!corner) return;
     resetCorner();
-    renderLines();
+    drawPenPreview();
     return
   }
   const next = paperGridPoint(point);
   // Relative to a 5-mm cell: its visible hit area scales with page AND browser zoom.
   const cornerDistance = Math.hypot((point[0] - next[0] * 5) / 5, (point[1] - next[1] * 5) / 5);
   if (next[0] < 0 || next[0] > 42 || next[1] < 0 || next[1] > 59.4 || cornerDistance > .48) {
+    if (!corner) return;
     resetCorner();
-    renderLines();
+    drawPenPreview();
     return
   }
   if (corner && corner[0] === next[0] && corner[1] === next[1]) return;
   resetCorner();
   corner = next;
-  renderLines();
+  drawPenPreview();
   cornerTimer = setTimeout(() => {
     armed = true;
-    renderLines()
+    drawPenPreview()
   }, 62.5);
 });
 $('paper').addEventListener('pointerdown', e => {
@@ -120,7 +124,7 @@ $('paper').addEventListener('pointerdown', e => {
   clearTimeout(cornerTimer);
   suppressContextUntil = Date.now() + 1000;
   $('paper').setPointerCapture(e.pointerId);
-  renderLines();
+  drawPenPreview();
 });
 $('paper').addEventListener('pointerup', e => {
   if (e.button !== 2 || !drag) return;
@@ -134,7 +138,7 @@ $('paper').addEventListener('pointerup', e => {
     changed()
   } else {
     resetCorner();
-    renderLines()
+    drawPenPreview()
   }
   if ($('paper').hasPointerCapture(e.pointerId)) $('paper').releasePointerCapture(e.pointerId);
 });
@@ -142,16 +146,16 @@ document.addEventListener('contextmenu', e => e.preventDefault());
 $('paper').addEventListener('pointerleave', () => {
   if (!drag) {
     resetCorner();
-    renderLines()
+    drawPenPreview()
   }
 });
 $('paper').addEventListener('pointercancel', () => {
   resetCorner();
-  renderLines()
+  drawPenPreview()
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     resetCorner();
-    renderLines()
+    drawPenPreview()
   }
 });

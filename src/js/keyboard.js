@@ -13,6 +13,8 @@ let arrowPending = null, chordLatched = false;
 
 // @part part-03
 document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') ||
+      (editableDialogField(e.target) && e.key.toLowerCase() !== 's')) return;
   if (originalShortcutEvents.get(e)?.definition?.id === 'print') {
     e.preventDefault();
     if (!e.repeat) $('print').click();
@@ -34,7 +36,8 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('keydown', event => {
-  if (tutorial || $('helpDialog').open || event.altKey || event.shiftKey) return;
+  if (tutorial || document.querySelector('dialog[open]') || editableDialogField(event.target) ||
+      event.altKey || event.shiftKey) return;
   const command = (event.ctrlKey || event.metaKey) && ['n', 'o'].includes(event.key.toLowerCase());
   if (!command && event.key !== 'F11') return;
   event.preventDefault(); event.stopImmediatePropagation();
@@ -46,6 +49,7 @@ window.addEventListener('keydown', event => {
 
 // @part part-04
 function drawKeyboardLine() {
+  $('lineLayer').querySelectorAll('.keyboard-line-preview').forEach(node => node.remove());
   if (!keyboardLine || keyboardLine.page !== page) return;
   const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
   ['x1', 'y1', 'x2', 'y2'].forEach((key, i) => el.setAttribute(key, [...keyboardLine.start, ...keyboardLine.end][i] * 5));
@@ -78,7 +82,7 @@ function cancelKeyboardLine() {
   arrowPending = null;
   lineKeys.clear();
   chordLatched = false;
-  renderLines();
+  drawKeyboardLine();
 }
 
 // @part part-05
@@ -118,7 +122,7 @@ function keyboardChord(horizontal) {
   const x = pos % COLS + 1, y = Math.floor(pos / COLS) + 1;
   keyboardLine = { horizontal, page, anchor: horizontal ? x : y, cursor: horizontal ? x : y,
     start: [x, horizontal ? y + 1 : y], end: horizontal ? [x + 1, y + 1] : [x, y + 1] };
-  renderLines();
+  drawKeyboardLine();
   status('Tastaturstrich: Pfeiltasten ändern Länge und Kante · gleiche Doppeltaste oder Enter bestätigt · Esc bricht ab');
 }
 
@@ -144,6 +148,42 @@ function finishPenNumberHold(code, insertDigit = false) {
     if (tutorial) tourFeedback('Halte die angegebene Zahl etwas länger gedrückt, bis der Stift gewählt ist, oder klicke auf den markierten Stift.');
     else writeShortcutTap(held.digit, held.shortcut);
   }
+}
+
+function finishGreekTap() {
+  const held = greekHold;
+  greekHold = null;
+  clearTimeout(held.timer);
+  if (!held.opened && document.activeElement === held.target) {
+    if (tutorial) tourFeedback('Halte P etwas länger gedrückt, bis das griechische Zeichenmenü erscheint.');
+    else writeShortcutTap(held.key, held.shortcut);
+  }
+}
+
+function finishEnterTap() {
+  const held = enterHold;
+  enterHold = null;
+  clearTimeout(held.timer);
+  if (!held.opened && document.activeElement === held.target) held.target.dispatchEvent(new KeyboardEvent('keydown', {
+    key: 'Enter', code: held.code, ctrlKey: held.ctrlKey, shiftKey: held.shiftKey, bubbles: true, cancelable: true
+  }));
+}
+
+// Another tool may capture the second key before the first key is released.
+function flushTypingBefore(event) {
+  if (tutorial || event.target !== $('editor') || event.isComposing || event.repeat ||
+      /^(Shift|Control|Alt|Meta)$/.test(event.key)) return;
+  if (arrowPending && !event.key.startsWith('Arrow')) flushArrow();
+  for (const [code, held] of actionHolds) {
+    if (!held.fired && code !== actionHoldCode(event)) finishActionHold(code, true);
+  }
+  for (const [code, held] of penNumberHolds) {
+    if (!held.selected && code !== event.code) finishPenNumberHold(code, true);
+  }
+  if (greekHold && !greekHold.opened && event.code !== 'KeyP') finishGreekTap();
+  if (enterHold && !enterHold.opened && enterHold.rawCode !== inputKeyCode(event)) finishEnterTap();
+  if (drawingShortcutHold && !drawingShortcutHold.fired && drawingShortcutHold.code !== event.code) finishDrawingShortcut(true);
+  if (shortcutHintHold && !shortcutHintHold.fired && shortcutHintHold.code !== event.code) finishShortcutHintHold(true);
 }
 
 function initialiseMathTools() {
@@ -293,7 +333,7 @@ function initialiseMathTools() {
         line.start[axis] = line.cursor < line.anchor ? line.anchor + 1 : line.anchor;
         line.end[axis] = line.cursor < line.anchor ? line.cursor : line.cursor + 1;
       }
-      renderLines();
+      drawKeyboardLine();
     };
     pending.timer = setTimeout(() => {
       if (arrowPending === pending) flushArrow();
@@ -307,19 +347,12 @@ function initialiseMathTools() {
       return;
     }
     if (event.code === 'KeyP' && greekHold) {
-      const held = greekHold; greekHold = null; clearTimeout(held.timer);
       event.preventDefault(); event.stopImmediatePropagation();
-      if (!held.opened && document.activeElement === held.target) {
-        if (tutorial) tourFeedback('Halte P etwas länger gedrückt, bis das griechische Zeichenmenü erscheint.');
-        else writeShortcutTap(held.key, held.shortcut);
-      }
+      finishGreekTap();
     }
     if (event.key === 'Enter' && enterHold?.rawCode === inputKeyCode(event)) {
-      const held = enterHold; enterHold = null; clearTimeout(held.timer);
       event.preventDefault(); event.stopImmediatePropagation();
-      if (!held.opened && document.activeElement === held.target) held.target.dispatchEvent(new KeyboardEvent('keydown', {
-        key: 'Enter', code: held.code, ctrlKey: held.ctrlKey, shiftKey: held.shiftKey, bubbles: true, cancelable: true
-      }));
+      finishEnterTap();
     }
     if (event.key.startsWith('Arrow')) {
       lineKeys.delete(event.key);
@@ -548,6 +581,7 @@ function initialiseExtendedControls() {
   window.addEventListener('keydown', event => {
     for (const code of [...actionHolds.keys()]) if (code !== actionHoldCode(event)) finishActionHold(code, true);
     if (event.repeat && actionHolds.get(actionHoldCode(event))?.fired) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    if (editableDialogField(event.target) || document.querySelector('dialog[open]')) return;
     if (extraMenu && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', 'Escape'].includes(event.key)) {
       event.preventDefault(); event.stopImmediatePropagation();
       if (event.key === 'Escape') { closeExtraMenu(); return; }

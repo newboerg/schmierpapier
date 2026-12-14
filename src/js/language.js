@@ -24,7 +24,7 @@ function preferredLanguage() {
 let language = preferredLanguage();
 
 function holdTimeText(text) {
-  if (typeof text !== 'string') return text;
+  if (typeof text !== 'string' || !/0[,.]6/.test(text)) return text;
   const seconds = (settings.holdDelay / 1000).toLocaleString(language, { maximumFractionDigits: 2 });
   return text.replace(/0[,.]6(?=\s*(?:Sekunden|seconds|seconde|s\b))/g, seconds);
 }
@@ -34,7 +34,7 @@ function translateSource(source) {
   const index = language === 'en' ? 0 : 1,
     trimmed = source.trim(),
     entry = UI_TRANSLATIONS[trimmed];
-  if (entry) return source.replace(trimmed, entry[index]);
+  if (Array.isArray(entry)) return source.replace(trimmed, entry[index]);
   let match;
   const patterns = LOCALES[language].dynamicPatterns;
   for (const [pattern, format] of patterns) {
@@ -72,7 +72,10 @@ function translatedValue(node, key, value) {
   return next
 }
 
-function localiseInterface() {
+// Never translate user writing or walk the drawing layers on pointer movements.
+const localeSkip = 'script,style,#name,.numberline-label,#helpContent,#helpNav,#language option,#storageConsentDialog,' +
+  '.line-layer,.image-layer,.freehand-layer,.paper-grid,#printSheets';
+function localiseInterface(roots = [document.documentElement]) {
   const visit = node => {
     if (node.nodeType === Node.TEXT_NODE) {
       const next = translatedValue(node, 'text', node.nodeValue);
@@ -80,7 +83,7 @@ function localiseInterface() {
       return
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
-    if (node.matches('script,style,#name,.numberline-label,#helpContent,#helpNav,#language option,#storageConsentDialog')) return;
+    if (node.matches(localeSkip)) return;
     for (const attr of ['title', 'aria-label', 'placeholder'])
       if (node.hasAttribute(attr)) {
         const old = node.getAttribute(attr),
@@ -92,7 +95,7 @@ function localiseInterface() {
   };
   // Disconnect while changing text, avoiding observer loops and preserving source strings.
   localeObserver?.disconnect();
-  visit(document.documentElement);
+  for (const root of roots) visit(root);
   localeObserver?.observe(document.body, {
     subtree: true,
     childList: true,
@@ -154,7 +157,19 @@ function initialiseLanguage() {
     nativeConfirm = window.confirm.bind(window);
   window.alert = message => nativeAlert(tr(String(message)));
   window.confirm = message => nativeConfirm(tr(String(message)));
-  localeObserver = new MutationObserver(() => localiseInterface());
+  const skipChanges = localeSkip + ',.cells,#editor';
+  localeObserver = new MutationObserver(records => {
+    const roots = new Set();
+    for (const record of records) {
+      const target = record.target;
+      const element = target.nodeType === Node.ELEMENT_NODE ? target : target.parentElement;
+      if (!element?.isConnected || element.closest(skipChanges)) continue;
+      if (record.type === 'childList') {
+        for (const node of record.addedNodes) if (node.isConnected) roots.add(node);
+      } else roots.add(target);
+    }
+    if (roots.size) localiseInterface(roots);
+  });
   document.getElementById('language').addEventListener('change', e => setLanguage(e.target.value));
   setLanguage(language, false);
 }

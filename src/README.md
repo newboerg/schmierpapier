@@ -11,6 +11,16 @@ python3 -m unittest discover -s src/tests -v
 
 Unter Windows gegebenenfalls `py -3` statt `python3` verwenden. `--watch` läuft, bis du Strg+C drückst. Die fertige Datei im Browser neu laden, um Änderungen zu sehen. `src/index.html` enthält Build-Platzhalter und ist keine ausführbare Vorschau.
 
+Für die Build-Tests genügt Python. Die optionalen Browsertests öffnen die fertige Datei lokal in einem eigenen Browserkontext. Ohne Playwright oder passenden Browser überspringt der Testlauf diese Tests.
+
+Mit installiertem Google Chrome oder Chromium kannst du die gesamte Testsuite zum Beispiel mit `uv` ausführen. Für Firefox und WebKit benötigst du zusätzlich die jeweilige Playwright-Browserinstallation.
+
+```sh
+uv run --with playwright python -m unittest discover -s src/tests -v
+SP_BROWSER=firefox uv run --with playwright python -m unittest discover -s src/tests -v
+SP_BROWSER=webkit uv run --with playwright python -m unittest discover -s src/tests -v
+```
+
 | Quelle | Inhalt |
 |---|---|
 | `index.html` | Grundgerüst und Buttons, mit deutschen Fallback-Texten |
@@ -38,6 +48,7 @@ Unter Windows gegebenenfalls `py -3` statt `python3` verwenden. `--watch` läuft
 | `assets/logos/` | Eingebettete SVG-Logos |
 | `build.json` | Verwendete Dateien, Assets und genaue Zusammenbaureihenfolge |
 | `tests/test_build.py` | Tests für Build, Übersetzungsprüfung, Assets und Watch-Modus |
+| `tests/test_browser.py` | Optionale Browsertests für Eingabe, Werkzeuge, Seitenwechsel, Speichern und Export |
 
 ## JavaScript-Reihenfolge
 

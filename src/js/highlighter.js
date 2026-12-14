@@ -6,9 +6,9 @@
  * Textmarker bleiben an Schreibkästchen gebunden. Radieren prüft den gesamten Mausweg,
  * damit schnelle Bewegungen keine Linien überspringen. Zirkelbögen behalten ihre Strichgruppe.
  */
-function styleCell(i) {
-  nodes[i].style.color = doc.inks[page][i] || '#172e65';
-  nodes[i].style.backgroundColor = doc.highlights[page][i] ? doc.highlights[page][i] + '80' : ''
+function styleCell(i, el = nodes[i], p = page) {
+  el.style.color = doc.inks[p][i] || '#172e65';
+  el.style.backgroundColor = doc.highlights[p][i] ? doc.highlights[p][i] + '80' : ''
 }
 
 // @part part-02
@@ -29,6 +29,7 @@ function paintTo(point) {
       index = row * COLS + col;
     if (tool === 'eraser') delete doc.highlights[page][index];
     else doc.highlights[page][index] = markerColor;
+    paintedCells.set(index, null);
     styleCell(index)
   }
   markDrag.last = point;

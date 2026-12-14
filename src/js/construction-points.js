@@ -67,7 +67,7 @@ async function placeConstructionPoint() {
   cancelConstructionPoint(false);
   changed(); select(pos);
 }
-function drawConstructionPoints(layer) {
+function drawConstructionPoints(layer, p) {
   function draw(point, preview=false) {
     const group = geoSvg('g',{class:preview?'construction-point-preview':'construction-point'},layer);
     geoSvg('path',{d:`M ${point.x-1} ${point.y} H ${point.x+1} M ${point.x} ${point.y-1} V ${point.y+1}`,
@@ -82,15 +82,15 @@ function drawConstructionPoints(layer) {
       if(tallTextMeasure.measureText(point.label).width>label.maxWidth){text.setAttribute('textLength',label.maxWidth);text.setAttribute('lengthAdjust','spacingAndGlyphs');}
     }
   }
-  for (const point of doc.constructionPoints?.[page] || []) draw(point);
-  if (constructionPointTool?.page===page && constructionPointTool.document===doc) {
+  for (const point of doc.constructionPoints?.[p] || []) draw(point);
+  if (layer === $('lineLayer') && constructionPointTool?.page===page && constructionPointTool.document===doc) {
     draw({x:constructionPointTool.point[0],y:constructionPointTool.point[1],label:''},true);
   }
 }
-function paintConstructionPoints(context, scale, p) {
+function paintConstructionPoints(context, scale, p, source, font) {
   context.save(); context.scale(scale,scale); context.setLineDash([]); context.lineWidth=.3;
-  context.font='3.4px '+writingFont(); context.textBaseline='alphabetic';
-  for (const point of doc.constructionPoints?.[p] || []) {
+  context.font='3.4px '+font; context.textBaseline='alphabetic';
+  for (const point of source.constructionPoints?.[p] || []) {
     context.strokeStyle=context.fillStyle=point.color;
     context.beginPath();context.moveTo(point.x-1,point.y);context.lineTo(point.x+1,point.y);
     context.moveTo(point.x,point.y-1);context.lineTo(point.x,point.y+1);context.stroke();
@@ -104,7 +104,7 @@ function initialiseConstructionPoints() {
 }
 // Capture before geometry and editor listeners so placement cannot also write or draw.
 window.addEventListener('keydown',event => {
-  if (!constructionPointTool || document.querySelector('dialog[open]')) return;
+  if (editableDialogField(event.target) || !constructionPointTool || document.querySelector('dialog[open]')) return;
   if (event.ctrlKey || event.metaKey || event.altKey || event.key==='Tab' || event.key==='F1') return;
   if (event.key.toLowerCase()==='j') return;
   event.preventDefault();event.stopImmediatePropagation();

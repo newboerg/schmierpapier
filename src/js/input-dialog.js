@@ -138,6 +138,7 @@ window.addEventListener('keydown',event=>{
     }
   }
   translateShortcutEvent(event, code);
+  if (fresh && event.isTrusted) flushTypingBefore(event);
   if (event.key === 'F4' && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey &&
       event.target === $('editor') && !document.querySelector('dialog[open]') && !tutorial) {
     event.preventDefault(); event.stopImmediatePropagation();

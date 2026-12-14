@@ -16,16 +16,16 @@ function decimalMarkLayout(index, tall) {
   };
 }
 
-function pageDecimalMarks(p) {
-  const tallOwners = new Set(doc.tallBrackets[p].filter(entry => entry.text).map(entry => entry.upper));
-  return Object.entries(doc.decimalMarks[p]).map(([index, mark]) => {
+function pageDecimalMarks(p, source = doc) {
+  const tallOwners = new Set(source.tallBrackets[p].filter(entry => entry.text).map(entry => entry.upper));
+  return Object.entries(source.decimalMarks[p]).map(([index, mark]) => {
     const tall = tallOwners.has(+index);
     return { mark, tall, ...decimalMarkLayout(+index, tall) };
   });
 }
 
-function drawDecimalMarks(layer) {
-  for (const { mark, tall, x, y, size } of pageDecimalMarks(page)) {
+function drawDecimalMarks(layer, p) {
+  for (const { mark, tall, x, y, size } of pageDecimalMarks(p)) {
     geoSvg('text', { x, y, class: 'decimal-mark', 'font-size': size, fill: mark.color,
       'text-anchor': tall ? 'middle' : 'start',
       'dominant-baseline': tall ? 'central' : 'alphabetic' }, layer).textContent = mark.text;

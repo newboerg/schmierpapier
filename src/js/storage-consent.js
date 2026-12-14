@@ -59,6 +59,7 @@ function openStorageConsent(initial = false) {
 }
 function chooseStorage(allow) {
   clearTimeout(saveTimer);
+  saveTimer = null;
   const firstChoice = initialStoragePrompt;
   initialStoragePrompt = false;
   storageAllowed = allow;

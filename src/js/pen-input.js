@@ -18,24 +18,27 @@ function freehandPath(points) {
     : ` l .001 0`);
 }
 
-function renderFreehand() {
-  let layer = $('paper').querySelector('.freehand-layer');
+function renderFreehand(sheet = $('paper'), p = page) {
+  let layer = sheet.querySelector('.freehand-layer');
   if (!layer) {
     layer = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     layer.setAttribute('class', 'freehand-layer');
     layer.setAttribute('viewBox', '0 0 210 297');
     layer.setAttribute('preserveAspectRatio', 'none');
     layer.setAttribute('aria-hidden', 'true');
-    $('paper').append(layer);
+    sheet.append(layer);
   }
   layer.replaceChildren();
-  for (const stroke of doc.freehand?.[page] || []) {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', freehandPath(stroke.points));
-    path.setAttribute('stroke', stroke.color);
-    path.setAttribute('stroke-width', stroke.width);
-    layer.append(path);
-  }
+  for (const stroke of doc.freehand?.[p] || []) appendFreehandPath(layer, stroke);
+}
+
+function appendFreehandPath(layer, stroke) {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', freehandPath(stroke.points));
+  path.setAttribute('stroke', stroke.color);
+  path.setAttribute('stroke-width', stroke.width);
+  layer.append(path);
+  return path;
 }
 
 function freehandTouches(stroke, from, to, radius) {
@@ -88,11 +91,11 @@ function startPenGesture(event) {
     doc.freehand ??= doc.pages.map(() => []);
     doc.freehand[page].push(stroke);
     penGesture.stroke = stroke;
+    penGesture.path = appendFreehandPath($('paper').querySelector('.freehand-layer'), stroke);
   } else {
     updatePenGesture(event);
   }
   try { $('paper').setPointerCapture(event.pointerId); } catch {}
-  renderFreehand();
   return true;
 }
 
@@ -102,6 +105,7 @@ function updatePenGesture(event) {
   let samples;
   try { samples = event.getCoalescedEvents?.(); } catch {}
   const events = samples?.length ? [...samples, event] : [event];
+  let dirty = false;
   for (const sample of events) {
     const point = penPoint(sample);
     if (gesture.erase) {
@@ -112,17 +116,24 @@ function updatePenGesture(event) {
           gesture.checkpointed = true;
         }
         eraseFreehand(page, gesture.previous, point);
+        dirty = true;
       }
     } else {
       const points = gesture.stroke.points;
       const last = points[points.length - 1];
       if (points.length < 50000 && Math.hypot(point[0] - last[0], point[1] - last[1]) >= .08) {
         points.push(point);
+        dirty = true;
       }
     }
     gesture.previous = point;
   }
-  renderFreehand();
+  if (!dirty) return;
+  if (gesture.erase) renderFreehand();
+  else {
+    if (!gesture.path?.isConnected) gesture.path = $('paper').querySelector('.freehand-layer').lastElementChild;
+    gesture.path?.setAttribute('d', freehandPath(gesture.stroke.points));
+  }
 }
 
 function finishPenGesture() {
@@ -154,7 +165,7 @@ function startGuidedPen(event) {
   return true;
 }
 
-function endGuidedPen(event) {
+function endGuidedPen(event = {}) {
   const stroke = guidedPen;
   if (!stroke || (event.pointerId !== undefined && event.pointerId !== stroke.id)) return;
   guidedPen = null;

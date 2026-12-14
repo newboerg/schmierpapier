@@ -327,7 +327,7 @@ function keyboardGeoHint() {
 }
 
 window.addEventListener('keydown', event => {
-  if (!geo.visible || !geo.keyboard || tutorial) return;
+  if (!geo.visible || !geo.keyboard || tutorial || editableDialogField(event.target) || document.querySelector('dialog[open]')) return;
   event.preventDefault(); event.stopImmediatePropagation();
   const state = geo.keyboard;
   if (event.key === 'Escape') {

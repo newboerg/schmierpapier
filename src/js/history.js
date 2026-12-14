@@ -1,12 +1,13 @@
 // history — assembled in src/build.json order; shared classic-script scope.
 
 // @part part-01
-function checkpoint() {
+function checkpoint({ restoreSettings = false } = {}) {
   history.push(JSON.stringify({
     doc,
     page,
     pos,
-    returnColumn
+    returnColumn,
+    ...(restoreSettings ? { settings } : {})
   }));
   trimHistory(history);
   future = []
@@ -16,17 +17,22 @@ function checkpoint() {
 function restore(from, to) {
   finishPenGesture();
   if (!from.length) return;
-  finishNumberLabels();
+  finishNumberLabels(false);
+  cancelKeyboardArea();
+  cancelKeyboardLine();
+  cancelStrike();
   cancelRegion();
+  const state = JSON.parse(from.pop());
   to.push(JSON.stringify({
     doc,
     page,
     pos,
-    returnColumn
+    returnColumn,
+    ...(state.settings ? { settings } : {})
   }));
   trimHistory(to);
-  const state = JSON.parse(from.pop());
   doc = state.doc;
+  if (state.settings) applySettings(state.settings, true);
   page = state.page;
   pos = state.pos;
   returnColumn = state.returnColumn ?? pos % COLS;

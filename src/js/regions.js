@@ -94,13 +94,32 @@ function splitRegionLines(lines, r) {
   }
 }
 
-function snapshotRegion(sourcePage, r) {
-  const data = {};
-  for (const field of REGION_FIELDS) {
-    data[field] = {};
-    for (const [k, v] of Object.entries(doc[field][sourcePage]))
-      if (inRegion(+k, r)) data[field][k] = JSON.parse(JSON.stringify(v))
+// A selection may cross one end of a multi-row symbol. Keep its limits,
+// root degree or decimal separator attached until the whole symbol is selected.
+function visitRegionCells(p, rect, visit) {
+  const attached = new Set();
+  for (const symbol of doc.tallBrackets[p]) {
+    const top = symbol.upper, bottom = bracketLastIndex(symbol);
+    if (inRegion(top, rect) && inRegion(bottom, rect)) continue;
+    if (symbol.text) attached.add('decimalMarks:' + top);
+    if (symbol.side === '√' && doc.powers[p][top]?.rootDegree) attached.add('powers:' + top);
+    if (symbol.side === '∫') {
+      if (doc.powers[p][top]?.integralLimit) attached.add('powers:' + top);
+      if (doc.carries[p][bottom]?.integralLimit) attached.add('carries:' + bottom);
+    }
   }
+  for (const field of REGION_FIELDS) {
+    for (const key of Object.keys(doc[field][p])) {
+      if (inRegion(+key, rect) && !attached.has(field + ':' + key)) visit(field, key);
+    }
+  }
+}
+
+function snapshotRegion(sourcePage, r) {
+  const data = Object.fromEntries(REGION_FIELDS.map(field => [field, {}]));
+  visitRegionCells(sourcePage, r, (field, key) => {
+    data[field][key] = structuredClone(doc[field][sourcePage][key]);
+  });
   data.constructionPoints = (doc.constructionPoints?.[sourcePage] || []).filter(point => constructionPointInRegion(point, r)).map(point => ({ ...point }));
   data.images = (doc.images?.[sourcePage] || []).filter(image => imageWithinRect(image, r)).map(image => ({ ...image }));
   data.taskLabels = Object.fromEntries(Object.entries(doc.taskLabels[sourcePage]).filter(([key, label]) =>
@@ -122,11 +141,11 @@ function snapshotRegion(sourcePage, r) {
 }
 
 function eraseRegion(targetPage, r) {
+  // Moving a region across the spread edits the inactive page in place.
+  if (targetPage === companionCache?.index) companionCache = null;
   if (doc.constructionPoints) doc.constructionPoints[targetPage] = doc.constructionPoints[targetPage].filter(point => !constructionPointInRegion(point, r));
   if (doc.images) doc.images[targetPage] = doc.images[targetPage].filter(image => !imageWithinRect(image, r));
-  for (const field of REGION_FIELDS)
-    for (const key of Object.keys(doc[field][targetPage]))
-      if (inRegion(+key, r)) delete doc[field][targetPage][key];
+  visitRegionCells(targetPage, r, (field, key) => { delete doc[field][targetPage][key]; });
   for (const [key, label] of Object.entries(doc.taskLabels[targetPage]))
     if (inRegion(+key, r) && inRegion(+key + 1 + (label.height - 1) * COLS, r)) delete doc.taskLabels[targetPage][key];
   for (const key of Object.keys(doc.fractionEquals[targetPage]))
@@ -138,6 +157,12 @@ function eraseRegion(targetPage, r) {
   doc.numberLines[targetPage] = doc.numberLines[targetPage].filter(axis => !numberLineInRegion(axis, r));
 }
 
+function regionFits(x, y) {
+  if (x + region.rect.w <= COLS && y + region.rect.h <= ROWS) return true;
+  status('Der Bereich passt hier nicht vollständig auf das Blatt. Bitte ein anderes Ziel wählen.');
+  return false;
+}
+
 function pasteRegion(point) {
   const r = region.rect,
     target = {
@@ -146,10 +171,7 @@ function pasteRegion(point) {
       w: r.w,
       h: r.h
     };
-  if (target.x + target.w > COLS || target.y + target.h > ROWS) {
-    status('Der Bereich passt hier nicht vollständig auf das Blatt. Bitte ein anderes Ziel wählen.');
-    return
-  }
+  if (!regionFits(target.x, target.y)) return;
   checkpoint();
   const data = region.data,
     dx = target.x - r.x,
@@ -158,8 +180,7 @@ function pasteRegion(point) {
   if (region.mode === 'cut') eraseRegion(region.sourcePage, r);
   eraseRegion(page, target);
   for (const field of REGION_FIELDS)
-    for (const [k, v] of Object.entries(data[field])) doc[field][page][+k + offset] = JSON.parse(JSON
-      .stringify(v));
+    for (const [k, v] of Object.entries(data[field])) doc[field][page][+k + offset] = structuredClone(v);
   doc.constructionPoints ??= doc.pages.map(() => []);
   doc.constructionPoints[page].push(...(data.constructionPoints || []).map(point => ({ ...point, x: point.x + dx * 5, y: point.y + dy * 5 })));
   doc.images ??= doc.pages.map(() => []);
@@ -173,7 +194,6 @@ function pasteRegion(point) {
   doc.lines[page].push(...data.lines.map(([x1, y1, x2, y2, color, ...style]) => [x1 + dx, y1 + dy, x2 + dx, y2 + dy,
     color, ...style
   ]));
-  doc.lines[page] = toggleLineCoverage(doc.lines[page], [0, 0], [0, 0], ink);
   doc.freehand[page].push(...data.freehand.map(stroke => ({
     ...stroke, points: stroke.points.map(([x, y]) => [x + dx * 5, y + dy * 5])
   })));

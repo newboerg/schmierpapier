@@ -3,6 +3,13 @@
 // @part part-01
 const APP_VERSION = '{{version}}';
 const RELEASE_NOTES = [
+  { version: '0.9.1', items: [
+    "Bei langen Dokumenten reagiert die App beim Schreiben und Blättern schneller. Auch die Druckansicht ist schneller bereit.",
+    "Schnelle Tastenfolgen behalten ihre Reihenfolge. Eigene Beschriftungen bleiben beim Sprachwechsel und mit Esc am Zahlenstrahl erhalten.",
+    "Bei aktivierter Browsersicherung speichert die App ausstehende Änderungen auch beim Verlassen des Tabs und vor dem Tutorial.",
+    "Beim Laden endet eine offene Bereichsauswahl. Rückgängig stellt auch die vorherigen Dokumenteinstellungen wieder her.",
+    "PDF und kopierte Bildausschnitte zeigen den Stand zu Beginn des Exports. Die Druckansicht enthält keine Zeichenvorschau."
+  ] },
   { version: '0.9', items: ["Bei Zustimmung merkt sich die Browsersicherung die aktive Seite. .schmier-Dateien öffnen immer auf Seite 1.", "Am linken und rechten Blattrand blättern Flächen zur vorherigen oder nächsten Seite beziehungsweise Doppelseite.", "Ausgewählte Kästchen lassen sich als Bild in die Zwischenablage kopieren."] },
   { version: '0.8.9', items: ["Die Werkzeugleiste ist kompakter. Die Sprachwahl zeigt eine Flagge, das Geodreieck nur sein Symbol, und der Datei-Button heißt „Speichern“. Die Symbolsuche trägt eine Lupe mit π."] },
   { version: '0.8.8', items: ["Die Funktionsschablone lässt sich flüssiger verschieben, drehen und nachzeichnen. Bei aktiver Schablone ist die Eckenauswahl für normale Rasterstriche pausiert."] },

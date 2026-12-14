@@ -1,6 +1,28 @@
 // new-document — assembled in src/build.json order; shared classic-script scope.
 
 // @part part-01
+// A pending cut or drawing gesture must never refer to a different document.
+function prepareDocumentReplacement(restoreSettings = false) {
+  finishPenGesture();
+  endGuidedPen();
+  cancelImageSession(false);
+  cancelConstructionPoint(false);
+  cancelStretchBracket(false);
+  finishMark();
+  finishNumberLabels(false);
+  cancelKeyboardArea();
+  cancelKeyboardLine();
+  cancelStrike();
+  hideCompass(false, false);
+  stopFunctionTemplate();
+  Object.assign(geo, { visible: false, placing: false, gesture: null, keyboard: null, edgeHover: null });
+  cancelNumberLine(false);
+  cancelRegion();
+  resetCorner();
+  decimalInput = null;
+  checkpoint({ restoreSettings });
+}
+
 $('newFile').onclick = async () => {
   const hasContent = doc.pages.some(p => Object.keys(p).length) || ['lines', 'pencilLines', 'numberLines', 'freehand',
       'tallBrackets', 'images', 'constructionPoints'
@@ -9,13 +31,7 @@ $('newFile').onclick = async () => {
   if (hasContent && !await requestConfirmation(
       'Neue Datei erstellen? Das aktuelle Dokument wird ersetzt. Speichere es vorher bei Bedarf als .schmier-Datei.'
       )) return;
-  cancelKeyboardArea(); cancelKeyboardLine(); cancelStrike();
-  hideCompass();
-  cancelNumberLine(false);
-  finishMark();
-  cancelRegion();
-  checkpoint();
-  resetCorner();
+  prepareDocumentReplacement();
   doc = validate({
     version: 1,
     grid: 'inset-a4',

@@ -197,7 +197,7 @@ function commitStretchBracket() {
 
 function initialiseStretchBrackets() {
   window.addEventListener('keydown', event => {
-    if (!stretchBracket) return;
+    if (!stretchBracket || editableDialogField(event.target) || document.querySelector('dialog[open]')) return;
     event.preventDefault(); event.stopImmediatePropagation();
     if (stretchBracket.pendingInput || event.timeStamp < stretchBracket.inputAfter) return;
     if (event.key === 'Escape') { cancelStretchBracket(); return; }

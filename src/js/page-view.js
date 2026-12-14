@@ -15,6 +15,33 @@ $('pageView').onchange = () => {
 };
 
 // @part part-02
+// The companion and print pages have no editor. Position just the occupied cells
+// on the same fixed grid and draw from the requested page without switching focus.
+function staticPaper(p) {
+  const sheet = document.createElement('div');
+  sheet.className = 'paper' + (paperTypeAt(p) === 'millimeter' ? ' millimeter' : '');
+  setPaperGrid(sheet, paperTypeAt(p));
+  const cells = document.createElement('div');
+  cells.className = 'cells';
+  for (const i of occupiedCells(p)) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.index = i;
+    cell.style.gridColumnStart = i % COLS + 1;
+    cell.style.gridRowStart = Math.floor(i / COLS) + 1;
+    paintCell(cell, i, p);
+    cells.append(cell);
+  }
+  const layer = $('lineLayer').cloneNode(false);
+  layer.removeAttribute('id');
+  sheet.append(cells, layer);
+  renderImages(true, sheet, p);
+  renderFreehand(sheet, p);
+  drawDocumentLines(layer, p);
+  return sheet;
+}
+
+let companionCache;
 function renderSpread() {
   scaleSpread();
   const spread = $('spread');
@@ -25,6 +52,10 @@ function renderSpread() {
   $('pageEdgeNext').disabled = !!tutorial || last >= doc.pages.length - 1;
   $('pageEdgePrevious').onclick = () => { if (!tutorial && first > 0) travel(first - 1 - page); };
   $('pageEdgeNext').onclick = () => { if (!tutorial && last < doc.pages.length - 1) travel(last + 1 - page); };
+  const other = page % 2 === 0 ? page + 1 : page - 1;
+  if (pageView === '2' && companionCache?.index === other && companionCache.cells === doc.pages[other] &&
+      companionCache.font === settings.font && companionCache.element.parentNode === spread) return;
+  companionCache = null;
   spread.querySelector('.companion')?.remove();
   spread.querySelectorAll('.paper-badge').forEach(el => el.remove());
   const badge = document.createElement('span');
@@ -32,7 +63,6 @@ function renderSpread() {
   badge.textContent = `Blatt ${page+1}`;
   $('paper').append(badge);
   if (pageView === '1') return;
-  const other = page % 2 === 0 ? page + 1 : page - 1;
   if (other >= doc.pages.length) {
     const blank = document.createElement('div');
     blank.className = 'paper companion blank-page';
@@ -42,47 +72,16 @@ function renderSpread() {
     button.title = 'Ein zweites Blatt hinzufügen';
     button.onclick = () => $('add').click();
     blank.append(button);
+    companionCache = { index: other, cells: undefined, font: settings.font, element: blank };
     spread.append(blank);
     return
   }
-  const savedPage = page;
-  page = other;
-  renderLines();
-  const companion = $('paper').cloneNode(true);
-  page = savedPage;
-  renderLines();
-  companion.querySelector('.editor')?.remove();
-  companion.querySelectorAll('.geo-overlay,.function-template-overlay').forEach(el => el.remove());
-  companion.querySelector('.compass-overlay')?.remove();
-  companion.querySelector('.axis-label-editor')?.remove();
-  companion.querySelectorAll('.region-box,.paper-badge,.keyboard-line-preview,.keyboard-area,.stretch-bracket-preview,.construction-point-preview').forEach(el => el.remove());
-  companion.removeAttribute('id');
-  companion.className = 'paper companion' + (paperTypeAt(other) === 'millimeter' ? ' millimeter' : '');
-  setPaperGrid(companion, paperTypeAt(other));
-  companion.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  const companion = staticPaper(other);
+  companion.classList.add('companion');
   const otherBadge = document.createElement('span');
   otherBadge.className = 'paper-badge';
   otherBadge.textContent = `Blatt ${other+1}`;
   companion.append(otherBadge);
-  companion.querySelectorAll('.cell').forEach((el, index) => {
-    el.classList.remove('selected');
-    el.textContent = doc.pages[other][index] === '√' ? '' : (doc.pages[other][index] || '');
-    el.style.color = doc.inks[other][index] || '#172e65';
-    el.style.backgroundColor = doc.highlights[other][index] ? doc.highlights[other][index] + '80' : '';
-    for (const [field, css] of [
-        ['carries', 'carry'],
-        ['powers', 'carry power']
-      ]) {
-      const value = doc[field][other][index];
-      if (value) {
-        const small = document.createElement('span');
-        small.className = css + (field === 'powers' && value.rootDegree ? ' root-degree' : '') + (value.integralLimit ? ' integral-limit' : '');
-        small.textContent = value.text;
-        small.style.color = value.color;
-        el.append(small)
-      }
-    }
-  });
   companion.addEventListener('click', e => {
     const r = companion.getBoundingClientRect(),
       x = (e.clientX - r.left) * 210 / r.width,
@@ -90,6 +89,7 @@ function renderSpread() {
       col = Math.floor((x - 5) / 5),
       row = Math.floor((y - 5) / 5);
     if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+    if (region?.phase === 'place' && !regionFits(col, row)) return;
     page = other;
     persist();
     pos = row * COLS + col;
@@ -100,6 +100,7 @@ function renderSpread() {
     render();
     select(pos, true, true)
   });
+  companionCache = { index: other, cells: doc.pages[other], font: settings.font, element: companion };
   if (other < page) spread.insertBefore(companion, $('paper'));
   else spread.append(companion);
 }

@@ -42,19 +42,24 @@ const helpPlainText = article => {
 const helpNormalize = text => text.toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/ß/g, 'ss');
 
-function renderHelp() {
+let helpIndex;
+function indexedHelpArticles() {
+  if (helpIndex?.language === language && helpIndex.delay === settings.holdDelay) return helpIndex.entries;
   const cheatSheet = { title: tr('Spickzettel für Tastenkürzel'),
     keywords: 'Spickzettel cheat sheet Tastatur clavier raccourcis keyboard print PDF A4',
     html: tr('Aktuelle Tastenbelegung als faltbaren Spickzettel drucken.'), dynamic: true };
-  const articles = [cheatSheet, ...currentHelpArticles()],
+  const entries = [cheatSheet, ...currentHelpArticles()].map((article, index) => ({
+    article, index, search: helpNormalize(helpPlainText(article))
+  }));
+  helpIndex = { language, delay: settings.holdDelay, entries };
+  return entries;
+}
+
+function renderHelp() {
+  const articles = indexedHelpArticles(),
     query = $('helpSearch').value.trim(),
     terms = helpNormalize(query).split(/\s+/).filter(Boolean),
-    results = articles.map((article, index) => ({
-      article,
-      index
-    })).filter(({
-      article
-    }) => terms.every(term => helpNormalize(helpPlainText(article)).includes(term)));
+    results = articles.filter(({ search }) => terms.every(term => search.includes(term)));
   const nav = $('helpNav'),
     content = $('helpContent');
   nav.replaceChildren();
